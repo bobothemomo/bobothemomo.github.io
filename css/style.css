@@ -659,3 +659,15 @@ dialog { padding: 0; border: 0; color: var(--ink); }
   .site-menu .theme-btn { width: 40px; height: 40px; }
   .site-menu .lang-switch button { padding: 6px 10px; font-size: 16px; }
 }
+
+/* ---------- Quieter page: fewer decorations ----------
+   Work cards and certificates sit straight with no tape;
+   small notes on cards are set in the body font. */
+.page, .cert { rotate: none; }
+.page.taped::before, .cert::before { display: none; }
+.page:hover, .cert:hover { rotate: none; }
+.page__hit > .note, .cert__year {
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  letter-spacing: .02em; color: var(--muted);
+}
+.cert__title { padding-right: 0; }

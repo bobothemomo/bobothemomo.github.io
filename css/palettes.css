@@ -140,18 +140,6 @@
 :root[data-palette] .hero__title .hl { display: block; }
 :root[data-palette] .hero__lead { margin-top: 34px; }
 
-/* a disc of the accent colour behind the hero photo */
-:root[data-palette] .hero__text { position: relative; z-index: 1; }
-:root[data-palette] .hero__photo { isolation: isolate; }
-:root[data-palette] .hero__photo::before {
-  content: "";
-  position: absolute; z-index: -1;
-  width: 104%; aspect-ratio: 1; border-radius: 50%;
-  left: -20%; top: 54%; translate: 0 -50%;
-  background: var(--marker);
-  transition: background-color .3s;
-}
-
 /* bits that were hard-coded for the old colours */
 :root[data-palette] .page__img--ui,
 :root[data-palette][data-theme="dark"] .page__img--ui { background: var(--ui-bg); }
