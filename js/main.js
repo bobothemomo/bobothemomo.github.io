@@ -126,18 +126,26 @@
   var body = document.getElementById('case-body');
   var CASES = ['phishing', 'unipazar', 'games', 'brand', '3d'];
   var lastTrigger = null;
+  // true while the open case has its own history entry, so Back closes it
+  var pushed = false;
 
-  function openCase(id, trigger) {
+  function openCase(id, trigger, fromHistory) {
     var tpl = document.getElementById('tpl-' + id);
     if (!tpl || !dialog) return;
     lastTrigger = trigger || null;
     body.innerHTML = '';
     body.appendChild(tpl.content.cloneNode(true));
+    var title = body.querySelector('.case__title');
+    if (title) title.id = 'case-title';   // the dialog is labelled by it
     body.scrollTop = 0;
-    if (!dialog.open) dialog.showModal();
+    var wasOpen = dialog.open;
+    if (!wasOpen) dialog.showModal();
     document.body.style.overflow = 'hidden';
     lazyEmbeds();
-    if (location.hash !== '#case-' + id) history.replaceState(null, '', '#case-' + id);
+    if (!fromHistory && location.hash !== '#case-' + id) {
+      if (wasOpen) history.replaceState(null, '', '#case-' + id);
+      else { history.pushState({ case: id }, '', '#case-' + id); pushed = true; }
+    }
   }
 
   // Embeds (e.g. Figma) load only when scrolled into view at their real size
@@ -183,8 +191,25 @@
       if (dialog.open) return;
       document.body.style.overflow = '';
       body.innerHTML = ''; // stops any playing video
-      if (location.hash.indexOf('#case-') === 0) history.replaceState(null, '', '#work');
+      if (location.hash.indexOf('#case-') === 0) {
+        // closed with the X or Escape: drop the entry we added, else just tidy the address
+        if (pushed) history.back();
+        else history.replaceState(null, '', '#work');
+      }
+      pushed = false;
       if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+    });
+
+    // Back (or Forward) on a phone closes or reopens the case instead of leaving the site
+    window.addEventListener('popstate', function () {
+      var hm = location.hash.match(/^#case-([\w-]+)$/);
+      if (hm && CASES.indexOf(hm[1]) !== -1) {
+        pushed = true;
+        openCase(hm[1], document.querySelector('[data-case="' + hm[1] + '"]'), true);
+      } else if (dialog.open) {
+        pushed = false;
+        dialog.close();
+      }
     });
     dialog.addEventListener('click', function (e) {
       if (e.target === dialog) dialog.close();
