@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Karla:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <link rel="stylesheet" href="css/style.css?v=20">
   <link rel="stylesheet" href="css/palettes.css?v=10">
 </head>
 
@@ -144,6 +144,32 @@
       </header>
 
       <div class="pages">
+
+        <article class="page taped" style="--r: 1deg">
+          <div class="page__hit">
+            <div class="page__img page__img--ui">
+              <img src="img/pursebook-add.webp" alt="" loading="lazy" width="780" height="1688">
+              <img src="img/pursebook-home.webp" alt="" loading="lazy" width="780" height="1688">
+              <img src="img/pursebook-calendar.webp" alt="" loading="lazy" width="780" height="1688">
+            </div>
+            <h3 class="page__title"><button type="button" class="page__open" data-case="pursebook" lang="en-GB">Pursebook</button></h3>
+            <p lang="tr">Ayın bütçesini, harcadıkça boşalan bir cüzdan olarak gösteren Android uygulaması. Tek bakışta ne kadar paran kaldığını ve bunun gün başına ne ettiğini görürsün.</p>
+            <p lang="en">An Android budget app that shows the month’s money as a purse that empties while you spend. One look tells you how much is left and what that means per day.</p>
+            <p class="note note--small"><span lang="tr">canlı demo · Android</span><span lang="en">live demo · Android</span></p>
+          </div>
+        </article>
+
+        <article class="page taped page--offset" style="--r: -.8deg">
+          <div class="page__hit">
+            <div class="page__img page__img--shot">
+              <img src="img/kadran-dial.webp" alt="" loading="lazy" width="740" height="543">
+            </div>
+            <h3 class="page__title"><button type="button" class="page__open" data-case="kadran">Kadran</button></h3>
+            <p lang="tr">Ping, işlemci, ekran kartı ve belleği ibreli göstergelerle izleyen bir Windows uygulaması. En hızlı DNS’i ölçüyor, Windows ayarlarını tek yerden açıp kapatıyor.</p>
+            <p lang="en">A Windows app that tracks ping, processor, graphics card and memory on needle gauges. It finds the fastest DNS and switches Windows settings from one place.</p>
+            <p class="note note--small">Windows · C#, WPF</p>
+          </div>
+        </article>
 
         <article class="page taped" style="--r: -1deg">
           <div class="page__hit">
@@ -527,6 +553,87 @@
 
   <!-- ───────── CASE CONTENT ───────── -->
 
+  <template id="tpl-pursebook">
+    <h2 class="case__title" lang="en-GB">Pursebook</h2>
+    <div class="case__intro">
+      <p lang="tr">Bütçe uygulamaları genelde ne harcadığını anlatır. Pursebook önce ne kaldığını gösteriyor: ana ekrandaki cüzdan ay ilerledikçe boşalıyor, altında da kalan paranın gün başına ne ettiği yazıyor.</p>
+      <p lang="en">Budget apps usually tell you what you spent. Pursebook shows what is left first: the purse on the home screen empties as the month goes on, and the line below it says what the rest means per day.</p>
+      <p class="case__meta">
+        <span lang="tr">Android ve web · React, TypeScript, Tailwind CSS, Capacitor</span>
+        <span lang="en">Android and web · React, TypeScript, Tailwind CSS, Capacitor</span>
+      </p>
+      <p class="case__links">
+        <a href="https://bobothemomo.github.io/pursebook/" target="_blank" rel="noopener"><span lang="tr">Uygulamanın sitesi</span><span lang="en">App website</span></a>
+        <a href="https://bobothemomo.github.io/pursebook/Pursebook.apk"><span lang="tr">APK’yı indir</span><span lang="en">Download the APK</span></a>
+        <a href="https://github.com/bobothemomo/pursebook" target="_blank" rel="noopener"><span lang="tr">Kaynak kodu</span><span lang="en">Source code</span></a>
+      </p>
+    </div>
+
+    <section class="flow">
+      <h3><span lang="tr">Burada dene</span><span lang="en">Try it here</span></h3>
+      <p lang="tr">Uygulamanın kendisi, örnek verilerle çalışıyor. Sarı düğmeyle bir harcama ekle, cüzdanın nasıl değiştiğine bak.</p>
+      <p lang="en">This is the app itself, running on sample data. Add an expense with the yellow button and watch the purse change.</p>
+      <div class="phone-embed" title="Pursebook demo"
+           data-embed="https://bobothemomo.github.io/pursebook/app/?demo=1&amp;lang={lang}"></div>
+    </section>
+
+    <section class="flow">
+      <h3><span lang="tr">Öne çıkanlar</span><span lang="en">What stands out</span></h3>
+      <ul class="changes">
+        <li><strong><span lang="tr">Ekleme</span><span lang="en">Adding</span></strong>
+          <span lang="tr">Tutar büyük bir tuş takımıyla giriliyor, kategori tek dokunuş. Sık alınanlar üstte hazır bekliyor; istersen “kahve 4,75 kartla” demen yetiyor.</span>
+          <span lang="en">The amount goes in on a large keypad and the category is one tap. Frequent purchases wait at the top, or you can just say “coffee 4.75 by card”.</span></li>
+        <li><strong><span lang="tr">Yaklaşanlar</span><span lang="en">Coming up</span></strong>
+          <span lang="tr">Kart ekstreleri, taksitler ve abonelikler tek listede, son ödeme gününe göre sıralı.</span>
+          <span lang="en">Card statements, installments and subscriptions share one list, sorted by due day.</span></li>
+        <li><strong><span lang="tr">Takvim</span><span lang="en">Calendar</span></strong>
+          <span lang="tr">Çok harcanan günler daha koyu. Bir güne dokununca o günün kayıtları açılıyor.</span>
+          <span lang="en">Expensive days are darker. Tapping a day opens what was bought on it.</span></li>
+        <li><strong><span lang="tr">Cüzdan rengi</span><span lang="en">Purse color</span></strong>
+          <span lang="tr">Dört renkten biri seçiliyor, bütün arayüz ona uyuyor. Açık ve koyu görünüm, altı dil.</span>
+          <span lang="en">Pick one of four and the whole interface follows. Light and dark, in six languages.</span></li>
+      </ul>
+    </section>
+  </template>
+
+  <template id="tpl-kadran">
+    <h2 class="case__title">Kadran</h2>
+    <div class="case__intro">
+      <p lang="tr">Bilgisayarın o an nasıl çalıştığını araba göstergesi okur gibi gösteren bir Windows uygulaması. İbrenin sarıya ya da kırmızıya girdiğini görmek için sayıyı okuman gerekmiyor.</p>
+      <p lang="en">A Windows app that shows how your computer is doing the way a dashboard shows a car. You don’t have to read the number to see the needle move into yellow or red.</p>
+      <p class="case__meta">
+        <span lang="tr">Windows 10 ve 11 · C#, .NET 8, WPF · Türkçe, İngilizce ve Rusça</span>
+        <span lang="en">Windows 10 and 11 · C#, .NET 8, WPF · Turkish, English and Russian</span>
+      </p>
+    </div>
+
+    <figure class="wide-shot"><img src="img/kadran-home.webp" alt="Kadran ana sayfası: ping göstergesi, DNS yanıt süreleri, işlemci, ekran kartı ve bellek" loading="lazy" width="1920" height="1230"><figcaption class="note note--small"><span lang="tr">ana sayfa</span><span lang="en">home screen</span></figcaption></figure>
+
+    <section class="flow">
+      <h3><span lang="tr">Öne çıkanlar</span><span lang="en">What stands out</span></h3>
+      <ul class="changes">
+        <li><strong><span lang="tr">Göstergeler</span><span lang="en">Gauges</span></strong>
+          <span lang="tr">Çentikler, uyarı bölgesi ve ibre kodla çiziliyor. Değer ekran okuyucuya da bildiriliyor.</span>
+          <span lang="en">The ticks, the warning zone and the needle are drawn in code. The value is also announced to screen readers.</span></li>
+        <li><strong>DNS</strong>
+          <span lang="tr">Altı sağlayıcıya gerçek sorgu gönderip yanıt süresini ölçüyor, seçileni tek tıkla ayarlıyor.</span>
+          <span lang="en">It sends real queries to six providers, measures their response time and sets the one you pick.</span></li>
+        <li><strong><span lang="tr">Ayarlar</span><span lang="en">Settings</span></strong>
+          <span lang="tr">Performans ve gizlilik ayarlarını tek tek açıp kapatıyor. İlk değerler yedekleniyor ve geri alınabiliyor.</span>
+          <span lang="en">It switches performance and privacy settings one by one. The original values are backed up and can be restored.</span></li>
+        <li><strong><span lang="tr">İzin</span><span lang="en">Permissions</span></strong>
+          <span lang="tr">Normal kullanıcı olarak açılıyor, yönetici iznini yalnızca bir ayar değiştirirken istiyor.</span>
+          <span lang="en">It opens as a normal user and asks for administrator rights only when you change a setting.</span></li>
+      </ul>
+    </section>
+
+    <div class="gallery">
+      <figure><img src="img/kadran-hardware.webp" alt="Kadran donanım sayfası" loading="lazy" width="1920" height="1230"><figcaption class="note note--small"><span lang="tr">donanım</span><span lang="en">hardware</span></figcaption></figure>
+      <figure><img src="img/kadran-dns.webp" alt="Kadran DNS sayfası" loading="lazy" width="1920" height="1230"><figcaption class="note note--small">DNS</figcaption></figure>
+      <figure><img src="img/kadran-performance.webp" alt="Kadran performans ayarları sayfası" loading="lazy" width="1920" height="1230"><figcaption class="note note--small"><span lang="tr">performans ayarları</span><span lang="en">performance settings</span></figcaption></figure>
+    </div>
+  </template>
+
   <template id="tpl-phishing">
     <h2 class="case__title"><span lang="tr">Oltaya Gelmeyin!</span><span lang="en">Don’t take the bait</span></h2>
     <div class="case__intro">
@@ -724,6 +831,6 @@
     </div>
   </template>
 
-  <script src="js/main.js?v=12"></script>
+  <script src="js/main.js?v=13"></script>
 </body>
 </html>

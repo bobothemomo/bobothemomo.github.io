@@ -17,6 +17,9 @@ Canlı adres: https://bobothemomo.github.io/ — önceki tasarım `eski-site/` k
 │                       Telefon/tablette "lite" mod: *_m.mp4 (720p, ~8 MB) videonun kendi sesiyle
 │                       oynar; ayrı ses kanalları (seslendirme/müzik/efekt) yalnızca masaüstünde.
 └── docs/           CV ve PDF yayınlar
+
+Pursebook penceresindeki telefon, https://bobothemomo.github.io/pursebook/ adresindeki canlı demoyu
+gösterir (.phone-embed + data-embed); demo sitenin dilini ?lang=tr|en ile alır.
 ```
 
 ## Yerelde açmak

@@ -124,7 +124,7 @@
   /* ---------- Case dialog ---------- */
   var dialog = document.getElementById('case-dialog');
   var body = document.getElementById('case-body');
-  var CASES = ['phishing', 'unipazar', 'games', 'brand', '3d'];
+  var CASES = ['pursebook', 'kadran', 'phishing', 'unipazar', 'games', 'brand', '3d'];
   var lastTrigger = null;
   // true while the open case has its own history entry, so Back closes it
   var pushed = false;
@@ -258,7 +258,7 @@
       yt.appendChild(iframe);
       return;
     }
-    var img = e.target.closest('.gallery img, .screens img, .sketch img');
+    var img = e.target.closest('.gallery img, .screens img, .sketch img, .wide-shot img');
     if (img) openLightbox(img);
   });
 
