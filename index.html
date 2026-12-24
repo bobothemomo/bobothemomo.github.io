@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Karla:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=22">
   <link rel="stylesheet" href="css/palettes.css?v=10">
 </head>
 
@@ -145,7 +145,19 @@
 
       <div class="pages">
 
-        <article class="page taped" style="--r: 1deg">
+        <article class="page taped" style="--r: -1.2deg">
+          <div class="page__hit">
+            <div class="page__img page__img--shot">
+              <img src="img/atlas/islands.webp" alt="" loading="lazy" width="1260" height="787">
+            </div>
+            <h3 class="page__title"><button type="button" class="page__open" data-case="atlas"><span lang="tr">Atlas: Bilim Adaları</span><span lang="en">Atlas: Science Islands</span></button></h3>
+            <p lang="tr">5-12. sınıflar için tarayıcıda oynanan 3B bir fen ve matematik oyunu. Bozulan bilim aletlerini ölçerek ve deneyerek onarıyorsun.</p>
+            <p lang="en">A 3D science and maths game for grades 5 to 12 that runs in the browser. You repair broken science instruments by measuring and experimenting.</p>
+            <p class="note note--small"><span lang="tr">sayfada oynanıyor · Three.js, Blender</span><span lang="en">playable here · Three.js, Blender</span></p>
+          </div>
+        </article>
+
+        <article class="page taped page--offset" style="--r: 1deg">
           <div class="page__hit">
             <div class="page__img page__img--ui">
               <img src="img/pursebook-add.webp" alt="" loading="lazy" width="780" height="1688">
@@ -159,7 +171,7 @@
           </div>
         </article>
 
-        <article class="page taped page--offset" style="--r: -.8deg">
+        <article class="page taped" style="--r: -.8deg">
           <div class="page__hit">
             <div class="page__img page__img--shot">
               <img src="img/kadran-dial.webp?v=2" alt="" loading="lazy" width="740" height="543">
@@ -171,7 +183,7 @@
           </div>
         </article>
 
-        <article class="page taped" style="--r: -1deg">
+        <article class="page taped page--offset" style="--r: -1deg">
           <div class="page__hit">
             <div class="page__img page__img--compare">
               <figure class="compare__before"><img src="img/phishing-v1-frame.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">2025 · ham sürüm</span><span lang="en">2025 · raw cut</span></figcaption></figure>
@@ -185,7 +197,7 @@
           </div>
         </article>
 
-        <article class="page taped page--offset" style="--r: -1.2deg">
+        <article class="page taped" style="--r: -1.2deg">
           <div class="page__hit">
             <div class="page__img page__img--ui">
               <img src="img/ui-02-onboard-market.png" alt="" loading="lazy" width="430" height="932">
@@ -199,7 +211,7 @@
           </div>
         </article>
 
-        <article class="page taped" style="--r: 1.4deg">
+        <article class="page taped page--offset" style="--r: 1.4deg">
           <div class="page__hit">
             <div class="page__img page__img--video">
               <img src="https://img.youtube.com/vi/M8eoCbo5je8/hqdefault.jpg" alt="" loading="lazy">
@@ -212,7 +224,7 @@
           </div>
         </article>
 
-        <article class="page taped page--offset" style="--r: .8deg">
+        <article class="page taped" style="--r: .8deg">
           <div class="page__hit">
             <div class="page__img page__img--posters">
               <img src="img/brand-tarot-poster.jpg" alt="" loading="lazy" width="638" height="1017">
@@ -226,7 +238,7 @@
           </div>
         </article>
 
-        <article class="page taped" style="--r: -1.6deg">
+        <article class="page taped page--offset" style="--r: -1.6deg">
           <div class="page__hit">
             <div class="page__img page__img--3d">
               <img class="inset" src="img/megaman/sketch-front.webp" alt="" loading="lazy" width="520" height="940">
@@ -552,6 +564,49 @@
   </dialog>
 
   <!-- ───────── CASE CONTENT ───────── -->
+
+  <template id="tpl-atlas">
+    <h2 class="case__title"><span lang="tr">Atlas: Bilim Adaları</span><span lang="en">Atlas: Science Islands</span></h2>
+    <div class="case__intro">
+      <p lang="tr">Adaların dengesi bozulmuş, bilim aletleri çalışmıyor. Ananas kâşif Atlas’la beş adayı geziyor, her aleti önce tahmin edip sonra deneyerek onarıyorsun. Bir görev bitince 30 saniye boyunca kristali savunuyor ve yeni adanın köprüsünü açıyorsun.</p>
+      <p lang="en">The islands are out of balance and their science instruments have stopped working. As Atlas, a pineapple explorer, you visit five islands and repair each instrument by making a guess and then testing it. After each task you defend a crystal for 30 seconds and open the bridge to the next island.</p>
+      <p class="case__meta"><span lang="tr">Sürüm 0.7.0, geliştirme sürüyor · Three.js, Blender · 32 görev</span><span lang="en">Version 0.7.0, still in development · Three.js, Blender · 32 tasks · the game itself is in Turkish</span></p>
+    </div>
+
+    <a class="play-embed" href="projects/atlas/index.html" target="_blank" rel="noopener" title="Atlas: Bilim Adaları">
+      <img src="img/atlas/islands.webp" alt="The five islands of the game seen from above" width="1260" height="787">
+      <span class="play-embed__go"><svg aria-hidden="true"><use href="#i-play"/></svg><span lang="tr">Oyna</span><span lang="en">Play</span></span>
+    </a>
+    <p class="case__links"><a href="projects/atlas/index.html" target="_blank" rel="noopener"><span lang="tr">Yeni sekmede tam ekran aç</span><span lang="en">Open full size in a new tab</span></a></p>
+
+    <section class="flow">
+      <h3><span lang="tr">Nasıl oynanıyor</span><span lang="en">How it plays</span></h3>
+      <ul class="changes">
+        <li><strong><span lang="tr">Deney</span><span lang="en">Experiments</span></strong>
+          <span lang="tr">Görevler soru listesi değil. Rampanın yüksekliğini değiştiriyor, aynayı çeviriyor, besin ağını kuruyor ve sonucu görüyorsun.</span>
+          <span lang="en">The tasks are not quizzes. You change the height of a ramp, turn a mirror or build a food web, and see what happens.</span></li>
+        <li><strong><span lang="tr">Yanlış yapınca</span><span lang="en">Mistakes</span></strong>
+          <span lang="tr">Yanlış cevabın cezası yok, oyun hatanın nedenini açıklıyor. Takılana kademeli ipucu veriyor.</span>
+          <span lang="en">A wrong answer costs nothing, and the game explains why it was wrong. Hints get more detailed if you are stuck.</span></li>
+        <li><strong><span lang="tr">Müfredat</span><span lang="en">Curriculum</span></strong>
+          <span lang="tr">Her sınıfta 4 görev var. Her görev MEB programındaki bir kazanıma bağlı.</span>
+          <span lang="en">There are 4 tasks for each grade, each tied to a learning outcome in the Turkish national curriculum.</span></li>
+        <li><strong><span lang="tr">Öğretmen</span><span lang="en">Teachers</span></strong>
+          <span lang="tr">Öğretmen ekranından istenen görev doğrudan açılıyor. Öğrenci adı istenmiyor, ilerleme yalnızca o cihazda duruyor.</span>
+          <span lang="en">A teacher screen opens any task directly. No student names are asked for, and progress stays on the device.</span></li>
+        <li><strong><span lang="tr">Kontroller</span><span lang="en">Controls</span></strong>
+          <span lang="tr">WASD ya da oklarla yürü, E ile konuş, boşlukla zıpla. Dokunmatik ekranda düğmeler çıkıyor. Telefonda yan çevirmek daha rahat.</span>
+          <span lang="en">Walk with WASD or the arrow keys, talk with E, jump with space. Touch screens get on-screen buttons. On a phone it is easier in landscape.</span></li>
+      </ul>
+    </section>
+
+    <div class="gallery">
+      <figure><img src="img/atlas/coaster.webp" alt="A roller coaster task about mechanical energy" loading="lazy" width="1366" height="768"><figcaption class="note note--small"><span lang="tr">mekanik enerji, 10. sınıf</span><span lang="en">mechanical energy, grade 10</span></figcaption></figure>
+      <figure><img src="img/atlas/chemistry.webp" alt="Atlas on the chemistry island" loading="lazy" width="1600" height="900"><figcaption class="note note--small"><span lang="tr">Kimya Adası</span><span lang="en">the chemistry island</span></figcaption></figure>
+      <figure><img src="img/atlas/foodweb.webp" alt="A food web task with animals on stone plates" loading="lazy" width="1366" height="768"><figcaption class="note note--small"><span lang="tr">besin ağı, 10. sınıf</span><span lang="en">food web, grade 10</span></figcaption></figure>
+      <figure><img src="img/atlas/defence.webp" alt="Defending the crystal in the arena" loading="lazy" width="1366" height="768"><figcaption class="note note--small"><span lang="tr">kristal savunması</span><span lang="en">defending the crystal</span></figcaption></figure>
+    </div>
+  </template>
 
   <template id="tpl-pursebook">
     <h2 class="case__title" lang="en-GB">Pursebook</h2>
@@ -889,6 +944,6 @@
     </div>
   </template>
 
-  <script src="js/main.js?v=14"></script>
+  <script src="js/main.js?v=15"></script>
 </body>
 </html>

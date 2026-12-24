@@ -1,0 +1,422 @@
+{
+  "sinif": 7,
+  "program": "Türkiye Yüzyılı Maarif Modeli",
+  "gorevler": [
+    {
+      "id": "7-hizli-salamura",
+      "mekanik": "cozunme",
+      "istasyon": "kimya",
+      "veren": "patlican",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "5. Ünite: Maddenin Doğasına Yolculuk",
+      "konu": "Çözünme hızı",
+      "kazanim": {
+        "kod": "FB.7.5.9",
+        "metin": "Çözünme hızına etki eden faktörler ile ilgili hipotez oluşturabilme",
+        "sinirlar": "Temas yüzeyi, karıştırma ve sıcaklık değişkenleri.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fen-bilimleri-dersi_20260902_111309_119.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Hızlı Salamura",
+      "kisa": "Hipotez kur, deneyle sına",
+      "sure": "4-8 dk",
+      "amac": "Çözünme hızını etkileyen değişkenler için hipotez kurmak ve kontrollü deneyle sınamak",
+      "tanitim": [
+        { "kim": "patlican", "metin": "{ad}, çabuk! Sebze deposunun soğutucusu bozuldu, turşu yapmazsak her şey çürüyecek." },
+        { "kim": "sergio", "metin": "O zaman her koşulu ayrı ayrı sınayalım. İki kapta tek bir şey farklı olsun.", "dugme": "Laboratuvara gir" }
+      ],
+      "adimlar": [
+        {
+          "id": "hipotez",
+          "baslik": "Hipotez kur ve sına",
+          "yonerge": "Üç etkenin her biri için bir hipotez kur. Sonra iki kapta yalnızca o etkeni değiştirip dene.",
+          "etkenler": {
+            "isi": { "kisa": "Sıcaklık", "eger": "Eğer su ılıtılırsa", "sonuc": "Daha sıcak" },
+            "tane": { "kisa": "Tane boyutu", "eger": "Eğer tuz toz hâline getirilirse", "sonuc": "Toz tuzlu" },
+            "karistir": { "kisa": "Karıştırma", "eger": "Eğer su karıştırılırsa", "sonuc": "Karıştırılan" }
+          },
+          "yonler": ["daha hızlı", "daha yavaş", "aynı hızda"],
+          "ayni": "İki kap tıpatıp aynı. Hipotezindeki etkeni kaplardan birinde değiştir.",
+          "cok": "İki kap arasında birden fazla fark var. Sonuç değişirse nedenini bilemezsin. Yalnızca bir etken farklı olsun.",
+          "baska": "Kaplar farklı ama hipotezindeki etken bu değil. Değişmesi gereken: {x}.",
+          "ipuclari": [
+            "Hipotez, denenebilir bir tahmindir. Yanlış çıkması sorun değil.",
+            "Kontrollü deneyde yalnızca bir şeyi değiştirirsin, geri kalan her şey iki kapta aynı kalır."
+          ]
+        },
+        {
+          "id": "degisken",
+          "baslik": "Değişkenleri yerleştir",
+          "yonerge": "Sıcaklığın etkisini ölçtüğün deneyi düşün. Her birini doğru yere koy.",
+          "yerler": ["Bağımsız", "Bağımlı", "Kontrol edilen"],
+          "ogeler": [
+            { "m": "Suyun sıcaklığı", "yer": 0, "neden": "Sıcaklığı sen değiştirdin. Bilerek değiştirilen etken bağımsız değişkendir." },
+            { "m": "Çözünme süresi", "yer": 1, "neden": "Süreyi ayarlamadın, ölçtün. Sonuç olarak ölçülen şey bağımlı değişkendir." },
+            { "m": "Tane boyutu", "yer": 2, "neden": "Tane boyutu iki kapta da aynı kaldı. Sabit tutulan etken kontrol edilen değişkendir." }
+          ],
+          "tamam": "Üçü de yerinde: değiştirdiğin bağımsız, ölçtüğün bağımlı, sabit tuttuğun kontrol edilen değişken.",
+          "ipuclari": ["Hangisini sen değiştirdin? Hangisini ölçtün? Hangisi iki kapta da aynıydı?"]
+        },
+        {
+          "id": "siparis",
+          "baslik": "Kazanı hazırla",
+          "yonerge": "Tuz en geç 10 saniyede çözünmeli, ama yalnızca 4 enerji pulun var. En iyi koşulları seç.",
+          "bedel": { "isi": [0, 2, 4], "tane": [0, 2], "karistir": [0, 2] },
+          "butce": 4,
+          "sinir": 10,
+          "pahali": "Bu seçim 4 puldan fazla tutuyor. Bir koşuldan vazgeç.",
+          "gec": "Tuz {t} saniyede çözündü, geç kaldı. Pullarını daha çok hızlandıran iki etkene harca.",
+          "aciklama": "Öğütme ile karıştırma birlikte 4 pul tutuyor ve süreyi en çok kısaltan ikili bu.",
+          "tamam": "Tuz {t} saniyede çözündü. Öğütme tuzun suyla temas yüzeyini artırdı, karıştırma da işi hızlandırdı. Bütçe de tuttu!",
+          "ipuclari": [
+            "Deneylerindeki süreleri karşılaştır: Hangi iki etken süreyi daha çok kısalttı?",
+            "Sıcak su 4 pulun hepsini harcıyor. Aynı pulla iki ayrı etkeni birden kullanabilir misin?"
+          ]
+        },
+        {
+          "id": "sonuc",
+          "baslik": "Hız mı, miktar mı?",
+          "yonerge": "Karıştırmanın yaptığı iş için hangi cümle doğru?",
+          "secenekler": [
+            {
+              "m": "Tuzun daha çabuk çözünmesini sağlar, suyun çözebileceği en fazla tuz miktarını değiştirmez.",
+              "dogru": true,
+              "neden": "Evet. Çözünme hızı ile çözünürlük farklı şeylerdir. Karıştırma yalnızca hızı etkiler."
+            },
+            {
+              "m": "Suyun çözebileceği en fazla tuz miktarını artırır.",
+              "neden": "Suyun çözebileceği en fazla tuz miktarına çözünürlük denir. Karıştırmak bu sınırı yükseltmez, yalnızca tuzun daha kısa sürede çözünmesini sağlar."
+            },
+            { "m": "Tuzu yok eder.", "neden": "Tuz yok olmaz, suyun her yerine dağılır. Suyun tadı bu yüzden tuzludur." }
+          ],
+          "ipuclari": ["Karıştırılmayan kapta tuzun tamamı sonunda çözündü mü?"]
+        }
+      ],
+      "bitis": [
+        { "kim": "patlican", "metin": "Salamura yetişti! Depodaki sebzeler kurtuldu." },
+        { "kim": "sergio", "metin": "Her seferinde tek şeyi değiştirince neyin işe yaradığını gördük.", "dugme": "Harika!" }
+      ],
+      "kavramlar": ["Çözünme hızı", "Hipotez", "Bağımlı ve bağımsız değişken", "Kontrol edilen değişken"],
+      "odul": { "koprular": ["fizik", "biyo", "mat"], "arac": "Karıştırma çubuğu" },
+      "rozet": { "id": "salamura-ustasi", "ad": "Salamura Ustası", "nasil": "Kazanı süresinde ve bütçeye uygun hazırla" }
+    },
+    {
+      "id": "7-mozaik-ustasi",
+      "mekanik": "mozaik",
+      "istasyon": "mat",
+      "veren": "limon",
+      "durum": "hazir",
+      "ders": "Matematik",
+      "unite": "3. Tema: Dönüşüm",
+      "konu": "Yansıma dönüşümü",
+      "kazanim": {
+        "kod": "MAT.7.3.1",
+        "metin": "Şekillerin yansıma dönüşümü altındaki görüntülerinin oluşturulmasına dair çıkarım yapabilme",
+        "sinirlar": "Dikey, yatay ve eğik doğru. Dik koordinat sistemi kullanılmaz, birim kareler sayılır.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-matematik-dersi_20260902_111111_630.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Mozaik Ustası",
+      "kisa": "Yansımayla deseni tamamla",
+      "sure": "4-7 dk",
+      "amac": "Bir şeklin doğruya göre yansımasını eşit uzaklık ve diklikten yararlanarak oluşturmak",
+      "tanitim": [
+        { "kim": "limon", "metin": "Meydanın mozaiği yarım kaldı. Taşların yarısı duruyor, öteki yarısı denize düşmüş." },
+        { "kim": "limon", "metin": "Taşlar hazır. Bir kareye dokununca taş konur, yeniden dokununca kalkar.", "dugme": "Mozaiğe geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "dikey",
+          "baslik": "Dikey doğru",
+          "yonerge": "Mavi şeklin kırmızı doğruya göre yansımasını sarı taşlarla kur.",
+          "eksen": { "tur": "dikey", "c": 6 },
+          "sekil": [[5, 2], [5, 3], [4, 3], [3, 4], [3, 5]],
+          "yanlisYer": "Kırmızı olan taşlar yanlış yerde. Mavi taşın doğruya uzaklığını say, öbür yanda aynı sayıda ilerle.",
+          "eksik": "Koydukların doğru ama eksik taş var.",
+          "aciklama": "Her taş, doğrunun öbür yanında aynı satırda ve aynı uzaklıkta.",
+          "tamam": "Tamam! İnce çizgilere bak: Her taş çifti doğruya eşit uzaklıkta.",
+          "ipuclari": ["Bir mavi taş seç. Doğruya kadar kaç kare var?", "Aynı satırda kal. Doğrunun öbür yanında aynı sayıda kare ilerle."]
+        },
+        {
+          "id": "yatay",
+          "baslik": "Yatay doğru",
+          "yonerge": "Doğru bu kez yatay. Mavi şeklin yansımasını kur.",
+          "eksen": { "tur": "yatay", "c": 4 },
+          "sekil": [[2, 5], [3, 5], [4, 6], [5, 6], [5, 7], [8, 4]],
+          "yanlisYer": "Kırmızı taşlar yanlış yerde. Yatay doğruda taşlar aynı sütunda kalır, yukarısı aşağıya geçer.",
+          "eksik": "Koydukların doğru ama eksik taş var.",
+          "aciklama": "Her taş aynı sütunda, doğrunun altında ve aynı uzaklıkta.",
+          "tamam": "Oldu. Doğruya değen taşın görüntüsü de doğruya değiyor.",
+          "ipuclari": ["Doğruya en yakın taştan başla.", "Aynı sütunda kal, doğruya kadar say, sonra altında aynı kadar in."]
+        },
+        {
+          "id": "cikarim",
+          "baslik": "Ne değişti, ne değişmedi?",
+          "yonerge": "İki mozaiği düşün. Hangi genelleme doğru?",
+          "secenekler": [
+            {
+              "m": "Şekil ile görüntüsü eştir. Karşılıklı noktalar doğruya eşit uzaklıktadır.",
+              "dogru": true,
+              "neden": "Evet. Yansımada uzunluklar ve açılar korunur, karşılıklı noktaları birleştiren çizgi de doğruya diktir."
+            },
+            {
+              "m": "Görüntü, simetri doğrusundan uzaklaştıkça büyür.",
+              "neden": "Taş sayısını karşılaştır: Şeklin de görüntünün de aynı sayıda ve aynı büyüklükte taşı var."
+            },
+            { "m": "Şekil yana kaydırılır, yönü değişmez.", "neden": "Kaydırsaydık doğruya en yakın taş en uzakta kalırdı. Yansımada en yakın taş yine en yakın." }
+          ],
+          "ipuclari": ["Taşları birleştiren ince çizgiler doğruyla nasıl bir açı yapıyordu?"]
+        },
+        {
+          "id": "egik",
+          "baslik": "Eğik doğru",
+          "yonerge": "Şimdi doğru eğik. Karelerin köşegeninden geçiyor. Mavi şeklin yansımasını kur.",
+          "eksen": { "tur": "egik", "c": 2 },
+          "sekil": [[3, 3], [3, 4], [4, 5], [5, 4], [4, 3]],
+          "yanlisYer": "Kırmızı taşlar yanlış yerde. Doğruya dik ilerle: Bu doğruda dik yol, karelerin öteki köşegeni.",
+          "eksik": "Koydukların doğru ama eksik taş var.",
+          "aciklama": "Doğruya dik giden köşegeni izle ve öbür yanda aynı sayıda köşegen say.",
+          "tamam": "Harika! Eğik doğruda da kural aynı: Dik git, eşit uzaklıkta dur.",
+          "ipuclari": [
+            "Doğruya dik giden yön, sağa ve aşağı inen köşegendir.",
+            "Mavi taştan doğruya kadar kaç yarım köşegen var? Öbür yanda aynı kadar git.",
+            "Yatayda sağa giden kısım, yansıyınca dikeyde yukarı gider."
+          ]
+        },
+        {
+          "id": "gizli",
+          "baslik": "Gizli simetri doğrusu",
+          "yonerge": "Bu eski mozaiğin simetri doğrusu silinmiş. Doğrunun yönünü ve yerini seç, sonra o doğruda katla.",
+          "eksen": { "tur": "yatay", "c": 5 },
+          "sekil": [[3, 7], [3, 2], [4, 6], [4, 3], [5, 6], [5, 3], [6, 5], [6, 4], [7, 7], [7, 2], [8, 5], [8, 4]],
+          "uymadi": "{n} taş, katlayınca eşini bulamadı. Kırmızı taşlara bak.",
+          "aciklama": "Desen, alt kenardan 5 kare yukarıdaki yatay doğruda katlanınca üst üste gelir.",
+          "tamam": "Buldun. Bu doğruda katlanınca bütün taşlar üst üste geliyor.",
+          "ipuclari": ["Sol ve sağ yarı birbirinin aynası mı? Peki üst ve alt yarı?", "Aynı sütundaki iki taşın tam ortasını bul."]
+        }
+      ],
+      "bitis": [
+        { "kim": "limon", "metin": "Mozaik tamamlandı! Üstelik hiç kopya çekmedik." },
+        { "kim": "sergio", "metin": "Kopya değil, yansıma. Doğruya eşit uzaklık ve dik yol yetti.", "dugme": "Hoşça kal" }
+      ],
+      "kavramlar": ["Yansıma", "Simetri doğrusu", "Eşlik", "Eşit uzaklık", "Diklik"],
+      "odul": { "koprular": [], "arac": "Katlama çerçevesi" },
+      "rozet": { "id": "mozaik-ustasi", "ad": "Mozaik Ustası", "nasil": "Üç mozaiği tamamla ve gizli simetri doğrusunu bul" }
+    },
+    {
+      "id": "7-buyuk-sarkac",
+      "mekanik": "sarkac",
+      "istasyon": "fizik",
+      "veren": "havuc",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "2. Ünite: Kuvvet ve Enerjiyi Keşfedelim",
+      "konu": "Enerjinin dönüşümü ve korunumu",
+      "kazanim": {
+        "kod": "FB.7.2.3",
+        "metin": "Enerji dönüşümünden hareketle enerjinin korunduğuna yönelik tümevarımsal akıl yürütebilme",
+        "sinirlar": "Kinetik ve potansiyel enerji arasında matematiksel bağıntıya girilmez. Sürtünmenin etkisi vurgulanır.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fen-bilimleri-dersi_20260902_111309_119.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Büyük Sarkaç",
+      "kisa": "Enerjiyi izle, çanı çal",
+      "sure": "4-6 dk",
+      "amac": "Sarkaçta kinetik ve potansiyel enerjinin birbirine dönüşümünden enerjinin korunduğu sonucuna ulaşmak",
+      "tanitim": [
+        { "kim": "havuc", "metin": "Adanın saat çanı bozuldu. Sarkaç çana ya yetişmiyor ya da üstündeki camı kırıyor." },
+        { "kim": "havuc", "metin": "Panodaki çizgiler yüksekliği gösteriyor. İlk denemelerde sürtünmeyi yok sayıyoruz.", "dugme": "Sarkaca geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Sürtünme yok. Top 5. çizgiden bırakılıyor. Karşı tarafta nereye kadar yükselir?",
+          "secenekler": ["5. çizginin altına", "5. çizgiye", "5. çizginin üstüne"],
+          "gercek": 1
+        },
+        {
+          "id": "salla",
+          "baslik": "Bırak ve izle",
+          "yonerge": "Üç farklı çizgiden bırak. Topun ulaştığı çizgiyi ve enerji çubuğunu izle. Topu sürükleyebilirsin.",
+          "ayni": "Bu çizgiden bıraktın. Başka bir çizgi seç.",
+          "tamam": "Top her seferinde bırakıldığı çizgiye çıktı.",
+          "ipuclari": ["Bırakma çizgisini değiştir, sonra topu bırak.", "Tablodaki iki sütunu yan yana oku."]
+        },
+        {
+          "id": "enerji",
+          "baslik": "Hangi enerji?",
+          "yonerge": "Sallanan topu ve enerji çubuğunu izle. Her durumda hangi enerji söz konusu?",
+          "yerler": ["Potansiyel", "Kinetik"],
+          "ogeler": [
+            { "m": "En yüksek noktada en büyük olan", "yer": 0, "neden": "En yüksekte top bir an durur: Hareket yok, çekim potansiyel enerjisi en büyük." },
+            { "m": "En alçak noktada en büyük olan", "yer": 1, "neden": "En alçakta top en hızlıdır: Kinetik enerji en büyük." },
+            { "m": "Top inerken artan", "yer": 1, "neden": "İnerken top hızlanır. Potansiyel enerji azalır, kinetik enerji artar." },
+            { "m": "Top çıkarken artan", "yer": 0, "neden": "Çıkarken top yükselir ve yavaşlar. Kinetik enerji potansiyele dönüşür." }
+          ],
+          "tamam": "Biri azalırken öteki artıyor. Çubuğun toplam boyu ise hiç değişmiyor: Enerji korunuyor.",
+          "ipuclari": ["Potansiyel enerji yükseklikle, kinetik enerji hızla ilgilidir.", "Çubukta mavi büyürken turuncuya ne oluyor?"]
+        },
+        {
+          "id": "surtunme",
+          "baslik": "Gerçek dünyada",
+          "yonerge": "Şimdi hava sürtünmesi var. Top her salınımda daha alçağa çıkıyor. Potansiyel ve kinetik enerjinin toplamı neden azalıyor?",
+          "secenekler": [
+            {
+              "m": "Bir kısmı sürtünmeyle ısıya dönüşüyor, toplam enerji korunuyor.",
+              "dogru": true,
+              "neden": "Evet. Çubuktaki kırmızı kısım büyüyor ama çubuğun boyu değişmiyor. Enerji tür değiştirdi."
+            },
+            { "m": "Enerji zamanla yok oluyor.", "neden": "Çubuğun toplam boyuna bak: Kısalmıyor. Azalan kısmın yerini başka bir renk alıyor." },
+            { "m": "Top yoruluyor.", "neden": "Topun yorulması gibi bir şey yok. Çubukta hangi renk büyüyor, ona bak." }
+          ],
+          "ipuclari": ["Mavi ve turuncu azalırken çubukta hangi renk artıyor?"]
+        },
+        {
+          "id": "can",
+          "baslik": "Çanı çal",
+          "yonerge": "Sürtünme var. Çan 4. çizgi hizasında, üstünde cam duruyor. Top çana değsin ama cama çarpmasın. Hangi çizgiden bırakmalı?",
+          "hedef": 4,
+          "yanit": 5,
+          "az": "Top çana yetişmedi. Sürtünme enerjinin bir kısmını ısıya dönüştürdü.",
+          "fazla": "Top fazla yükseldi ve cama çarptı. Biraz daha alçaktan bırak.",
+          "aciklama": "Sürtünme yüzünden top bırakıldığı çizginin altına çıkıyor. 5. çizgiden bırakınca yaklaşık 4. çizgiye ulaşıyor.",
+          "tamam": "Çan çaldı! Isıya dönüşecek enerjiyi baştan hesaba kattın.",
+          "ipuclari": ["Sürtünme yokken 4. çizgiden bırakmak yeterdi. Şimdi yetmez, neden?", "Biraz daha yüksekten bırak. Fazlası cama çarpar."]
+        },
+        {
+          "id": "civi",
+          "baslik": "İpin yoluna çivi",
+          "yonerge": "Çivi, ipin yarı hizasında duruyor. Top 4. çizgiden bırakılınca ip çiviye takılacak. Top hangi çizgiye çıkar? Sarı işareti oraya koy, sonra dene.",
+          "az": "Top daha yükseğe çıktı. İpin sallanan bölümü kısaldı, peki topun enerjisi değişti mi?",
+          "cok": "Top o kadar yükselmedi. Başlangıçtaki enerjisinden fazlasını nereden bulsun?",
+          "aciklama": "Çivi topun yolunu değiştirir, enerjisini değiştirmez. Top yine 4. çizgiye çıkar.",
+          "tamam": "Yine 4. çizgi! Yol değişti ama enerji aynı kaldı, yükseklik de aynı.",
+          "ipuclari": ["Çivi topun izlediği yolu kısaltıyor. Enerjisini alıyor mu?", "Enerji korunuyorsa ulaşılan yükseklik neye eşit olmalı?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "havuc", "metin": "Çan tam saatinde çaldı, cam da sağlam!" },
+        { "kim": "sergio", "metin": "Enerji kaybolmadı, tür değiştirdi. Biraz fazlasını verince iş tamamlandı.", "dugme": "Afiyet olsun" }
+      ],
+      "kavramlar": ["Kinetik enerji", "Çekim potansiyel enerjisi", "Enerji dönüşümü", "Enerjinin korunumu", "Sürtünme"],
+      "odul": { "koprular": [], "arac": "Yükseklik çizgisi" },
+      "rozet": { "id": "can-ustasi", "ad": "Çan Ustası", "nasil": "Sürtünmeye rağmen çanı çal, camı kırma" }
+    },
+    {
+      "id": "7-kan-yolculugu",
+      "mekanik": "dolasim",
+      "istasyon": "fidan",
+      "veren": "brokoli",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "3. Ünite: Vücudumuzdaki Sistemler",
+      "konu": "Dolaşım sistemi",
+      "kazanim": {
+        "kod": "FB.7.3.3",
+        "metin": "Dolaşım sistemini oluşturan yapı ve organların görevlerini model üzerinde bilimsel olarak gözlemleyebilme",
+        "sinirlar": "Kalbin bölümlerine ve özel damar adlarına değinilmeden küçük ve büyük dolaşım açıklanır. Kan hücrelerinin yapısı verilmez.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fen-bilimleri-dersi_20260902_111309_119.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Kan Yolculuğu",
+      "kisa": "Kanı doğru yoldan geçir",
+      "sure": "3-6 dk",
+      "amac": "Küçük ve büyük kan dolaşımını model üzerinde kurup kalp, damar ve kanın görevlerini açıklamak",
+      "tanitim": [
+        { "kim": "brokoli", "metin": "Dolaşım modelimin damarları söküldü. Yarın adanın çocuklarına anlatacaktım!" },
+        { "kim": "brokoli", "metin": "Koyu renk oksijeni az, açık kırmızı oksijeni bol kanı gösteriyor. Gerçekte ikisi de kırmızıdır.", "dugme": "Modele geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Vücutta dolaşıp oksijeni azalan kan, yeniden vücuda gitmeden önce nereye uğrar?",
+          "secenekler": ["Yalnız kalbe", "Kalbe, sonra akciğere, sonra yine kalbe", "Doğrudan akciğere"],
+          "gercek": 1
+        },
+        {
+          "id": "devre",
+          "baslik": "Yolu kur",
+          "yonerge": "Kan şimdi vücutta. Sırayla uğrayacağı organları seç ve devreyi tamamla. Organlara dokunabilirsin.",
+          "pompa": "Kan, onu pompalayan organa uğramadan akciğere gidemez. Vücuttan önce nereye döner?",
+          "once": "Bu kanın oksijeni az. Vücuda gitmeden önce oksijen alması gerek.",
+          "geri": "Oksijeni aldı ama vücuda pompalanması için bir yere daha uğramalı.",
+          "son": "Kan oksijenini aldı ve kalbe döndü. Şimdi oksijeni bekleyen yere gitmeli.",
+          "yari": "Küçük dolaşım tamam: Kalp → akciğer → kalp. Şimdi büyük dolaşımı tamamla.",
+          "aciklama": "Vücut → kalp → akciğer → kalp → vücut. Kan kalbe iki kez uğrar.",
+          "tamam": "Devre tamam! Kan her turda kalbe iki kez uğruyor.",
+          "ipuclari": ["Kanı hareket ettiren organ hangisi? Vücuttan oraya döner.", "Oksijen akciğerde alınır. Akciğerden çıkan kan yine kalbe gelir."]
+        },
+        {
+          "id": "gaz",
+          "baslik": "Yolda ne değişti?",
+          "yonerge": "Kanın rengini izle. Kandaki miktar her durumda nasıl değişir?",
+          "yerler": ["Artar", "Azalır"],
+          "ogeler": [
+            { "m": "Akciğerde oksijen", "yer": 0, "neden": "Akciğerde oksijen kana geçer, kandaki miktarı artar." },
+            { "m": "Akciğerde karbondioksit", "yer": 1, "neden": "Karbondioksit akciğerde kandan ayrılıp dışarı verilir." },
+            { "m": "Vücutta oksijen", "yer": 1, "neden": "Vücuttaki hücreler oksijeni kullanır, kandaki miktarı azalır." },
+            { "m": "Vücutta karbondioksit", "yer": 0, "neden": "Hücrelerde oluşan karbondioksit kana geçer." }
+          ],
+          "tamam": "Küçük dolaşımda kan oksijence zenginleşiyor, büyük dolaşımda oksijeni hücrelere bırakıyor.",
+          "ipuclari": ["Akciğerden çıkan kan hangi renkte?", "Hücreler oksijeni kullanır, karbondioksit üretir."]
+        },
+        {
+          "id": "damar",
+          "baslik": "Damarların görevi",
+          "yonerge": "Her görev hangi damara ait?",
+          "yerler": ["Atardamar", "Kılcal damar", "Toplardamar"],
+          "ogeler": [
+            { "m": "Kanı kalpten uzaklaştırır", "yer": 0, "neden": "Kalpten çıkan kanı taşıyan damarlar atardamardır." },
+            { "m": "Kanı kalbe getirir", "yer": 2, "neden": "Kanı kalbe döndüren damarlar toplardamardır." },
+            { "m": "Hücrelerle madde alışverişi yapılır", "yer": 1, "neden": "Alışveriş, ince duvarlı kılcal damarlarda olur." }
+          ],
+          "tamam": "Damarın adını, taşıdığı kanın rengi değil, kalbe göre yönü belirliyor.",
+          "ipuclari": ["Kalpten mi çıkıyor, kalbe mi dönüyor?"]
+        },
+        {
+          "id": "atis",
+          "baslik": "Kalbin temposu",
+          "yonerge": "Etkinlik değişince kasların oksijen ihtiyacı da değişir. Kalp atışını ihtiyaca göre ayarla.",
+          "durum": [
+            "{ad} oturuyor. Modelde dakikada yaklaşık 70 atış yetiyor, bununla başla.",
+            "{ad} yürüyor. Kaslar biraz daha çok oksijen istiyor.",
+            "{ad} koşuyor. Kasların oksijen ihtiyacı çok arttı."
+          ],
+          "az": "Kaslara yeterli oksijen gitmedi. Atışı artır.",
+          "cok": "Bu etkinlik için fazla hızlı. Kalp gereksiz yoruluyor, biraz azalt.",
+          "ara": "Yetti. Sıradaki etkinlik geldi.",
+          "aciklama": "Bu modelde dinlenmede 70, yürüyüşte 100, koşuda 150 dolayında atış yetiyor.",
+          "tamam": "Etkinlik arttıkça kalp daha hızlı çalıştı ve kaslara daha çok oksijen ulaştı.",
+          "ipuclari": ["Önce küçük bir artış dene, geri bildirimi oku.", "Yürüyüşte 100'e, koşuda 150'ye yakın değerleri dene."]
+        },
+        {
+          "id": "neden",
+          "baslik": "Neden hızlandı?",
+          "yonerge": "Tabloya bak. Koşarken nabzın artmasının nedeni hangisi?",
+          "secenekler": [
+            {
+              "m": "Kaslara birim zamanda daha çok oksijen ve besin ulaştırmak",
+              "neden": "Evet. Kan aynı zamanda karbondioksiti de daha hızlı uzaklaştırır.",
+              "dogru": true
+            },
+            { "m": "Vücuttaki kan miktarının artması", "neden": "Kan miktarı koşarken birden artmaz. Aynı kan daha hızlı dolaşır." },
+            { "m": "Kalbin oksijen üretmesi", "neden": "Kalp oksijen üretmez, kanı pompalar. Oksijen akciğerlerde kana geçer." }
+          ],
+          "ipuclari": ["Kaslar koşarken neyi daha çok kullanır?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "sergio", "metin": "Akciğere kısa tur, vücuda uzun tur. İkisi birlikte bir devre." },
+        { "kim": "brokoli", "metin": "İbnü'n-Nefîs küçük dolaşımı yaklaşık 800 yıl önce anlatmış. Derse onunla başlayacağım.", "dugme": "Harika fikir" }
+      ],
+      "kavramlar": ["Kalp", "Atardamar ve toplardamar", "Kılcal damar", "Küçük dolaşım", "Büyük dolaşım"],
+      "odul": { "koprular": [], "arac": "Nabız ölçer" },
+      "rozet": { "id": "kan-kilavuzu", "ad": "Kan Kılavuzu", "nasil": "Dolaşım devresini kur ve kalbin temposunu ayarla" }
+    }
+  ]
+}

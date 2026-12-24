@@ -1,0 +1,436 @@
+{
+  "sinif": 11,
+  "program": "Türkiye Yüzyılı Maarif Modeli",
+  "gorevler": [
+    {
+      "id": "11-kargo-firlatici",
+      "mekanik": "kargo",
+      "istasyon": "fizik",
+      "veren": "havuc",
+      "durum": "hazir",
+      "ders": "Fizik",
+      "unite": "1. Ünite: Kuvvet ve Hareket",
+      "konu": "İki boyutta sabit ivmeli hareket",
+      "kazanim": {
+        "kod": "FİZ.11.1.3",
+        "metin": "İki boyutta sabit ivmeli hareket ile ilgili tümevarımsal akıl yürütebilme",
+        "sinirlar": "Yalnızca yer çekimi ivmesi. Program gereği özel atış adları kullanılmaz.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fizik-dersi_20260819_142915_270.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Kargo Fırlatıcı",
+      "kisa": "Kargoyu hedefe indir",
+      "sure": "3-6 dk",
+      "amac": "Yatay ve düşey hareketin birbirinden bağımsız olduğunu görmek ve bunu hedef hesabında kullanmak",
+      "tanitim": [
+        { "kim": "havuc", "metin": "Köprüler kapalıyken malzemeyi fırlatarak gönderiyoruz. Ama yarısı boşluğa düşüyor!" },
+        { "kim": "sergio", "metin": "Hareketi ikiye ayıralım: Yatayda ne oluyor, düşeyde ne oluyor?", "dugme": "Fırlatıcıya geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "20 m yükseklikte iki kargo var, hava direnci yok. Biri yatay fırlatılıyor, öbürü aynı anda serbest bırakılıyor. Hangisi önce yere değer?",
+          "secenekler": ["Serbest bırakılan", "İkisi aynı anda", "Yatay fırlatılan"],
+          "gercek": 1
+        },
+        {
+          "id": "gozlem",
+          "baslik": "Gözlemle ve ölç",
+          "yonerge": "Her 0,5 saniyede bir iz kaldı. Tabloyu incele. Fırlatılan kargo her 0,5 saniyede yatayda kaç metre ilerliyor?",
+          "vx": 10,
+          "sonuc": "iki kargo da 2 saniyede, aynı anda yere değdi.",
+          "yanlis": "1. saniyede x = 10 m. Bu yolu iki eşit 0,5 saniyede aldı.",
+          "aciklama": "0'dan 1 s'ye kadar 10 m, 1'den 2 s'ye kadar yine 10 m. Her 0,5 saniyede 5 m.",
+          "tamam": "Yatayda her aralıkta 5 m: Hız sabit. Düşeyde ise aralıklar giderek açılıyor.",
+          "ipuclari": ["t = 0, 1 ve 2 saniyedeki x değerlerine bak.", "1 saniyede 10 m ilerliyor. Yarım saniyede?"]
+        },
+        {
+          "id": "ayri",
+          "baslik": "Genelle",
+          "yonerge": "Gözlemden hangi sonuç çıkar?",
+          "secenekler": [
+            {
+              "m": "Yatay hareket sabit hızlı, düşey hareket sabit ivmelidir ve ikisi birbirini etkilemez.",
+              "dogru": true,
+              "neden": "Evet. Yer çekimi yalnızca düşeyde ivme verir. Düşme süresini yatay hız değiştirmez."
+            },
+            { "m": "Yatay hız büyüdükçe kargo havada daha uzun kalır.", "neden": "İki kargonun yatay hızları farklıydı ama aynı anda düştüler." },
+            { "m": "Yatay hız düşerken azalır.", "neden": "Tabloda yatay ilerleme her aralıkta 5 m. (Modelde hava direnci yok.)" }
+          ],
+          "ipuclari": ["Tablodaki iki y sütununu karşılaştır."]
+        },
+        {
+          "id": "platform",
+          "baslik": "Yatay hızı hesapla",
+          "yonerge": "Kargo 20 m yükseklikten yatay fırlatılacak, hedef 26 m uzakta. Yatay hız kaç olmalı? (g = 10 m/s²)",
+          "h": 20,
+          "uzak": 26,
+          "yanit": 13,
+          "pay": 0.6,
+          "kisa": "Kargo {x} m'ye düştü, kısa kaldı. Havada kalma süresini bilirsen gereken hızı bulabilirsin.",
+          "uzun": "Kargo {x} m'ye düştü, hedefi geçti. Havada kalma süresini bilirsen gereken hızı bulabilirsin.",
+          "aciklama": "Düşme süresi: 20 = 10·t²/2, t = 2 s. Yatay hız: 26 m ÷ 2 s = 13 m/s.",
+          "tamam": "Tam isabet! 2 saniyede 26 m: 13 m/s.",
+          "ipuclari": ["Önce düşeye bak: 20 m'yi kaç saniyede düşer? h = g·t²/2.", "t = 2 s. Bu sürede yatayda 26 m gitmeli."]
+        },
+        {
+          "id": "kule",
+          "baslik": "Kulenin üstünden aşır",
+          "yonerge": "Kargo yerden fırlatılıyor. 12 m'lik kuleyi aşıp 36 m uzaktaki hedefe insin. İki hızı da sen seç.",
+          "uzak": 36,
+          "pay": 1.2,
+          "kule": 18,
+          "kuleBoy": 12,
+          "cozum": [9, 20],
+          "carpti": "Kargo kuleye çarptı. Kule yolun tam ortasında: En yüksek nokta kulenin üstüne denk gelmeli ve 12 m'yi açıkça aşmalı.",
+          "kisa": "Kargo {x} m'ye indi, kısa kaldı.",
+          "uzun": "Kargo {x} m'ye indi, hedefi geçti.",
+          "aciklama": "Düşey hız 20 m/s olsun: 2 s çıkar, 2 s iner, havada 4 s kalır ve 20 m yükselir. Yatay hız: 36 ÷ 4 = 9 m/s.",
+          "tamam": "Kargo {t} saniye havada kaldı, kuleyi aştı ve hedefe indi!",
+          "ipuclari": ["Önce düşey hızı seç. En yüksek nokta: h = vy² ÷ (2g). 12 m'den fazla olmalı.", "Havada kalma süresi: t = 2·vy ÷ g.", "Yatay hız = 36 m ÷ t."]
+        }
+      ],
+      "bitis": [
+        { "kim": "havuc", "metin": "Tam hedefe! Artık tek kargo bile boşa gitmeyecek." },
+        { "kim": "sergio", "metin": "Karışık görünen eğriyi ikiye ayırınca iki basit harekete dönüştü.", "dugme": "Harika!" }
+      ],
+      "kavramlar": ["Yatayda sabit hızlı hareket", "Düşeyde sabit ivmeli hareket", "Hareketlerin bağımsızlığı", "Uçuş süresi"],
+      "odul": { "koprular": ["biyo", "mat", "kimya"], "arac": "Yörünge ölçer" },
+      "rozet": { "id": "kargo-ustasi", "ad": "Kargo Ustası", "nasil": "Kargoyu kulenin üstünden hedefe indir" }
+    },
+    {
+      "id": "11-isiga-don",
+      "mekanik": "fidan",
+      "istasyon": "fidan",
+      "veren": "brokoli",
+      "durum": "hazir",
+      "ders": "Biyoloji",
+      "unite": "1. Tema: Tepki",
+      "konu": "Bitkilerde yönelme hareketleri",
+      "kazanim": {
+        "kod": "BİY.11.1.4",
+        "metin": "Bitkilerde yönelme hareketlerini gözlemleyebileceği deney yapabilme",
+        "sinirlar": "Uyaran olarak ışık ve su. Hormonların oransal etkilerine girilmez. Işığın rengi ve miktarı ele alınmaz.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/biyoloji-dersi_20260819_142444_074.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Işığa Dön",
+      "kisa": "Fidanı ve kökü yönlendir",
+      "sure": "4-7 dk",
+      "amac": "Kontrollü deneyle bitkilerin uyarana yönelmesini gözlemlemek ve asimetrik büyümeyle açıklamak",
+      "tanitim": [
+        { "kim": "brokoli", "metin": "Fidanlarımın kimi dik, kimi yana eğik büyüyor. Kimse onlara dokunmuyor, kasları da yok." },
+        { "kim": "sergio", "metin": "Belki nedeni ışığın geldiği yöndür. Ama tahmin yetmez, deney kuralım.", "dugme": "Deneye başla" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Bir fidana yalnızca sağ taraftan ışık geliyor. Birkaç gün sonra gövdesi nasıl olur?",
+          "secenekler": ["Sağa, ışığa doğru kıvrılır", "Sola, ışıktan uzağa kıvrılır", "Dümdüz yukarı uzar"],
+          "gercek": 0
+        },
+        {
+          "id": "yon",
+          "baslik": "Işığın yönü",
+          "yonerge": "Soru: Işığın geldiği yön, gövdenin büyüme yönünü etkiler mi? Bunu sınayacak biçimde iki saksıyı ayarla ve büyümeyi izle.",
+          "ayni": "İki saksı birebir aynı. Karşılaştırabilmek için bir şey farklı olmalı.",
+          "ikisi": "İki şey birden farklı. Sonuç değişirse nedeni hangisi, bilemeyiz. Yalnız birini değiştir.",
+          "baska": "Bu deney ucun etkisini sınıyor. Soru ışığın yönüyle ilgili.",
+          "gormez": "Uçlar örtülüyken ikisi de dik büyüdü. Işığın etkisini görmek için uçları açık bırak.",
+          "aciklama": "İki saksının ucu da açık olmalı. Birine ışık yukarıdan, ötekine sağdan gelmeli.",
+          "tamam": "Tek fark ışığın yönüydü. Sağdan ışık alan fidan ışığa yöneldi.",
+          "ipuclari": ["Bağımsız değişken ışığın yönü. Onu iki saksıda farklı yap.", "Geri kalan her şeyi iki saksıda da aynı bırak: Uçlar açık olsun."]
+        },
+        {
+          "id": "uc",
+          "baslik": "Işığı algılayan yer",
+          "yonerge": "Soru: Fidan ışığın yönünü ucuyla mı algılıyor? İki saksıyı bu soruya göre ayarla.",
+          "ayni": "İki saksı birebir aynı. Hangi özelliği karşılaştırmak istiyorsun?",
+          "ikisi": "İki şey birden farklı. Yalnız ucu değiştir, ışık aynı kalsın.",
+          "baska": "Bu deney ışığın yönünü sınıyor. Onu az önce buldun, şimdi sıra uçta.",
+          "gormez": "Işık yukarıdan gelince ikisi de dik büyüdü. Farkı görmek için ışığı yandan ver.",
+          "aciklama": "İki saksıya da ışık sağdan gelmeli. Birinin ucu açık, ötekinin ucu örtülü olmalı.",
+          "tamam": "Ucu örtülü fidan ışığa yönelmedi. Işığın yönünü büyüyen uç algılıyor.",
+          "ipuclari": ["Bu kez iki saksıya da aynı yönden ışık ver.", "Işık yandan gelsin. Birinin ucunu ört, ötekini açık bırak."]
+        },
+        {
+          "id": "neden",
+          "baslik": "Nasıl kıvrılıyor?",
+          "yonerge": "Kas yok, eklem yok. Gövdeyi ışığa doğru kıvıran nedir?",
+          "secenekler": [
+            {
+              "m": "Gölgede kalan taraftaki hücreler daha çok uzar.",
+              "dogru": true,
+              "neden": "Evet. Oksin gölgede kalan tarafta birikir, o taraf daha çok uzar. Bu asimetrik büyüme gövdeyi ışığa kıvırır."
+            },
+            { "m": "Işık alan taraftaki hücreler daha çok uzar.", "neden": "Öyle olsaydı gövde ışıktan uzağa kıvrılırdı. Uzayan taraf dışta kalır." },
+            { "m": "Işık gövdeyi kendine çeker.", "neden": "Işık gövdeyi çekmez. Ucu örtülü fidan da aynı ışığı alıyordu ama yönelmedi." }
+          ],
+          "ipuclari": ["Bir şeridin bir yanı daha çok uzarsa şerit hangi yana kıvrılır?"]
+        },
+        {
+          "id": "kok",
+          "baslik": "Kök suya yöneliyor",
+          "yonerge": "Kök, suya doğru yönelir. Damlayı taşı, sonra kökü azar azar büyüt. Taşların arasından geçirip sarı halkaya ulaştır.",
+          "tur": "kok",
+          "bas": [0, 5.0],
+          "uyaran": [2, 3],
+          "engeller": [[-1.3, 3.0, 0.9, 3.4], [0.2, 1.7, 3.2, 2.1]],
+          "hedef": [1.4, 0.9, 0.4],
+          "parca": 14,
+          "boy": 230,
+          "cozum": [[-3.6, 4.2, 2], [-1.2, 2.2, 5], [3.6, 1.0, 3]],
+          "carpti": "Kök taşa dayandı, son parça geri alındı. Damlayı taşın açık ucunun ötesine, daha uzağa koy. Gerekirse bir parça daha geri al.",
+          "disari": "Kök toprağın dışına çıkıyor, son parça geri alındı.",
+          "uzun": "Kök çok uzadı ama halkaya varamadı. Baştan başlayalım.",
+          "tamam": "Kök, suyu izleyerek halkaya ulaştı. Uyarana doğru olan bu yönelme pozitif tropizmadır.",
+          "ipuclari": [
+            "Kök bir anda dönemez, yavaşça kıvrılır. Damlayı erkenden yana taşı.",
+            "Önce damlayı sola koyup taşın yanından dolaş, sonra sağa al.",
+            "Beğenmediğin parçayı geri alabilirsin."
+          ]
+        },
+        {
+          "id": "rota",
+          "baslik": "Pencereye giden yol",
+          "yonerge": "Lambayı taşıyarak fidanı rafların boşluklarından geçir ve sarı halkaya ulaştır. Raflar ışığı keser, unutma.",
+          "tur": "govde",
+          "bas": [0, 0.62],
+          "uyaran": [-3, 1.2],
+          "engeller": [[-4, 1.9, 0.6, 2.05], [2.6, 1.9, 4, 2.05], [-4, 3.7, -2.4, 3.85], [-0.4, 3.7, 4, 3.85]],
+          "hedef": [-0.4, 5.0, 0.45],
+          "parca": 14,
+          "boy": 260,
+          "cozum": [[3, 1.6, 1], [-1, 3.6, 5], [0.2, 4.8, 3]],
+          "carpti": "Fidan rafa değdi, son parça geri alındı. Bir parça daha geri al, lambayı boşluğun hizasına koyup yeniden büyüt.",
+          "disari": "Fidan panonun dışına çıkıyor, son parça geri alındı.",
+          "uzun": "Fidan çok uzadı ama halkaya varamadı. Baştan başlayalım.",
+          "tamam": "Fidan pencereye ulaştı! Işığın yerini değiştirerek büyümenin yönünü belirledin.",
+          "ipuclari": [
+            "Işık uca ulaşmıyorsa fidan ışığa kıvrılmaz, yavaş yavaş yukarı doğrulur. Işık çizgisini izle.",
+            "Önce lambayı sağ alta koy, fidan sağa eğilsin.",
+            "Sonra lambayı ikinci boşluğun altına taşı, en son halkaya yaklaştır."
+          ],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "brokoli", "metin": "Demek yana eğilmeleri bir sır değil, büyümenin kendisiymiş." },
+        { "kim": "sergio", "metin": "Uç algılıyor, gölgedeki taraf daha çok uzuyor, gövde kıvrılıyor.", "dugme": "İyi fikir" }
+      ],
+      "kavramlar": ["Yönelme (tropizma)", "Uyaran", "Asimetrik büyüme", "Oksin", "Kontrollü deney"],
+      "odul": { "koprular": [], "arac": "Büyüme günlüğü" },
+      "rozet": { "id": "isik-bahcivani", "ad": "Işık Bahçıvanı", "nasil": "Fidanı raflardan geçirip pencereye ulaştır" }
+    },
+    {
+      "id": "11-isaret-balonu",
+      "mekanik": "hiz",
+      "istasyon": "kimya",
+      "veren": "patlican",
+      "durum": "hazir",
+      "ders": "Kimya",
+      "unite": "1. Tema: Etkileşim",
+      "konu": "Tepkime hızına etki eden faktörler",
+      "kazanim": {
+        "kod": "KİM.11.1.7",
+        "metin": "Tepkime hızına etki eden faktörleri bilimsel sorgulayabilme",
+        "sinirlar": "Hız denklemi ve ortalama hız hesabı bu göreve girmez. Sonuçlar çarpışma teorisiyle ilişkilendirilir.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/kimya-dersi_20260819_143012_862.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "İşaret Balonu",
+      "kisa": "Tepkimeyi hızlandır",
+      "sure": "4-7 dk",
+      "amac": "Derişim, sıcaklık ve katalizörün tepkime hızına etkisini kontrollü deneyle bulup çarpışma teorisiyle açıklamak",
+      "tanitim": [
+        { "kim": "patlican", "metin": "Fırtına yaklaşıyor! Gemileri uyarmak için işaret balonunu şişirmeliyiz ama gaz çok yavaş oluşuyor." },
+        { "kim": "patlican", "metin": "Kırmızı ve mavi tanecikler yeterli enerjiyle ve uygun biçimde çarpışınca yeşil ürün oluşuyor. İzle!", "dugme": "Tezgâha geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Sağdaki kapta aynı hacimde iki kat tanecik var. Aynı sürede hangisinde daha çok ürün oluşur?",
+          "secenekler": ["Seyreltik kapta", "Derişik kapta", "İkisinde eşit"],
+          "gercek": 1
+        },
+        {
+          "id": "derisim",
+          "baslik": "Derişimin etkisi",
+          "yonerge": "Soru: Derişim tepkime hızını etkiler mi? İki kabı yalnız bu soruyu sınayacak biçimde ayarla.",
+          "ayni": "İki kap birebir aynı. Sorulan değişken farklı olmalı.",
+          "ikisi": "Birden çok değişken farklı. Hangisinin etkili olduğunu ayıramayız.",
+          "baska": "Bu deney başka bir değişkeni sınıyor. Soru derişimle ilgili.",
+          "aciklama": "Derişimler farklı, sıcaklık ve katalizör aynı olmalı.",
+          "tamam": "Derişik kapta aynı sürede daha çok ürün oluştu, eğrisi daha dik başladı.",
+          "ipuclari": ["Bağımsız değişken derişim.", "Sıcaklığı ve katalizörü iki kapta aynı bırak."]
+        },
+        {
+          "id": "sicaklik",
+          "baslik": "Sıcaklığın etkisi",
+          "yonerge": "Soru: Sıcaklık tepkime hızını etkiler mi? Deneyi kur.",
+          "ayni": "İki kap birebir aynı. Sorulan değişken farklı olmalı.",
+          "ikisi": "Birden çok değişken farklı. Yalnız sıcaklığı değiştir.",
+          "baska": "Bu deney başka bir değişkeni sınıyor. Soru sıcaklıkla ilgili.",
+          "aciklama": "Biri 20 °C, biri 40 °C olmalı. Derişim ve katalizör aynı kalmalı.",
+          "tamam": "Sıcak kapta tanecikler hızlandı ve ürün daha çabuk oluştu.",
+          "ipuclari": ["Bağımsız değişken sıcaklık.", "İki kaba da aynı derişimi seç."]
+        },
+        {
+          "id": "katalizor",
+          "baslik": "Katalizörün etkisi",
+          "yonerge": "Soru: Katalizör tepkime hızını etkiler mi? Deneyi kur. Taneciklerin hızına da dikkat et.",
+          "ayni": "İki kap birebir aynı. Sorulan değişken farklı olmalı.",
+          "ikisi": "Birden çok değişken farklı. Yalnız katalizörü değiştir.",
+          "baska": "Bu deney başka bir değişkeni sınıyor. Soru katalizörle ilgili.",
+          "aciklama": "Birinde katalizör var, birinde yok. Derişim ve sıcaklık aynı kalmalı.",
+          "tamam": "Tanecikler hızlanmadı ama ürün daha çabuk oluştu. Katalizör tepkimeye başka bir yol açtı.",
+          "ipuclari": ["Bağımsız değişken katalizör.", "İki kaba da aynı derişimi ve sıcaklığı seç."]
+        },
+        {
+          "id": "neden",
+          "baslik": "Çarpışma teorisi",
+          "yonerge": "Her değişiklik tepkimeyi asıl hangi yoldan hızlandırır?",
+          "yerler": ["Daha sık çarpışma", "Eşiği aşanların oranı artar"],
+          "ogeler": [
+            {
+              "m": "Derişimi artırmak",
+              "yer": 0,
+              "neden": "Aynı hacimde tanecik sayısı artınca birim zamandaki çarpışma sayısı artar. Eşiği aşan çarpışmaların oranı değişmez."
+            },
+            { "m": "Katıyı toz hâline getirmek", "yer": 0, "neden": "Temas yüzeyi artınca katının daha çok taneciği çarpışabilir." },
+            {
+              "m": "Katalizör eklemek",
+              "yer": 1,
+              "neden": "Katalizör daha düşük aktivasyon enerjili bir yol sağlar. Eşik düşünce çarpışmaların daha büyük bölümü onu aşar."
+            }
+          ],
+          "tamam": "Sıcaklık ikisini de yapar: Tanecikler daha sık çarpışır, asıl etkisi ise eşiği aşan çarpışmaların oranını artırmasıdır.",
+          "ipuclari": ["Tanecik ya da yüzey artınca ne olur? Peki eşik düşünce?", "Katalizörlü kapta tanecikler hızlanmamıştı."]
+        },
+        {
+          "id": "balon",
+          "baslik": "Balonu yetiştir",
+          "yonerge": "10 saniyede en az 30 ürün oluşmalı. 60 °C'nin üstünde ürün bozunuyor. Bütçe 10. Derişimi, sıcaklığı ve katalizörü ayarla.",
+          "hedef": 30,
+          "cozum": [40, 30, false],
+          "sicak": "60 °C'nin üstünde ürün bozunuyor. Daha düşük sıcaklıkta başka bir yol ara.",
+          "yetmez": "Bu kadar tepkenle 30 ürün oluşamaz. Tepken miktarı ürünü sınırlıyor.",
+          "yavas": "10 saniyede {u} ürün oluştu. Tepkimeyi biraz daha hızlandır.",
+          "pahali": "Balon doldu ama bütçe aşıldı. Hangi değişikliği azaltabilirsin?",
+          "aciklama": "40 tanecik ve 30 °C yetiyor. Yüksek derişim çarpışmaları sıklaştırıyor, biraz ısıtmak eşiği aşanları artırıyor.",
+          "tamam": "Balon havalandı! Hızı artıran etmenleri bütçeye göre birleştirdin.",
+          "ipuclari": [
+            "Önce tepken miktarına bak: 30 ürün için her türden 30'dan fazla tanecik koy. Tepkenler azaldıkça tepkime yavaşlar.",
+            "Derişimi yükselt, sonra sıcaklığı azar azar artır.",
+            "Bütçeyi izle. Katalizör her zaman en ucuz yol olmayabilir."
+          ]
+        }
+      ],
+      "bitis": [
+        { "kim": "patlican", "metin": "Balon göründü, gemiler limana dönüyor!" },
+        { "kim": "sergio", "metin": "Daha sık ve eşiği aşan çarpışmalar. Bütün hüner oradaymış.", "dugme": "Güzel bağlantı" }
+      ],
+      "kavramlar": ["Tepkime hızı", "Etkin çarpışma", "Aktivasyon enerjisi", "Derişim", "Katalizör"],
+      "odul": { "koprular": [], "arac": "Tepkime sayacı" },
+      "rozet": { "id": "balon-ustasi", "ad": "Balon Ustası", "nasil": "İşaret balonunu zamanında ve bütçeye uygun şişir" }
+    },
+    {
+      "id": "11-donme-dolap",
+      "mekanik": "dolap",
+      "istasyon": "mat",
+      "veren": "limon",
+      "durum": "hazir",
+      "ders": "Matematik",
+      "unite": "3. Tema: Nicelikler ve Değişimler",
+      "konu": "Trigonometrik denklemler",
+      "kazanim": {
+        "kod": "MAT.11.3.2",
+        "metin": "Trigonometrik fonksiyonlarla ifade edilebilen denklemleri içeren problemleri çözebilme",
+        "sinirlar": "Trigonometrik fonksiyonların birinci kuvvetleriyle sınırlı. Fonksiyonu kurma adımı MAT.11.3.1 ile bağlantılıdır.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/matematik-dersi_20260819_143102_154.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Dönme Dolap",
+      "kisa": "Yüksekliği denklemle bul",
+      "sure": "3-6 dk",
+      "amac": "Periyodik bir hareketi trigonometrik fonksiyonla ifade edip denklemi grafik ve hesapla çözmek",
+      "tanitim": [
+        { "kim": "limon", "metin": "Dönme dolabın ışık gösterisi bozuldu. Kırmızı kabin doğru yükseklikteyken ışık yanmalı." },
+        { "kim": "limon", "metin": "Yarıçap 5 m, merkez yerden 6 m yukarıda. Bir tur 24 saniye.", "dugme": "Dolaba bak" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Kırmızı kabin en alttan başlıyor ve dolap sabit hızla dönüyor. Yükseklik-zaman grafiği nasıl görünür?",
+          "secenekler": ["Düz çizgilerle çıkıp inen bir zikzak", "Yumuşak bir dalga", "Sürekli yükselen bir doğru"],
+          "gercek": 1
+        },
+        {
+          "id": "izle",
+          "baslik": "Ölç ve işaretle",
+          "yonerge": "Zamanı değiştir, kırmızı kabinin yüksekliğini kaydet. En az dört nokta al; en alt ve en üst nokta da olsun.",
+          "ayni": "Bu anı kaydettin. Zamanı değiştir.",
+          "eksik": "t = 0 ya da 24 ile t = 12 anlarını da kaydet.",
+          "tamam": "En alçak 1 m, en yüksek 11 m. Hareket 24 saniyede bir tekrar ediyor.",
+          "ipuclari": ["0, 6, 12 ve 18. saniyeleri dene."]
+        },
+        {
+          "id": "kur",
+          "baslik": "Fonksiyonu kur",
+          "yonerge": "h(t) = s - k · cos(2πt / T). Sürgüleri ayarla, eğri ölçtüğün noktalardan geçsin.",
+          "orta": "Eğrinin orta yüksekliği tutmuyor. En alçak ile en yüksek değerin tam ortası kaç?",
+          "uzaklik": "Orta yükseklik doğru. Eğri ortadan en çok kaç metre uzaklaşmalı?",
+          "periyot": "Yükseklikler doğru. Eğri kaç saniyede bir tekrar etmeli?",
+          "aciklama": "Orta (1 + 11) ÷ 2 = 6, uzaklık 11 - 6 = 5, periyot 24.",
+          "tamam": "h(t) = 6 - 5 · cos(2πt / 24). Merkez yüksekliği s, yarıçap k, bir tur süresi T oldu.",
+          "ipuclari": ["En alçak 1, en yüksek 11. Ortalamaları s değerini verir.", "k, ortadan en üste olan uzaklıktır. T, bir turun süresidir."]
+        },
+        {
+          "id": "denklem",
+          "baslik": "Işık ne zaman yanmalı?",
+          "yonerge": "Işık, kabin 8,5 m'deyken yanacak. 6 - 5 · cos(2πt / 24) = 8,5 denkleminin ilk turdaki iki çözümünü bul.",
+          "ayni": "İki an birbirinden farklı olmalı.",
+          "biri": "Bir an doğru, öteki değil. Yatay çizginin eğriyi kestiği öbür noktayı bul.",
+          "hic": "Bu anlarda yükseklik istenen değerde değil. Yatay çizginin eğriyi kestiği yerlere bak.",
+          "aciklama": "cos(2πt / 24) = -1/2. 2πt / 24 = 2π/3 ya da 4π/3, yani t = 8 ve t = 16.",
+          "tamam": "t = 8 s ve t = 16 s. Kabin birinde çıkıyor, ötekinde iniyor.",
+          "ipuclari": ["Önce kosinüsü yalnız bırak: 5 · cos(...) = 6 - 8,5", "Kosinüsü -1/2 olan açılar 2π/3 ve 4π/3.", "2πt / 24 = 2π/3 ise t = 24 ÷ 3"]
+        },
+        {
+          "id": "yeni",
+          "baslik": "Yavaş tur",
+          "yonerge": "Akşam dolap yavaşlıyor: Bir tur 36 s. Müzik, kabin 3,5 m'deyken çalacak. 6 - 5 · cos(2πt / 36) = 3,5 denklemini çöz.",
+          "ayni": "İki an birbirinden farklı olmalı.",
+          "biri": "Bir an doğru, öteki değil. Yatay çizginin eğriyi kestiği öbür noktayı bul.",
+          "hic": "Bu anlarda yükseklik istenen değerde değil. Yatay çizginin eğriyi kestiği yerlere bak.",
+          "aciklama": "cos(2πt / 36) = 1/2. 2πt / 36 = π/3 ya da 5π/3, yani t = 6 ve t = 30.",
+          "tamam": "t = 6 s ve t = 30 s. Periyot değişti, yöntem aynı kaldı.",
+          "ipuclari": ["Kosinüsü yalnız bırak: 5 · cos(...) = 6 - 3,5", "Kosinüsü 1/2 olan açılar π/3 ve 5π/3.", "2πt / 36 = π/3 ise t = 36 ÷ 6"]
+        },
+        {
+          "id": "iki",
+          "baslik": "Neden iki çözüm?",
+          "yonerge": "Bir turda 8,5 m yüksekliğe iki kez ulaşıldı. Hangi yükseklikte yalnız bir kez olurdu?",
+          "secenekler": [
+            { "m": "11 m'de", "neden": "Evet. En üst noktada cos(2πt / 24) = -1 olur ve bu, turda yalnız bir kez gerçekleşir.", "dogru": true },
+            { "m": "6 m'de", "neden": "Merkez hizasından bir çıkarken, bir inerken geçilir: t = 6 ve t = 18." },
+            { "m": "12 m'de", "neden": "Dolap en çok 11 m'ye çıkar. 12 m için denklemin çözümü yoktur." }
+          ],
+          "ipuclari": ["Yatay çizgiyi yukarı kaydırdığını düşün. Eğriye ne zaman tek noktada değer?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "limon", "metin": "Işık ve müzik tam zamanında! Kuyruk şimdiden uzadı." },
+        { "kim": "sergio", "metin": "Tekrar eden her hareketin bir ritmi var. Onu yazınca zamanı da bulunuyor.", "dugme": "Haydi" }
+      ],
+      "kavramlar": ["Periyot", "Kosinüs fonksiyonu", "Trigonometrik denklem", "En büyük ve en küçük değer", "Radyan"],
+      "odul": { "koprular": [], "arac": "Tur saati" },
+      "rozet": { "id": "dolap-ustasi", "ad": "Dolap Ustası", "nasil": "Işığı ve müziği doğru anlara ayarla" }
+    }
+  ]
+}

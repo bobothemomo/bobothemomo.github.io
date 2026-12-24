@@ -1,0 +1,436 @@
+{
+  "sinif": 9,
+  "program": "Türkiye Yüzyılı Maarif Modeli",
+  "gorevler": [
+    {
+      "id": "9-piksel-rotasi",
+      "mekanik": "vektor",
+      "istasyon": "fizik",
+      "veren": "havuc",
+      "durum": "hazir",
+      "ders": "Fizik",
+      "unite": "2. Ünite: Kuvvet ve Hareket",
+      "konu": "Vektörlerin toplanması",
+      "kazanim": {
+        "kod": "FİZ.9.2.4",
+        "metin": "Vektörlerin toplanmasında kullanılan uç uca ekleme ve paralelkenar yöntemi ile bileşenlerine ayırma işlemine ilişkin tümevarımsal akıl yürütebilme",
+        "sinirlar": "Kareli düzlemde, dik koordinat sisteminde. Trigonometrik hesap yok.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fizik-dersi_20260819_142915_270.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Piksel'in Rotası",
+      "kisa": "Vektörlerle uçuş planla",
+      "sure": "4-7 dk",
+      "amac": "Vektörleri uç uca ekleme ve paralelkenar yöntemiyle toplamak, bir vektörü bileşenlerine ayırmak",
+      "tanitim": [
+        { "kim": "havuc", "metin": "Piksel'in uçuş bilgisayarı bozuldu. Artık yalnızca ok biçiminde komut anlıyor." },
+        { "kim": "sergio", "metin": "Büyüklüğü ve yönü olan oklar, yani vektörler. Kareli pistte hatırlatırız.", "dugme": "Piste geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "ucuca",
+          "baslik": "Uç uca ekle",
+          "yonerge": "Piksel önce A, sonra B kadar gidecek. Mavi oku sürükle: B'nin başlangıcı, A'nın ucuna gelsin.",
+          "tamam": "A'nın başlangıcından B'nin ucuna çizilen sarı ok bileşkedir: {R}.",
+          "ipuclari": ["Okun sivri tarafı ucu, düz tarafı başlangıcıdır.", "B okunun yönünü ve boyunu değiştirmeden taşı. Düz tarafı turuncu okun sivri ucuna değsin."]
+        },
+        {
+          "id": "sira",
+          "baslik": "Sıra önemli mi?",
+          "yonerge": "Piksel bu kez önce B, sonra A kadar giderse nereye varır?",
+          "secenekler": ["Aynı noktaya", "Daha uzak bir noktaya", "Daha yakın bir noktaya"],
+          "gercek": 0
+        },
+        {
+          "id": "oruntu",
+          "baslik": "Ne fark ettin?",
+          "yonerge": "Piksel şimdi önce B, sonra A kadar uçtu. İki uçuşu karşılaştır. Hangi genelleme doğru?",
+          "secenekler": [
+            {
+              "m": "Vektörler hangi sırayla uç uca eklenirse eklensin bileşke aynıdır.",
+              "dogru": true,
+              "neden": "Evet, A + B = B + A. İzlenen yol değişir ama başlangıçtan varışa giden vektör değişmez."
+            },
+            {
+              "m": "Bileşkenin büyüklüğü her zaman iki vektörün büyüklükleri toplamıdır.",
+              "neden": "Sarı oka bak: A ile B'nin boylarının toplamından kısa. Yönleri farklı olunca boylar doğrudan toplanmaz."
+            },
+            { "m": "Bileşke, en son eklenen vektörün yönündedir.", "neden": "İki denemede son vektör farklıydı ama sarı okun yönü aynı kaldı." }
+          ],
+          "ipuclari": ["İki denemede de Piksel'in başladığı ve durduğu kareleri düşün."],
+          "gordu": "Bileşke yine {R}. Varılan nokta aynı."
+        },
+        {
+          "id": "paralel",
+          "baslik": "Paralelkenar yöntemi",
+          "yonerge": "Bu kez iki ok aynı noktadan başlıyor. Paralelkenarı tamamlayan dördüncü köşeye sarı topu koy.",
+          "tamam": "Paralelkenar tamam. Ortak başlangıçtan bu köşeye çizilen köşegen bileşkedir.",
+          "uc": "Burası okların birinin ucu. Dördüncü köşe, her okun ucundan öteki oka paralel çizilen doğruların kesiştiği yerdir.",
+          "uzak": "Bu noktayla şekil paralelkenar olmuyor. Karşılıklı kenarlar eşit ve paralel olmalı.",
+          "ipuclari": ["A'nın ucundan başla ve B kadar git. Nereye vardın?", "B: 2 birim sağa, 4 birim yukarı. A'nın ucuna bunu ekle."]
+        },
+        {
+          "id": "bilesen",
+          "baslik": "Bileşenlerine ayır",
+          "yonerge": "Sarı vektörü biri yatay, biri düşey iki vektörle oluştur. Sağ ve yukarı artı, sol ve aşağı eksi.",
+          "vektorler": [[5, 3], [-4, 2]],
+          "ara": "Doğru. Şimdi bir de sola giden vektörü dene.",
+          "tamam": "Yatay ve düşey bileşen uç uca eklenince yine sarı vektörü verdi.",
+          "yatay": "Yatay bileşen tutmuyor. Sarı okun başlangıcından ucuna kaç kare yatay gidiliyor?",
+          "dusey": "Düşey bileşen tutmuyor. Sarı okun ucu kaç kare yukarıda?",
+          "yon": "Büyüklük doğru, yön ters. Sağa giden bileşen artı, sola giden bileşen eksi olur.",
+          "ipuclari": ["Sarı okun başlangıcından önce yatay, sonra düşey ilerle.", "Kareleri say: Kaç kare yana, kaç kare yukarı?"]
+        },
+        {
+          "id": "rota",
+          "baslik": "Fırtınadan kaçır",
+          "yonerge": "Dört komuttan ikisini seç. Toplamları hedefe götürsün, yol da fırtınalardan geçmesin.",
+          "bas": [1, 1],
+          "hedef": [8, 4],
+          "kartlar": { "K": [5, 0], "L": [2, 3], "M": [4, 2], "N": [-1, 3] },
+          "firtina": [[4, 1], [6, 2]],
+          "cozum": ["L", "K"],
+          "aciklama": "Hedefe 7 sağa, 3 yukarı gerekiyor: L + K. Önce L uçulursa fırtınalar altta kalır.",
+          "tamam": "Hedefe vardı! Toplam 7 sağa, 3 yukarı. Sıra bileşkeyi değiştirmedi ama yolu değiştirdi.",
+          "sirali": "Toplam doğru, ama yol fırtınadan geçti. Toplamı bozmadan yolu nasıl değiştirirsin?",
+          "firtinada": "Fırtınaya girdi. Hedefe kaç birim sağa ve yukarı gitmen gerektiğini say.",
+          "uzak": "Hedefe varamadı. Seçtiğin iki vektörün toplamı 7 sağa, 3 yukarı olmalı.",
+          "ipuclari": [
+            "Önce başlangıçtan hedefe giden bileşkeyi bul: Kaç sağa, kaç yukarı?",
+            "Sağa gidenlerin toplamı 7, yukarı gidenlerin toplamı 3 olan iki kartı ara.",
+            "A + B = B + A olduğunu hatırla. Sırayı değiştirirsen varış aynı kalır."
+          ]
+        }
+      ],
+      "bitis": [
+        { "kim": "piksel", "metin": "Uçuş bilgisayarım düzeldi! Artık okları toplayabiliyorum." },
+        { "kim": "sergio", "metin": "Aynı bileşkeye birçok yoldan ulaşılıyor. Güvenli olanı seçmek bize kalmış.", "dugme": "Harika!" }
+      ],
+      "kavramlar": ["Vektörel büyüklük", "Uç uca ekleme", "Paralelkenar yöntemi", "Bileşke", "Bileşenlerine ayırma"],
+      "odul": { "koprular": ["biyo", "mat", "kimya"], "arac": "Rota çizici" },
+      "rozet": { "id": "rota-ustasi", "ad": "Rota Ustası", "nasil": "Piksel'i fırtınadan kaçırarak hedefe ulaştır" }
+    },
+    {
+      "id": "9-kulenin-boyu",
+      "mekanik": "benzer",
+      "istasyon": "mat",
+      "veren": "limon",
+      "durum": "hazir",
+      "ders": "Matematik",
+      "unite": "4. Tema: Eşlik ve Benzerlik",
+      "konu": "Benzer üçgenlerle ölçme",
+      "kazanim": {
+        "kod": "MAT.9.4.5",
+        "metin": "Eşlik ve benzerlikle ilgili çıkarım ve teoremleri içeren problemleri çözebilme",
+        "sinirlar": "Açı-Açı benzerliği ve benzerlik oranı. Trigonometrik oran kullanılmaz.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/matematik-dersi_20260819_143102_154.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Kulenin Boyu",
+      "kisa": "Tırmanmadan yükseklik ölç",
+      "sure": "3-6 dk",
+      "amac": "Benzer üçgenlerin kenar oranlarını kullanarak doğrudan ölçülemeyen bir yüksekliği bulmak",
+      "tanitim": [
+        { "kim": "limon", "metin": "Kulenin tepesine yeni bir kristal takacağım ama boyunu bilmiyorum. Merdivenim de yok." },
+        { "kim": "sergio", "metin": "Güneş var, gölge var, bir de çubuk. Belki tırmanmamıza gerek yoktur.", "dugme": "Ölçmeye başla" }
+      ],
+      "adimlar": [
+        {
+          "id": "cubuk",
+          "baslik": "Çubuk ve gölgesi",
+          "yonerge": "Çubuğun boyunu değiştir ve gölgesini ölç. En az üç farklı boy dene, oranı izle. Çubuğu sürükleyip yerini de değiştirebilirsin.",
+          "ayni": "Bu boyu ölçtün. Çubuğun boyunu değiştir.",
+          "tamam": "Boy değişse de gölge ÷ boy oranı hep 1,50 kaldı.",
+          "ipuclari": ["Boy sürgüsünü değiştir, sonra gölgeyi ölç.", "Tablonun son sütununa bak. Değişiyor mu?"]
+        },
+        {
+          "id": "neden",
+          "baslik": "Oran neden sabit?",
+          "yonerge": "Çubuk, gölgesi ve ışın bir üçgen oluşturuyor. Kule için de öyle. Oranların eşit olmasının nedeni hangisi?",
+          "secenekler": [
+            {
+              "m": "Üçgenlerin ikişer açısı eşit olduğundan üçgenler benzerdir.",
+              "dogru": true,
+              "neden": "Evet, Açı-Açı benzerliği. Güneş ışınları paralel gelir, yerle yaptıkları açı eşittir. Çubuk da kule de yere diktir."
+            },
+            { "m": "Çubuk ile kule aynı renkte ışık aldığı için.", "neden": "Işığın rengi üçgenin açılarını değiştirmez. Işınların yerle yaptığı açıyı düşün." },
+            { "m": "Üçgenler eş olduğu için.", "neden": "Eş üçgenlerin kenarları da eşit olurdu. Kule çubuktan çok daha uzun." }
+          ],
+          "ipuclari": ["Benzerlik için iki açının eşit olması yeter. Her iki üçgende de bir dik açı var."]
+        },
+        {
+          "id": "kule",
+          "baslik": "Kulenin boyu",
+          "yonerge": "Çubukla kulenin gölgeleri aynı anda ölçüldü. Kulenin boyu kaç metre?",
+          "veri": "Çubuk 2 m, gölgesi 3 m. Kulenin gölgesi 9 m.",
+          "farkli": 8,
+          "fark": "Gölgeyle boyun farkı sabit değil, oranı sabit. Tabloda fark her ölçümde değişmişti.",
+          "kucuk": "Bu boyda bir kulenin gölgesi 9 m'den kısa olurdu. Benzerlik oranını kur.",
+          "buyuk": "Bu boyda bir kulenin gölgesi 9 m'den uzun olurdu. Benzerlik oranını kur.",
+          "aciklama": "Gölgeler oranı 9 ÷ 3 = 3. Boylar oranı da 3: 2 × 3 = 6 m.",
+          "tamam": "9 ÷ 3 = 3, benzerlik oranı 3. Kulenin boyu 2 × 3 = 6 m.",
+          "ipuclari": ["Kulenin gölgesi çubuğun gölgesinin kaç katı?", "Benzer üçgenlerde bütün karşılıklı kenarlar aynı oranda büyür."]
+        },
+        {
+          "id": "ayna",
+          "baslik": "Bulutlu günün yöntemi",
+          "yonerge": "Güneş gitti, gölge yok. Yerdeki aynayı öyle bir yere koy ki {ad} aynada kulenin tepesini görsün.",
+          "veri": "{ad'in} gözü yerden 1,2 m yüksekte ve kuleden 9 m uzakta. Işık aynadan eşit açıyla yansır.",
+          "goz": 1.2,
+          "sergio": 9,
+          "yanit": 7.5,
+          "alcak": "{ad} kulenin tepesinin altını görüyor. Aynayı {ad'e} yaklaştır, kuleden uzaklaştır.",
+          "yuksek": "Bakış çizgisi kulenin üstünden geçiyor. Aynayı kuleye yaklaştır.",
+          "aciklama": "Boyların oranı 6 ÷ 1,2 = 5. Aynanın iki yanındaki uzaklıkların oranı da 5 olmalı: 7,5 m ve 1,5 m.",
+          "tamam": "7,5 ÷ 1,5 = 5 ve 6 ÷ 1,2 = 5. Aynanın iki yanındaki üçgenler benzer.",
+          "ipuclari": [
+            "Aynanın iki yanında da birer dik üçgen var ve aynadaki açıları eşit.",
+            "Kule {ad'in} göz yüksekliğinin kaç katı? 6 ÷ 1,2",
+            "9 metreyi biri diğerinin 5 katı olacak şekilde ikiye böl."
+          ]
+        },
+        {
+          "id": "kosul",
+          "baslik": "Yöntemin koşulu",
+          "yonerge": "Limon çubuğun gölgesini sabah, kulenin gölgesini öğlen ölçmek istiyor. Ne dersin?",
+          "secenekler": [
+            {
+              "m": "Olmaz. Güneş'in açısı değişir, üçgenler benzer olmaz.",
+              "dogru": true,
+              "neden": "Doğru. Sabah ile öğlen ışınların yerle yaptığı açı farklı. Gölgeler aynı anda ölçülmeli."
+            },
+            { "m": "Olur. Çubuğun boyu değişmediği için sonuç aynı çıkar.", "neden": "Çubuğun boyu aynı kalır ama gölgesinin boyu gün içinde değişir." },
+            { "m": "Olur. Kule çubuktan uzun olduğu sürece fark etmez.", "neden": "Hangisinin uzun olduğu değil, açıların eşit olup olmadığı önemli." }
+          ],
+          "ipuclari": ["Benzerlik için hangi açıların eşit olması gerekiyordu? Bu açı gün boyunca aynı kalır mı?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "limon", "metin": "6 metre! Kristali tam ölçüsünde hazırlayabilirim." },
+        { "kim": "sergio", "metin": "Küçük bir üçgeni ölçtük, büyük olanı hesapladık. Benzerlik işte bu işe yarıyor.", "dugme": "İyi fikir" }
+      ],
+      "kavramlar": ["Benzer üçgenler", "Açı-Açı benzerliği", "Benzerlik oranı", "Orantılı kenarlar"],
+      "odul": { "koprular": [], "arac": "Ölçüm aynası" },
+      "rozet": { "id": "golge-haritaci", "ad": "Uzaktan Ölçen", "nasil": "Kulenin boyunu tırmanmadan bul" }
+    },
+    {
+      "id": "9-element-rafi",
+      "mekanik": "periyot",
+      "istasyon": "kimya",
+      "veren": "patlican",
+      "durum": "hazir",
+      "ders": "Kimya",
+      "unite": "1. Tema: Etkileşim",
+      "konu": "Periyodik özellikler",
+      "kazanim": {
+        "kod": "KİM.9.1.8",
+        "metin": "Elementlerin periyodik özelliklerinin periyodik tablodaki değişimini çözümleyebilme",
+        "sinirlar": "A grubu, 2. ve 3. periyot; potasyum yalnız grup eğilimini göstermek için kullanılır. Atom yarıçapı kesin sınır gibi sunulmaz. İyonlaşma enerjisindeki düzensizlikler küresel simetriyle açıklanır.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/kimya-dersi_20260819_143012_862.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Element Rafı",
+      "kisa": "Kayıp elementleri yerine koy",
+      "sure": "4-7 dk",
+      "amac": "Atom yarıçapı, iyonlaşma enerjisi ve elektronegatifliğin periyodik tablodaki değişimini gerçek veriyle çözümlemek",
+      "tanitim": [
+        { "kim": "patlican", "metin": "Raf devrildi, element küreleri karıştı! Etiketler de düştü." },
+        { "kim": "patlican", "metin": "Atomun keskin bir sınırı yok. Küreler, bağ uzunluklarından hesaplanan yarıçapları gösteriyor.", "dugme": "Rafa bak" }
+      ],
+      "adimlar": [
+        {
+          "id": "kayip",
+          "baslik": "Kayıp üç atom",
+          "yonerge": "3. periyottaki üç yer boş. Öndeki A, B ve C kürelerini boyutlarına bakarak uygun gruba yerleştir.",
+          "kayip": ["Na", "Si", "Cl"],
+          "sira": ["Si", "Cl", "Na"],
+          "yerler": ["1A", "4A", "7A"],
+          "ogeler": [
+            { "m": "A küresi (111 pm)", "yer": 1, "neden": "A, 3A ile 5A'daki kürelerin arasında bir boyutta: Alüminyumdan küçük, fosfordan büyük." },
+            { "m": "B küresi (102 pm)", "yer": 2, "neden": "B üçünün en küçüğü. Periyotta sağa gidildikçe yarıçap genel olarak azalır." },
+            { "m": "C küresi (166 pm)", "yer": 0, "neden": "C üçünün en büyüğü. Periyodun başındaki atom en büyüktür." }
+          ],
+          "tamam": "Periyotta soldan sağa gidildikçe atom yarıçapı genel olarak azalıyor.",
+          "ipuclari": ["2. periyodun kürelerine bak: Soldan sağa boyutları nasıl değişiyor?", "En büyük küre periyodun hangi ucuna uyar?"]
+        },
+        {
+          "id": "grup",
+          "baslik": "Grupta aşağı in",
+          "yonerge": "1A grubunda lityumun altında sodyum, onun altında potasyum var. Potasyumun yarıçapı için ne beklersin?",
+          "secenekler": ["Sodyumdan büyük", "Sodyumla aynı", "Sodyumdan küçük"],
+          "gercek": 0
+        },
+        {
+          "id": "neden",
+          "baslik": "İki eğilimin nedeni",
+          "yonerge": "Potasyum en büyük çıktı (203 pm). Periyotta sağa gidince küçülmeyi, grupta aşağı inince büyümeyi hangisi açıklar?",
+          "secenekler": [
+            {
+              "m": "Periyotta çekirdek yükü artar, katman sayısı aynıdır. Grupta katman sayısı artar.",
+              "dogru": true,
+              "neden": "Evet. Aynı katmandaki elektronlar daha güçlü çekilince atom küçülür. Yeni katman eklenince büyür."
+            },
+            { "m": "Periyotta elektron sayısı artınca atom hep büyür.", "neden": "Rafta tersini gördün: Lityumdan flora elektron sayısı artarken yarıçap azaldı." },
+            { "m": "Kütlesi büyük olan atomun yarıçapı da büyüktür.", "neden": "Klor sodyumdan ağırdır ama yarıçapı daha küçüktür. Kütle bu eğilimi açıklamaz." }
+          ],
+          "ipuclari": ["Periyotta katman sayısı değişiyor mu? Peki çekirdekteki proton sayısı?"]
+        },
+        {
+          "id": "bozan",
+          "baslik": "Düzeni bozan ikili",
+          "yonerge": "Sütunlar 2. periyodun 1. iyonlaşma enerjilerini gösteriyor (kJ/mol). Soldan sağa genel olarak artıyor. Bu artışı bozan iki elementi seç.",
+          "iki": "İki element seçmelisin.",
+          "onceki": "Yükselen sütunu değil, ondan sonra düşen sütunu ara.",
+          "yanlis": "Seçtiklerinden en az biri artışa uyuyor. Kendinden önceki sütundan kısa olanları ara.",
+          "aciklama": "Bor (801) berilyumdan (900), oksijen (1314) azottan (1402) küçük.",
+          "tamam": "Bor ve oksijen. Berilyumun dolu 2s, azotun yarı dolu 2p orbitalleri kararlıdır (küresel simetri); elektronları daha zor kopar.",
+          "ipuclari": ["Her sütunu solundakiyle karşılaştır.", "Artış iki yerde kesiliyor. Düşen sütunlar hangileri?"]
+        },
+        {
+          "id": "gizemli",
+          "baslik": "Etiketsiz kartlar",
+          "yonerge": "Etiketi silinmiş iki element kartı var. Değerlerine bak, kartın raftaki hangi elemente ait olduğunu periyot ve grup seçerek göster.",
+          "gizem": ["P", "Be"],
+          "aciklamalar": [
+            "Yarıçapı ve elektronegatifliği 3. periyodun ortasıyla sağı arasına uyuyor: Fosfor, 5A.",
+            "Yarıçapı 2. periyodun başına yakın, elektronegatifliği 1,57: Berilyum, 2A."
+          ],
+          "ara": "Bu kart fosforunmuş! Sıradaki kart geldi.",
+          "asagi": "Periyot tutmuyor. Yarıçapı ve elektronegatifliği birlikte düşün, bir alt periyoda bak.",
+          "yukari": "Periyot tutmuyor. Yarıçapı ve elektronegatifliği birlikte düşün, bir üst periyoda bak.",
+          "saga": "Periyot doğru. Elektronegatifliği daha büyük olan sağ tarafa ilerle.",
+          "sola": "Periyot doğru. Elektronegatifliği daha küçük olan sol tarafa ilerle.",
+          "tamam": "İki kartın da sahibini buldun. Üç özelliği birlikte kullanarak konumlarını belirledin.",
+          "ipuclari": [
+            "Önce yarıçapa bakıp periyodu tahmin et, sonra elektronegatiflikle grubu daralt.",
+            "Elektronegatiflik periyotta sağa doğru artar. 1,0 sola, 3,0 sağa yakındır.",
+            "Raftaki küreleri gizli elementin yarıçapıyla karşılaştır."
+          ]
+        },
+        {
+          "id": "kuresel",
+          "baslik": "Neden düşüyor?",
+          "yonerge": "Berilyumun elektron dizilimi 1s² 2s², azotunki 1s² 2s² 2p³. Bor ile oksijenin iyonlaşma enerjisi neden onlardan küçük?",
+          "secenekler": [
+            {
+              "m": "Berilyum ve azot küresel simetriktir, elektron koparmak daha çok enerji ister.",
+              "dogru": true,
+              "neden": "Evet. Tam dolu s ve yarı dolu p orbitalleri atoma kararlılık katar. Sonraki element bu yüzden düşük kalır."
+            },
+            { "m": "Bor ve oksijenin çekirdek yükü daha küçüktür.", "neden": "Tersine: Borun proton sayısı berilyumdan, oksijeninki azottan bir fazladır." },
+            { "m": "Bor ve oksijende fazladan bir katman vardır.", "neden": "Dördü de 2. periyotta, katman sayıları eşit." }
+          ],
+          "ipuclari": ["2s² tam dolu, 2p³ yarı dolu. Bu dizilimlerin ortak özelliği ne?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "patlican", "metin": "Raf düzeldi! Artık etiket düşse de küreye bakıp bulurum." },
+        { "kim": "sergio", "metin": "Tablo ezber listesi değilmiş. Yerini bilirsen özelliğini kestirebiliyorsun.", "dugme": "İyi olur" }
+      ],
+      "kavramlar": ["Atom yarıçapı", "İyonlaşma enerjisi", "Elektronegatiflik", "Periyot ve grup", "Küresel simetri"],
+      "odul": { "koprular": [], "arac": "Element kartları" },
+      "rozet": { "id": "raf-ustasi", "ad": "Raf Ustası", "nasil": "Kayıp ve gizli elementleri yerine koy" }
+    },
+    {
+      "id": "9-enzim-mutfagi",
+      "mekanik": "enzim",
+      "istasyon": "fidan",
+      "veren": "brokoli",
+      "durum": "hazir",
+      "ders": "Biyoloji",
+      "unite": "1. Tema: Yaşam",
+      "konu": "Enzim etkinliği",
+      "kazanim": {
+        "kod": "BİY.9.1.8",
+        "metin": "pH ve sıcaklığın enzim aktivitesini etkilediğini gösteren deney yapabilme",
+        "sinirlar": "Enzimlerin adlandırılmasına, düzenlenmesine, inhibitör ve aktivatörlere girilmez. Değerler amilaz için yalınlaştırılmış modeldir.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/biyoloji-dersi_20260819_142444_074.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Enzim Mutfağı",
+      "kisa": "Enzime uygun ortamı bul",
+      "sure": "4-6 dk",
+      "amac": "Sıcaklık ve pH'nin enzim etkinliğine etkisini ölçmek, grafikten yorumlamak ve uygun koşulu tasarlamak",
+      "tanitim": [
+        { "kim": "brokoli", "metin": "Nişastadan tatlı şurup yapacağım ama enzimim bir gün çalışıyor, bir gün çalışmıyor." },
+        { "kim": "brokoli", "metin": "Tükürükteki amilaz nişastayı parçalar. İyot nişastayla koyu mavi olur, nişasta azaldıkça renk açılır.", "dugme": "Mutfağa gir" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Sıcaklığı 37 °C'den 70 °C'ye çıkarırsak bu amilazın etkinliği nasıl değişir?",
+          "secenekler": ["Sürekli artar", "Çok azalır", "Değişmez"],
+          "gercek": 1
+        },
+        {
+          "id": "isi",
+          "baslik": "Sıcaklığı dene",
+          "yonerge": "pH 7'de sabit. Farklı sıcaklıklarda etkinliği ölç. En az dört nokta al: soğuk, ılık ve sıcak uçlar olsun.",
+          "yay": "10 °C ve altı, 30-45 °C arası, 60 °C ve üstü: Her bölgeden en az bir nokta al.",
+          "tamam": "Etkinlik 37 °C dolayında en yüksek. Daha soğukta da daha sıcakta da azalıyor.",
+          "ipuclari": ["Bağımsız değişken sıcaklık. pH sabit tutuluyor.", "5, 20, 35 ve 70 °C iyi bir başlangıç."]
+        },
+        {
+          "id": "neden",
+          "baslik": "Sıcakta ne oldu?",
+          "yonerge": "60 °C'nin üstünde etkinlik neredeyse sıfır. Enzimlerin biçimine dikkat ettin mi? Nedeni hangisi?",
+          "secenekler": [
+            {
+              "m": "Enzimin üç boyutlu yapısı bozulur, substrat aktif bölgeye uymaz.",
+              "neden": "Evet, buna denatürasyon denir. Yapısı bozulan enzim soğuyunca da eski hâline dönmez. Soğuk ise enzimi yalnız yavaşlatır.",
+              "dogru": true
+            },
+            { "m": "Tanecikler yavaşlar, enzimle substrat karşılaşamaz.", "neden": "Tersine, sıcakta tanecikler hızlanır. Yavaşlama düşük sıcaklıktaki azalmayı açıklar." },
+            { "m": "Enzim nişastaya dönüşür.", "neden": "Enzim protein yapılıdır, tepkimede harcanmaz ve substratına dönüşmez." }
+          ],
+          "ipuclari": ["Sıcakta enzimlerin ağız biçimi ne oldu?"]
+        },
+        {
+          "id": "ph",
+          "baslik": "pH'yi dene",
+          "yonerge": "Sıcaklık 37 °C'de sabit. Farklı pH değerlerinde ölç. Asidik, nötr ve bazik noktalar al.",
+          "yay": "pH 4 ve altı, 7, pH 10 ve üstü: Her birinden ölçüm al.",
+          "tamam": "Bu enzim pH 7 dolayında en etkin. Başka enzimlerin en uygun pH'si farklı olabilir.",
+          "ipuclari": ["Bu kez bağımsız değişken pH.", "2, 5, 7 ve 12 değerlerini dene."]
+        },
+        {
+          "id": "tasarim",
+          "baslik": "Şurup zamanı",
+          "yonerge": "Nişastanın en az %90'ı parçalansın. Isıtma, soğutma ve süre bütçeden harcar, bütçe 9. Koşulları ayarla.",
+          "bozuldu": "%{y} parçalandı. Bu sıcaklıkta enzimin yapısı bozuldu.",
+          "ph": "%{y} parçalandı. pH bu enzim için uygun değil.",
+          "isi": "%{y} parçalandı. Sıcaklık en uygun değerden uzak.",
+          "sure": "%{y} parçalandı. Süreyi uzat ya da sıcaklık ile pH'yi en uygun değere biraz daha yaklaştır.",
+          "pahali": "Şurup oldu ama bütçe aşıldı. Süreyi kısalt ya da sıcaklığı oda sıcaklığına biraz yaklaştır.",
+          "aciklama": "35 °C, pH 7 ve 10 dakika yeterli. Enzim uygun ortamda hızlı çalışıyor.",
+          "tamam": "Şurup hazır! Uygun sıcaklık ve pH, enzimi az zamanda verimli çalıştırdı.",
+          "ipuclari": ["Grafiklerine bak: Etkinlik hangi sıcaklık ve pH'de en yüksekti?", "pH'yi 7 yap, sıcaklığı 30-40 °C arasına getir, sonra süreyi ayarla."]
+        },
+        {
+          "id": "geri",
+          "baslik": "Geri döner mi?",
+          "yonerge": "Enzimler farklı koşullarda bekletildi, sonra 37 °C ve pH 7'ye alındı. Yeniden çalışırlar mı?",
+          "yerler": ["Çalışır", "Çalışmaz"],
+          "ogeler": [
+            { "m": "5 °C'de bekleyen", "yer": 0, "neden": "Soğuk yapıyı bozmadı, yalnız tepkimeyi yavaşlattı. Isınınca yeniden çalışır." },
+            { "m": "80 °C'de bekleyen", "yer": 1, "neden": "Yapısı bozulan bu enzim soğuyunca eski biçimine dönmez." },
+            { "m": "20 °C'de bekleyen", "yer": 0, "neden": "Oda sıcaklığında yapısı korunur." }
+          ],
+          "tamam": "Soğuk enzimi yavaşlatır, aşırı sıcak ise yapısını bozar.",
+          "ipuclari": ["Yavaşlamak ile bozulmak aynı şey mi?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "brokoli", "metin": "Şurup kıvamında! Demek sorun enzimde değil, mutfaktaymış." },
+        { "kim": "sergio", "metin": "Soğukta yavaşlıyor, aşırı sıcakta bozuluyor. İkisi farklı şeyler.", "dugme": "Asalım" }
+      ],
+      "kavramlar": ["Enzim", "Substrat", "Enzim etkinliği", "Denatürasyon", "En uygun pH ve sıcaklık"],
+      "odul": { "koprular": [], "arac": "Etkinlik defteri" },
+      "rozet": { "id": "enzim-ustasi", "ad": "Enzim Ustası", "nasil": "Enzime uygun koşulu bul, şurubu bütçeye uygun hazırla" }
+    }
+  ]
+}

@@ -124,7 +124,7 @@
   /* ---------- Case dialog ---------- */
   var dialog = document.getElementById('case-dialog');
   var body = document.getElementById('case-body');
-  var CASES = ['pursebook', 'kadran', 'phishing', 'unipazar', 'games', 'brand', '3d'];
+  var CASES = ['atlas', 'pursebook', 'kadran', 'phishing', 'unipazar', 'games', 'brand', '3d'];
   var lastTrigger = null;
   // true while the open case has its own history entry, so Back closes it
   var pushed = false;
@@ -338,6 +338,22 @@
       iframe.allowFullscreen = true;
       yt.innerHTML = '';
       yt.appendChild(iframe);
+      return;
+    }
+    // a game plays in place on wide screens; on phones the link opens it full size
+    var game = e.target.closest('a.play-embed');
+    if (game && game.clientWidth > 700 && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      e.preventDefault();
+      var box = document.createElement('div');
+      box.className = 'play-embed';
+      var gf = document.createElement('iframe');
+      gf.src = game.href;
+      gf.title = game.title;
+      gf.allow = 'autoplay; fullscreen';
+      gf.allowFullscreen = true;
+      gf.onload = function () { gf.focus(); };
+      box.appendChild(gf);
+      game.replaceWith(box);
       return;
     }
     var img = e.target.closest('.gallery img, .screens img, .sketch img, .wide-shot img, .making img, .paper-start img');

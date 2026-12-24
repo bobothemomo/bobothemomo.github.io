@@ -595,6 +595,23 @@ dialog { padding: 0; border: 0; color: var(--ink); }
 .gallery img { width: 100%; cursor: zoom-in; }
 .gallery figcaption { margin-top: 6px; }
 
+/* a browser game: the cover turns into the game when there is room for it */
+.play-embed {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+  margin-top: clamp(32px, 5vw, 48px); background: #123c46;
+}
+.play-embed img { width: 100%; height: 100%; object-fit: cover; }
+.play-embed__go {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  display: flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px;
+  background: var(--marker); color: var(--mark-ink); font-weight: 800; font-size: 20px;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .6); transition: scale .3s var(--ease);
+}
+.play-embed__go svg { width: 22px; height: 22px; }
+.play-embed:hover .play-embed__go { scale: 1.05; }
+.play-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+.play-embed + .case__links { margin-top: 8px; }
+
 /* 3D case: a model you can turn, and how it was built */
 .turntable { margin-top: clamp(32px, 5vw, 48px); background: var(--ui-bg, var(--paper-2)); }
 .turntable__stage { display: grid; place-items: center; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }

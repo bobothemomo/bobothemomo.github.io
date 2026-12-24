@@ -1,0 +1,30 @@
+{
+  "giris": [
+    { "kim": "piksel", "metin": "Merhaba {ad}! Ben Piksel, kampüsün rehber robotuyum." },
+    { "kim": "piksel", "metin": "Adaların bilim aletleri bozuldu, köprüler çöktü. Ortadaki Denge Kristali de bu yüzden söndü." },
+    { "kim": "sergio", "metin": "O zaman aletleri tek tek çalıştırırız. Nereden başlıyoruz?" }
+  ],
+  "final": [
+    { "kim": "piksel", "metin": "Bütün aletler çalışıyor. Denge Kristali yeniden parlıyor!", "poz": "kutla" },
+    { "kim": "brokoli", "metin": "Tahmin ettin, denedin, ölçtün. Yanıldığında da bırakmadın.", "poz": "konus" },
+    { "kim": "sergio", "metin": "Yanlış çıkan her deneme bir sonrakini kolaylaştırdı.", "poz": "konus" },
+    { "kim": "piksel", "metin": "Adalar hep açık. Görevleri yeniden oynayabilir ya da saklı kapsülleri arayabilirsin.", "dugme": "Harika!" }
+  ],
+  "sohbet": {
+    "piksel": ["Turuncu işareti izlersen sıradaki görevi bulursun.", "Kristal ne kadar parlarsa adalar o kadar dengede demektir.", "Haritayı açıp gittiğin adalara hemen dönebilirsin."],
+    "havuc": ["Türbinler bugün güzel dönüyor. Rüzgârın hareket enerjisini elektriğe çeviriyorlar.", "Bir şey çalışmıyorsa önce ölç, sonra düzelt. Benim kuralım bu."],
+    "brokoli": ["Seranın camları ışığı içeri alır, içerideki hava da ılık kalır.", "Gözlem defterini yanından ayırma. Küçük bir not büyük bir soruyu çözebilir."],
+    "limon": ["Bu piramidin her katı, altındakinden aynı miktarda dar. Fark ettin mi?", "İyi bir soru, yarım çözümdür."],
+    "patlican": ["Laboratuvarda gözlük takarım. Sanal deneyde bile alışkanlık iyidir.", "Karışımı sallamadan önce ne olacağını tahmin et, sonra bak."]
+  },
+  "kapsuller": [
+    { "id": "k1", "ada": "merkez", "x": -14.2, "z": 5.4, "baslik": "Ananas aslında çok meyvedir", "metin": "Bir ananas tek çiçekten değil, yüzden fazla küçük çiçekten gelişen meyveciklerin kaynaşmasından oluşur. Kabuğundaki her göz ayrı bir çiçekten gelir." },
+    { "id": "k2", "ada": "merkez", "x": 13.6, "z": -9.2, "baslik": "Güneş ışığının yolculuğu", "metin": "Güneş'ten çıkan ışık Dünya'ya yaklaşık 8 dakika 20 saniyede ulaşır. Yani Güneş'i hep biraz geçmişteki hâliyle görürüz." },
+    { "id": "k3", "ada": "fizik", "x": -4.5, "z": 12.2, "baslik": "Newton adındaki birim", "metin": "Kuvvetin birimi newtondur. Yaklaşık 100 gramlık bir cismi elinde tutarken 1 newtona yakın bir kuvvet uygularsın." },
+    { "id": "k4", "ada": "biyo", "x": 11.2, "z": -7.4, "baslik": "Mendel'in bezelyeleri", "metin": "Gregor Mendel kalıtım kurallarını bulmak için sekiz yıl boyunca binlerce bezelye bitkisi yetiştirdi." },
+    { "id": "k5", "ada": "biyo", "x": 9.6, "z": 9.4, "baslik": "Yapraklar neden yeşil?", "metin": "Klorofil kırmızı ve mavi ışığı daha çok soğurur, yeşili daha az. Bu yüzden yapraklardan gözümüze çoğunlukla yeşil ışık gelir." },
+    { "id": "k6", "ada": "kimya", "x": 10.6, "z": 9.2, "baslik": "Hava bir çözeltidir", "metin": "Kuru havanın yaklaşık yüzde 78'i azot, yüzde 21'i oksijendir. Bu gazlar her yere eşit dağıldığı için hava homojen bir karışımdır." },
+    { "id": "k7", "ada": "mat", "x": -11.6, "z": 6.4, "baslik": "Eratosthenes ve Dünya", "metin": "Eratosthenes, yaklaşık 2200 yıl önce iki kentteki gölge açılarını karşılaştırarak Dünya'nın çevresini hesapladı." },
+    { "id": "k8", "ada": "mat", "x": 9.4, "z": -10.2, "baslik": "Arıların geometrisi", "metin": "Düzgün altıgenler boşluk bırakmadan yan yana dizilir. Arılar petekte az balmumuyla geniş depo alanı elde eder." }
+  ]
+}

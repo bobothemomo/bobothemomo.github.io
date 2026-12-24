@@ -1,0 +1,428 @@
+{
+  "sinif": 10,
+  "program": "Türkiye Yüzyılı Maarif Modeli",
+  "gorevler": [
+    {
+      "id": "10-enerji-rampasi",
+      "mekanik": "rampa",
+      "istasyon": "fizik",
+      "veren": "havuc",
+      "durum": "hazir",
+      "ders": "Fizik",
+      "unite": "2. Ünite: Enerji",
+      "konu": "Mekanik enerji",
+      "kazanim": {
+        "kod": "FİZ.10.2.4",
+        "metin": "Mekanik enerjiyi çözümleyebilme",
+        "sinirlar": "Çekim potansiyel ve kinetik enerji. Sürtünmeli bölümde ısıya dönüşen enerji ayrıca gösterilir.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fizik-dersi_20260819_142915_270.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Enerji Rampası",
+      "kisa": "Arabayı zile ulaştır",
+      "sure": "3-6 dk",
+      "amac": "Mekanik enerjinin korunduğu ve korunmadığı durumları karşılaştırıp bırakma yüksekliğini hesaplamak",
+      "tanitim": [
+        { "kim": "havuc", "metin": "Yük arabası karşı yamaçtaki zile ulaşamıyor. Motoru yok, yalnızca bıraktığımız yükseklikten hız alıyor." },
+        { "kim": "sergio", "metin": "Enerjiyi izleyelim. Başta ne kadar enerjisi varsa, yolda o enerji tür değiştirecek.", "dugme": "Rampaya geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Araba 5 metreden bırakılıyor, karşı tepe 6 metre. Sürtünme yok. Araba tepeyi aşar mı?",
+          "secenekler": ["Aşar, inerken hızlandığı için", "Tepeye varmadan durup geri döner", "Tam tepede durur"],
+          "gercek": 1
+        },
+        {
+          "id": "izle",
+          "baslik": "İzle",
+          "yonerge": "Çubuklara dikkat et: Biri azalırken öbürü ne yapıyor?",
+          "sonuc": "Araba 5 metrede durup geri döndü. Başlangıçtaki enerji, onu en fazla bırakıldığı yüksekliğe çıkarabilir."
+        },
+        {
+          "id": "hesap",
+          "baslik": "Enerjiyi hesapla",
+          "yonerge": "Araba 2 kg, bırakma yüksekliği 8 m, tepe 4 m, g = 10 m/s². Arabayı bırak, sonra kinetik enerjileri bul.",
+          "vadi": "Vadide yükseklik sıfır. Başlangıçtaki çekim potansiyel enerjisinin tamamı kinetik enerjiye dönüştü: m·g·h kaç J?",
+          "tepe": "Tepede araba hâlâ 4 m yüksekte. Toplam enerjiden oradaki potansiyel enerjiyi çıkar.",
+          "tepeAyni": "160 J toplam enerji. Tepede bunun bir kısmı yeniden potansiyel enerji oldu.",
+          "aciklama": "Başlangıç: 2 × 10 × 8 = 160 J. Vadide hepsi kinetik: 160 J. Tepede potansiyel 2 × 10 × 4 = 80 J, geriye 80 J kinetik kalır.",
+          "tamam": "Doğru. Potansiyel ile kinetik enerjinin toplamı her noktada 160 J.",
+          "ipuclari": ["Çekim potansiyel enerjisi: Ep = m·g·h. Başlangıç için hesapla.", "Sürtünme yoksa Ep + Ek her noktada aynı kalır.", "Tepede Ep = 2 × 10 × 4. Toplamdan çıkar."]
+        },
+        {
+          "id": "hiz",
+          "baslik": "Vadi hızını ayarla",
+          "yonerge": "Vadideki fren sensörü tam 10 m/s istiyor. Araba kaç metreden bırakılmalı?",
+          "hedef": 10,
+          "yanit": 5,
+          "hizli": "Sensör {v} m/s ölçtü, fazla hızlı. Daha alçaktan bırak.",
+          "yavas": "Sensör {v} m/s ölçtü, yavaş kaldı. Daha yüksekten bırak.",
+          "aciklama": "m·g·h = m·v²/2, buradan h = v² ÷ (2g) = 100 ÷ 20 = 5 m.",
+          "tamam": "Tam 10 m/s! h = v² ÷ (2g) = 5 m.",
+          "ipuclari": ["Başlangıçtaki Ep, vadideki Ek'ye eşit: m·g·h = m·v²/2.", "Kütle iki tarafta da var, sadeleşir: h = v² ÷ (2g)."]
+        },
+        {
+          "id": "surtunme",
+          "baslik": "Pürüzlü zemin",
+          "yonerge": "Vadide 3 m boyunca 12 N sürtünme kuvveti var. 2 kg'lık araba 4 m'lik tepeyi aşsın. Bunu sağlayan en küçük yüksekliği bul (0,5 m adımla).",
+          "tepe": 4,
+          "m": 2,
+          "f": 12,
+          "puruz": [9, 12],
+          "yanit": 6,
+          "az": "Araba tepeyi aşamadı. Isı çubuğu geri dönüşü de sayıyor. Tepeye giderken pürüzlü zeminden bir kez geçer: O geçişte kaç J ısıya dönüşür?",
+          "fazla": "Tepeyi aştı ama gerekenden yüksekten bıraktın. Daha azı da yeter mi?",
+          "aciklama": "Isıya dönüşen enerji: 12 N × 3 m = 36 J. Tepe için 2 × 10 × 4 = 80 J gerekir. Toplam 116 J, yani h = 5,8 m. En yakın uygun değer 6 m.",
+          "tamam": "Zil çaldı! 36 J ısıya dönüştü, kalan enerji tepeye yetti.",
+          "ipuclari": [
+            "Isıya dönüşen enerji = sürtünme kuvveti × yol.",
+            "Gereken enerji = tepedeki potansiyel enerji + ısıya dönüşen enerji.",
+            "(80 + 36) J ÷ (2 × 10) N = 5,8 m. Bunun hemen üstündeki adımı seç."
+          ]
+        },
+        {
+          "id": "kutle",
+          "baslik": "Yük eklersek?",
+          "yonerge": "Sürtünme yok. Aynı yükseklikten, kütlesi iki katı olan bir araba bırakılırsa vadideki hızı nasıl olur?",
+          "secenekler": [
+            { "m": "Aynı olur.", "dogru": true, "neden": "Evet. Potansiyel enerji iki katına çıkar ama hızlandırılacak kütle de iki katıdır. m sadeleşir." },
+            { "m": "İki katına çıkar.", "neden": "Enerjisi iki katına çıkar, hızı değil. m·g·h = m·v²/2 eşitliğinde m'ye ne oluyor?" },
+            { "m": "Yarıya iner.", "neden": "Ağır arabanın potansiyel enerjisi de daha fazla. m·g·h = m·v²/2 eşitliğine bak." }
+          ],
+          "ipuclari": ["h = v² ÷ (2g) bağıntısında kütle var mı?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "havuc", "metin": "Zil çaldı! Artık arabayı göz kararı değil, hesapla bırakıyoruz." },
+        { "kim": "sergio", "metin": "Enerji kaybolmadı, bir kısmı ısıya dönüştü. Onu da hesaba katınca tuttu.", "dugme": "Harika!" }
+      ],
+      "kavramlar": ["Çekim potansiyel enerjisi", "Kinetik enerji", "Mekanik enerjinin korunumu", "Sürtünmeyle ısıya dönüşüm"],
+      "odul": { "koprular": ["biyo", "mat", "kimya"], "arac": "Enerji ölçer" },
+      "rozet": { "id": "rampa-ustasi", "ad": "Rampa Ustası", "nasil": "Pürüzlü zeminde zili en küçük yükseklikten çal" }
+    },
+    {
+      "id": "10-piston-odasi",
+      "mekanik": "gaz",
+      "istasyon": "kimya",
+      "veren": "patlican",
+      "durum": "hazir",
+      "ders": "Kimya",
+      "unite": "1. Tema: Etkileşim",
+      "konu": "Gazların özellikleri arasındaki ilişkiler",
+      "kazanim": {
+        "kod": "KİM.10.1.9",
+        "metin": "Gazların özellikleri arasındaki ilişkileri bilimsel sorgulayabilme",
+        "sinirlar": "Gaz yasası hesaplamalarına girilmez, ideal gaz denklemi verilmez. Yasa adları ilişki keşfedildikten sonra söylenir.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/kimya-dersi_20260819_143012_862.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Piston Odası",
+      "kisa": "Gazların davranışını çöz",
+      "sure": "4-7 dk",
+      "amac": "Gazlarda basınç, hacim, sıcaklık ve miktar arasındaki ikili ilişkileri kontrollü deneyle bulmak",
+      "tanitim": [
+        { "kim": "patlican", "metin": "Bu piston odası adanın kapılarını açıyor. Ama göstergeler birbirine karıştı." },
+        { "kim": "sergio", "metin": "Dört özellik var: basınç, hacim, sıcaklık, miktar. Hepsini birden değiştirirsek hiçbir şey anlamayız.", "dugme": "Odaya gir" }
+      ],
+      "adimlar": [
+        {
+          "id": "pv",
+          "baslik": "Sıkıştır ve ölç",
+          "yonerge": "Sıcaklık ve gaz miktarı sabit. Hacmi değiştir, basıncı kaydet. En az üç nokta al: çok sıkışık ve çok geniş durumlar da olsun.",
+          "yay": "Bir de 1,5 L ve altını, bir de 4 L ve üstünü ölç. Eğrinin iki ucunu görelim.",
+          "tamam": "Hacim küçüldükçe basınç artıyor. Hacim yarıya inince basınç iki katına çıkıyor. Buna Boyle yasası denir.",
+          "ipuclari": ["Sürgüyle hacmi değiştir, sonra ölçümü kaydet.", "Grafikte 2 L ile 4 L'deki noktaları karşılaştır. Basınç nasıl değişti?"]
+        },
+        {
+          "id": "neden",
+          "baslik": "Tanecikler ne yapıyor?",
+          "yonerge": "Sıcaklık sabitken hacim küçülünce basınç neden arttı? Taneciklere bak.",
+          "secenekler": [
+            {
+              "m": "Tanecikler kabın çeperlerine daha sık çarpar.",
+              "dogru": true,
+              "neden": "Evet. Aynı sayıda tanecik daha dar yerde kalınca birim yüzeye birim zamanda çarpan tanecik sayısı artar."
+            },
+            { "m": "Tanecikler hızlanır.", "neden": "Taneciklerin ortalama hızı sıcaklığa bağlıdır. Sıcaklık sabitti, hızları değişmedi." },
+            { "m": "Tanecikler sıkışıp küçülür.", "neden": "Taneciklerin büyüklüğü değişmez. Azalan, aralarındaki boşluktur." }
+          ],
+          "ipuclari": ["Taneciklerin hızı aynı. Duvara kadar gidecekleri yol kısalırsa ne kadar sık çarparlar?"]
+        },
+        {
+          "id": "vt",
+          "baslik": "Isıt ve izle",
+          "yonerge": "Piston şimdi serbest, basınç sabit. Sıcaklığı değiştir, hacmi kaydet. Soğuk ve sıcak uçlardan da nokta al.",
+          "yay": "Bir de 250 K ve altını, bir de 400 K ve üstünü ölç.",
+          "tamam": "Noktalar bir doğru üzerinde. Mutlak sıcaklık iki katına çıkınca hacim de iki katına çıkıyor. Buna Charles yasası denir.",
+          "ipuclari": ["Piston serbestken gaz genişleyebilir. Sıcaklığı değiştir ve hacmi oku.", "200 K ile 400 K'deki hacimleri karşılaştır."]
+        },
+        {
+          "id": "pt",
+          "baslik": "Basıncı ikiye katla",
+          "yonerge": "Piston kilitli, hacim sabit. Kapıyı açmak için basınç şimdikinin iki katı olmalı. Yalnız sıcaklığı ayarla.",
+          "veri": "Başlangıç: 250 K. Sürgü mutlak sıcaklığı kelvin olarak gösterir.",
+          "az": "Basınç henüz iki katına çıkmadı. Sıcaklık ile basınç aynı oranda artar.",
+          "cok": "Basınç iki katını geçti.",
+          "aciklama": "Hacim sabitken basınç mutlak sıcaklıkla doğru orantılı: 250 kelvin iki katına, 500 kelvine çıkmalı.",
+          "tamam": "500 K'de basınç iki katı. Hızlanan tanecikler duvara daha sık ve daha sert çarpıyor. Buna Gay-Lussac yasası denir.",
+          "ipuclari": ["Sabit hacimde basınç ile mutlak sıcaklık doğru orantılıdır.", "Basınç iki katına çıkacaksa mutlak sıcaklık kaç katına çıkmalı?"]
+        },
+        {
+          "id": "vn",
+          "baslik": "Hacmi ikiye katla",
+          "yonerge": "Piston serbest, sıcaklık ve basınç sabit. Hacim iki katına çıksın diye gaz miktarını ayarla.",
+          "veri": "Başlangıç: 0,08 mol.",
+          "az": "Hacim henüz iki katına çıkmadı. Biraz daha gaz ekle.",
+          "cok": "Hacim iki katını geçti. Biraz gaz boşalt.",
+          "aciklama": "Sıcaklık ve basınç sabitken hacim, miktarla doğru orantılı: 0,08 mol iki katına, 0,16 mole çıkmalı.",
+          "tamam": "0,16 molde hacim iki katı. Aynı koşullarda daha çok tanecik daha çok yer kaplar. Buna Avogadro yasası denir.",
+          "ipuclari": ["Tanecik sayısı iki katına çıkarsa, basınç aynı kalsın diye hacim ne olmalı?"]
+        },
+        {
+          "id": "yasalar",
+          "baslik": "Yasaların adları",
+          "yonerge": "Bulduğun ilişkiler bilim insanlarının adıyla anılır. Her biri nasıl bir ilişki?",
+          "yerler": ["Doğru orantı", "Ters orantı"],
+          "ogeler": [
+            { "m": "Boyle: P ile V (n ve T sabit)", "yer": 1, "neden": "Boyle: Hacim küçülünce basınç arttı, çarpımları sabit kaldı. Bu ters orantıdır." },
+            { "m": "Charles: V ile T (n ve P sabit)", "yer": 0, "neden": "Charles: Mutlak sıcaklık artınca hacim aynı oranda arttı. Bu doğru orantıdır." },
+            { "m": "Gay-Lussac: P ile T (n ve V sabit)", "yer": 0, "neden": "Gay-Lussac: Kilitli pistonda sıcaklık iki katına çıkınca basınç da iki katına çıktı." },
+            { "m": "Avogadro: V ile n (T ve P sabit)", "yer": 0, "neden": "Avogadro: Miktar iki katına çıkınca hacim de iki katına çıktı." }
+          ],
+          "tamam": "Dört ilişkiyi de kendi ölçümünle buldun. Adları artık birer etiket.",
+          "ipuclari": ["Biri artarken öteki de aynı oranda artıyorsa doğru orantıdır.", "Grafiğini hatırla: Hangisi aşağı kıvrılan bir eğriydi?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "patlican", "metin": "Göstergeler yerli yerinde, kapılar açılıyor!" },
+        { "kim": "sergio", "metin": "Her seferinde tek değişken. Sırrı buymuş.", "dugme": "Hatırlarım" }
+      ],
+      "kavramlar": ["Basınç", "Hacim", "Mutlak sıcaklık", "Mol", "Kinetik moleküler teori", "Kontrol değişkeni"],
+      "odul": { "koprular": [], "arac": "Basınç göstergesi" },
+      "rozet": { "id": "piston-ustasi", "ad": "Piston Ustası", "nasil": "Dört gaz ilişkisini de ölçerek bul" }
+    },
+    {
+      "id": "10-sahin-yuvasi",
+      "mekanik": "ag",
+      "istasyon": "fidan",
+      "veren": "brokoli",
+      "durum": "hazir",
+      "ders": "Biyoloji",
+      "unite": "2. Tema: Ekoloji",
+      "konu": "Ekosistemde enerji akışı",
+      "kazanim": {
+        "kod": "BİY.10.2.3",
+        "metin": "Ekosistemdeki enerji akışıyla ilgili tümevarımsal akıl yürütebilme",
+        "sinirlar": "Karasal ekosistem. Su ekosistemindeki besin zinciri, parazit besin zinciri ve biyokütle piramidi ele alınmaz. Aktarım payı oyunun modelidir.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/biyoloji-dersi_20260819_142444_074.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Şahin Yuvası",
+      "kisa": "Enerjinin yolunu izle",
+      "sure": "4-8 dk",
+      "amac": "Besin zinciri ve ağında enerjinin akışını izleyip basamaklar arası azalmayı ve biyolojik birikimi açıklamak",
+      "tanitim": [
+        { "kim": "brokoli", "metin": "Adaya bir çift şahin yerleşti! Ama yavruları aç kalıyor, nedenini çözemedim." },
+        { "kim": "brokoli", "metin": "Oklar enerjinin gittiği yönü gösterir: yenenden yiyene. Buna dikkat et.", "dugme": "Çayıra çık" }
+      ],
+      "adimlar": [
+        {
+          "id": "zincir",
+          "baslik": "Uzun zincir",
+          "yonerge": "Enerjinin gittiği sırayla canlıları seç. Çimenden şahine, beş canlılı bir besin zinciri kur.",
+          "tersten": "Enerji şahinden başlamaz. Güneş enerjisini besine dönüştüren canlıyla başla.",
+          "uretici": "Zincir üreticiyle başlar. Hangisi kendi besinini üretir?",
+          "yon": "Ok ters oldu. Enerji yenen canlıdan yiyene gider.",
+          "yemez": "Bu çayırın ağında {a}, {b} ile beslenmiyor. Başka bir canlı seç.",
+          "kisa": "Bu da geçerli bir zincir ama {n} canlılı. Beş canlılı olanı ara.",
+          "aciklama": "Çimen → çekirge → kertenkele → yılan → şahin.",
+          "tamam": "Beş canlılı zincir hazır. Üretici, dört tüketici basamağını besliyor.",
+          "ipuclari": ["Önce kendi besinini üreten canlıyı seç.", "Çimeni yiyen küçük böcek hangisi? Onu kim yer?", "Kertenkeleyi yılan, yılanı şahin yiyebilir."]
+        },
+        {
+          "id": "ag",
+          "baslik": "Zincirden ağa",
+          "yonerge": "Tavşan da çayırda yaşıyor. Tavşanın üç enerji bağını kur: Önce enerjiyi veren, sonra alan canlıyı seç.",
+          "var": "Bu bağ zaten kurulu.",
+          "yon": "Yön ters. Enerji yenenden yiyene gider.",
+          "yemez": "Bu çayırın ağında {a}, {b} ile beslenmiyor.",
+          "aciklama": "Çimen → tavşan, tavşan → yılan, tavşan → şahin.",
+          "tamam": "Zincirler birleşti ve besin ağı oldu. Bir canlı birden çok zincirde yer alabiliyor.",
+          "ipuclari": ["Tavşan enerjisini kimden alır?", "Tavşanla beslenen iki canlı var: biri sürünür, biri uçar."]
+        },
+        {
+          "id": "akis",
+          "baslik": "Enerjiyi gönder",
+          "yonerge": "Çimen 10.000 enerji paketi topladı. Beş canlılı zincirde şahine kaç paket ulaşır? Tahmin et, sonra gönder ve izle.",
+          "veri": "Modelde her basamakta paketlerin yaklaşık onda biri aktarılıyor. Doğada bu pay türe ve ortama göre değişir.",
+          "once": "Dört aktarım var, her birinde yaklaşık onda biri geçer: 10.000, 1000, 100, 10, 1.",
+          "yakin": "Tahminin {n} idi, şahine 1 paket ulaştı. Azalmanın ne kadar hızlı olduğunu iyi sezmişsin.",
+          "uzak": "Tahminin {n} idi, şahine yalnız 1 paket ulaştı. Kırmızı paketlerin çoğu yaşam etkinliklerinde kullanıldı, bir bölümü ayrıştırıcılara geçti. Sonunda ısı olarak yayıldılar.",
+          "ipuclari": ["Çekirge aldığı enerjinin çoğunu yaşamak için kullanır. Kertenkeleye ne kadarı kalır?"]
+        },
+        {
+          "id": "piramit",
+          "baslik": "Ne genelleyebiliriz?",
+          "yonerge": "Tabloya bak. Bu örüntü çayırda neyi açıklar?",
+          "secenekler": [
+            {
+              "m": "Üst basamaklara az enerji ulaşır, bu yüzden az sayıda yırtıcı beslenebilir.",
+              "dogru": true,
+              "neden": "Evet. Enerjinin çoğu her basamakta kullanılıp ısı olarak yayılır. Enerji piramidi yukarı doğru bu yüzden daralır."
+            },
+            {
+              "m": "Enerji canlılar arasında döner, sonunda çimene geri gelir.",
+              "neden": "Madde döngüyle geri döner, enerji dönmez. Isı olarak yayılan enerjiyi çimen kullanamaz, Güneş'ten yenisini alır."
+            },
+            { "m": "Şahin en güçlü canlı olduğu için en çok enerjiyi o alır.", "neden": "Tablonun son satırına bak: En az paket şahine ulaştı." }
+          ],
+          "ipuclari": ["Tabloda yukarıdan aşağı sayılar nasıl değişiyor?"]
+        },
+        {
+          "id": "yuva",
+          "baslik": "Yuvayı kurtar",
+          "yonerge": "Yavrular için şahine en az 80 paket ulaşmalı. Korunacak zinciri ve çimen alanını seç.",
+          "veri": "Her dönüm çimen 1000 paket toplar. En çok 10 dönüm korunabilir.",
+          "uzun": "Şahine {e} paket ulaştı. Her basamakta enerjinin çoğu ayrılıyor, zincir uzun geldi.",
+          "alan": "Şahine {e} paket ulaştı. Zincir kısa ama üretici az. Alanı genişlet.",
+          "aciklama": "Kısa zincir seçilince iki aktarım kalır. 8 dönüm çimenden şahine 80 paket ulaşır.",
+          "tamam": "Yavrular doydu! Şahine {e} paket ulaştı. Basamak azaldıkça ulaşan enerji artıyor.",
+          "ipuclari": ["Aynı çimenden şahine daha çok enerji ulaşsın istiyorsan kaç basamak olmalı?", "En kısa zinciri seç, sonra alanı artırarak dene."]
+        },
+        {
+          "id": "birikim",
+          "baslik": "Pembe leke",
+          "yonerge": "Çayıra vücuttan atılamayan bir böcek ilacı karıştı. Pembe noktalar bu ilacı gösteriyor. Tabloya göre hangi yorum doğru?",
+          "secenekler": [
+            {
+              "m": "İlaç üst basamaklara çıkıldıkça vücutta daha yoğun birikir, en çok şahin etkilenir.",
+              "dogru": true,
+              "neden": "Evet, buna biyolojik birikim denir. Her canlı, yediği çok sayıda canlıdaki ilacı kendi vücudunda toplar."
+            },
+            { "m": "İlaç da enerji gibi basamak basamak azalır.", "neden": "Enerji ısı olarak yayılır, bu ilaç ise vücuttan atılamaz. Tabloda sayılar artıyor." },
+            { "m": "En çok çimen etkilenir, çünkü ilaç önce ona değer.", "neden": "Çimendeki göreli yoğunluk en küçük olan. Tablonun ilk satırına bak." }
+          ],
+          "ipuclari": ["Pembe noktalar en çok hangi canlının çevresinde?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "brokoli", "metin": "Yavrular tüyleniyor! Tavşan çayırını korumaya aldım." },
+        { "kim": "sergio", "metin": "Üretici ne kadar çoksa ve zincir ne kadar kısaysa, üste o kadar enerji ulaşıyor.", "dugme": "Haklısın" }
+      ],
+      "kavramlar": ["Üretici ve tüketici", "Trofik basamak", "Besin ağı", "Enerji piramidi", "Biyolojik birikim"],
+      "odul": { "koprular": [], "arac": "Gözlem dürbünü" },
+      "rozet": { "id": "yuva-bekcisi", "ad": "Yuva Bekçisi", "nasil": "Şahin yavrularına yeterli enerjiyi ulaştır" }
+    },
+    {
+      "id": "10-teleferik-acisi",
+      "mekanik": "trig",
+      "istasyon": "mat",
+      "veren": "limon",
+      "durum": "hazir",
+      "ders": "Matematik",
+      "unite": "1. Tema: Geometrik Şekiller",
+      "konu": "Dik üçgende trigonometrik oranlar",
+      "kazanim": {
+        "kod": "MAT.10.1.1",
+        "metin": "Dik üçgende trigonometrik oranlara (sinüs, kosinüs, tanjant, kotanjant) ve trigonometrik özdeşliklere ilişkin çıkarım yapabilme",
+        "sinirlar": "30°, 45° ve 60° ile sınırlıdır. Sekant ve kosekant kullanılmaz.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/matematik-dersi_20260819_143102_154.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Teleferik Açısı",
+      "kisa": "Açıyla yüksekliği hesapla",
+      "sure": "3-6 dk",
+      "amac": "Dik üçgende kenar oranlarının açıya bağlı olduğunu görmek ve oranlarla yükseklik, halat ve taban hesaplamak",
+      "tanitim": [
+        { "kim": "limon", "metin": "Kuleye teleferik kuracağım. Halat ne kadar olmalı, hangi açıyla çıkmalı, karar veremedim." },
+        { "kim": "sergio", "metin": "Halat, kule ve zemin bir dik üçgen. Açıyı bilirsek kenarların oranını da biliriz.", "dugme": "Ölçmeye başla" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Açı 30° kalsın, üçgen iki kat büyüsün. Karşı kenarın hipotenüse oranı nasıl değişir?",
+          "secenekler": ["İki katına çıkar", "Aynı kalır", "Yarıya iner"],
+          "gercek": 1
+        },
+        {
+          "id": "oran",
+          "baslik": "Büyüt ve ölç",
+          "yonerge": "Hipotenüsü değiştir, kenarları ölç. En az üç farklı üçgen dene.",
+          "ayni": "Bu üçgeni ölçtün. Hipotenüsü değiştir.",
+          "tamam": "Karşı ÷ hipotenüs hep 0,50. Üçgen büyüse de oran değişmedi.",
+          "ipuclari": ["Sürgüyü değiştir, sonra kenarları ölç.", "Tablonun son sütununa bak."]
+        },
+        {
+          "id": "cikarim",
+          "baslik": "Oran neye bağlı?",
+          "yonerge": "Üçgenlerin hepsinde bir 30°, bir 90° açı vardı. Hangi sonuç doğru?",
+          "secenekler": [
+            { "m": "Bu üçgenler benzerdir, oran yalnız açıya bağlıdır.", "neden": "Evet. Karşı ÷ hipotenüs oranına sinüs denir: sin 30° = 1/2.", "dogru": true },
+            { "m": "Oran hipotenüsün uzunluğuna bağlıdır.", "neden": "Hipotenüsü değiştirdin ama son sütun hep aynı kaldı." },
+            { "m": "Oran karşı kenar büyüdükçe artar.", "neden": "Karşı kenar büyürken hipotenüs de aynı oranda büyüdü." }
+          ],
+          "ipuclari": ["İkişer açısı eşit olan üçgenler nasıldır?"]
+        },
+        {
+          "id": "ozel",
+          "baslik": "Özel üçgen",
+          "yonerge": "Kenarı 2 birim olan eşkenar üçgeni ortadan ikiye böl: Oluşan dik üçgenin kenarları 1, √3 ve 2 olur. Sahnedeki üçgenden oranları oku.",
+          "yerler": ["1/2", "√3/2", "√3"],
+          "ogeler": [
+            { "m": "sin 60°", "yer": 1, "neden": "60°'nin karşısı √3, hipotenüs 2: √3/2." },
+            { "m": "cos 60°", "yer": 0, "neden": "60°'nin komşusu 1, hipotenüs 2: 1/2." },
+            { "m": "tan 60°", "yer": 2, "neden": "Karşı ÷ komşu: √3 ÷ 1 = √3." },
+            { "m": "cos 30°", "yer": 1, "neden": "30°'nin komşusu √3, hipotenüs 2. sin 60° ile aynı." }
+          ],
+          "tamam": "sin 60° = cos 30°. Bir açının karşısı, öteki açının komşusu oluyor.",
+          "ipuclari": ["Sinüs karşı ÷ hipotenüs, kosinüs komşu ÷ hipotenüs, tanjant karşı ÷ komşu.", "60°'nin karşısındaki kenar √3, komşusu 1."]
+        },
+        {
+          "id": "teleferik",
+          "baslik": "Teleferiği kur",
+          "yonerge": "Kabin en az 30 m yükseğe çıkmalı. Alt uç kuleye en çok 20 m uzakta olabilir. Halat 36 m'yi aşmasın. Açıyı ve halatı seç.",
+          "yuk": 30,
+          "taban": 20,
+          "halat": 36,
+          "alcak": "Kabin {h} m'ye çıktı, istasyona yetişmedi. Yükseklik = halat · sin(açı).",
+          "genis": "Alt uç kuleden {t} m uzakta kaldı, alan yetmiyor. Açıyı dikleştir ya da halatı kısalt.",
+          "uzun": "Kabin ulaştı ama halat 36 m'yi aştı. Biraz kısalt.",
+          "aciklama": "60°'de 35 m halat: Yükseklik 35 · √3/2 ≈ 30,3 m, taban 35 · 1/2 = 17,5 m.",
+          "tamam": "Kabin istasyonda! Üç koşulu da sağlayan açı 60°.",
+          "ipuclari": [
+            "30°'de sinüs 1/2: 30 m yükseklik için 60 m halat gerekir.",
+            "60°'de taban, halatın yarısıdır. Yüksekliği √3/2 ile bul.",
+            "30 ÷ 0,87 işlemi en kısa halatı verir."
+          ]
+        },
+        {
+          "id": "kule",
+          "baslik": "Kulenin boyu",
+          "yonerge": "Kuleden 20 m uzaktasın. Tepesini yerden 60° açıyla görüyorsun. Kule kaç metre?",
+          "sinus": "Sinüs kullandın. Sinüste hipotenüs gerekir, sende komşu kenar var.",
+          "ters": "Tanjantı ters kurdun. tan 60° = karşı ÷ komşu, yani yükseklik ÷ 20.",
+          "kosinus": "40 m hipotenüsün uzunluğu. Soru karşı kenarı istiyor.",
+          "az": "Daha yüksek olmalı. 60°'de karşı kenar komşudan uzundur.",
+          "cok": "Fazla oldu. 20 ile tan 60°'yi çarp.",
+          "aciklama": "tan 60° = h ÷ 20, h = 20√3 ≈ 34,6 m.",
+          "tamam": "h = 20 · √3 ≈ 34,6 m. Komşudan karşıya tanjantla geçtin.",
+          "ipuclari": ["Bildiğin kenar komşu, aradığın kenar karşı. Hangi oran ikisini birlikte içerir?", "tan 60° = √3. Yüksekliği 20 · √3 ile bul."],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "limon", "metin": "Teleferik çalışıyor! Hem de bir metre fazla halat almadan." },
+        { "kim": "sergio", "metin": "Üçgen büyüse de açı aynıysa oran aynı. Gerisi çarpma.", "dugme": "Biniyorum" }
+      ],
+      "kavramlar": ["Sinüs", "Kosinüs", "Tanjant", "Hipotenüs", "Benzer üçgenler"],
+      "odul": { "koprular": [], "arac": "Açıölçer" },
+      "rozet": { "id": "aci-ustasi", "ad": "Açı Ustası", "nasil": "Üç koşulu sağlayan teleferiği kur" }
+    }
+  ]
+}

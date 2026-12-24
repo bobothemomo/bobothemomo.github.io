@@ -1,0 +1,390 @@
+{
+  "sinif": 12,
+  "program": "2018 Öğretim Programı",
+  "gorevler": [
+    {
+      "id": "12-viraj-testi",
+      "mekanik": "viraj",
+      "istasyon": "fizik",
+      "veren": "havuc",
+      "durum": "hazir",
+      "mu": 0.8,
+      "ders": "Fizik",
+      "unite": "12.1. Çembersel Hareket",
+      "konu": "Düzgün çembersel hareket",
+      "kazanim": {
+        "kod": "12.1.1.4",
+        "metin": "Yatay, düşey, eğimli zeminlerde araçların emniyetli dönüş şartları ile ilgili hesaplamalar yapar.",
+        "sinirlar": "Bu görev yalnızca yatay virajı kapsar. Merkezcil kuvveti sürtünmenin sağladığı kabul edilir.",
+        "destek": "12.1.1.2",
+        "kaynak": "https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=351",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Viraj Testi",
+      "kisa": "Emniyetli hızı bul",
+      "sure": "4-7 dk",
+      "amac": "Yatay virajda emniyetli hızın yarıçapa ve sürtünmeye nasıl bağlı olduğunu deneyle modellemek ve bir hız sınırı belirlemek",
+      "tanitim": [
+        { "kim": "havuc", "metin": "Test pistinde sorun var. Araçlar bazı virajlarda savruluyor, hız tabelası da boş." },
+        { "kim": "sergio", "metin": "Sınır hızı farklı virajlarda ölçer, grafikten ilişkiyi çıkarırız.", "dugme": "Piste geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Aynı araç, aynı kuru yol. Virajın yarıçapı iki katına çıkarsa savrulmadan dönebildiği en yüksek hız ne olur?",
+          "secenekler": ["Değişmez", "Artar ama iki katına çıkmaz", "İki katına çıkar"],
+          "gercek": 1
+        },
+        {
+          "id": "deney",
+          "baslik": "Sınır hızı bul",
+          "yonerge": "İki virajın her biri için aracın geçtiği en yüksek hızı 0,5 m/s duyarlıkla bul.",
+          "yaricaplar": [20, 45],
+          "havuc": [32, 16],
+          "ipuclari": ["Bir hızda geçti, başka bir hızda savrulduysa sınır ikisinin arasındadır.", "Aralığın ortasını dene. Her denemede aralık yarıya iner."]
+        },
+        {
+          "id": "grafik",
+          "baslik": "İlişkiyi grafikte ara",
+          "yonerge": "Üçüncü nokta (32 m, 16 m/s) Mühendis Havuç'un ölçümü. Hangi grafikte noktalar başlangıçtan geçen bir doğruya oturuyor?",
+          "dik": "Doğru noktaların altında kalıyor. Eğimi artır.",
+          "yatik": "Doğru noktaların üstünden geçiyor. Eğimi azalt.",
+          "egim": "v² ile r doğru orantılı. Eğim yaklaşık 8 m/s².",
+          "bagla": "Sınır hızda merkezcil kuvvet, yanal sürtünmenin en büyük değerine eşittir: μ·m·g = m·v²/r. Buradan v² = μ·g·r çıkar, yani eğim μ·g'dir. g = 10 m/s² al ve μ'yü bul.",
+          "muBuyuk": "μ = eğim ÷ g. 8 sayısını 10'a bölünce 1'den küçük bir değer çıkar.",
+          "muYanlis": "Eğimi g'ye böl: μ = 8 ÷ 10.",
+          "tamam": "μ = 0,8. Kuru asfalt için makul bir değer.",
+          "ipuclari": [
+            "v - r grafiğinde noktalar eğri çiziyor. Öbür grafiğe geç.",
+            "Doğru (0, 0) noktasından geçiyor. 32 m için v² = 256. Eğim = 256 ÷ 32.",
+            "Eğim yaklaşık 8 çıkıyor."
+          ]
+        },
+        {
+          "id": "kutle",
+          "baslik": "Yük binince ne olur?",
+          "yonerge": "Yarıçapı 20 m olan virajda sınır hızla dönebilen araca yük koyuyoruz. Aynı hızla girerse ne olur?",
+          "secenekler": ["Ağırlaştığı için savrulur", "Yine döner", "Daha yavaş girse bile savrulur"],
+          "gercek": 1,
+          "neden": "Kütle artınca gereken merkezcil kuvvet de, yolun sağlayabileceği en büyük sürtünme kuvveti de aynı oranda artar. μ·m·g = m·v²/r eşitliğinde m sadeleşir. (Modelde devrilme ve lastik ısınması yok.)"
+        },
+        {
+          "id": "tasarim",
+          "baslik": "Hız tabelasını belirle",
+          "yonerge": "Yağmur yağdı, yeni viraj daha geniş. Emniyetli ama gereksiz yere yavaş olmayan bir hız sınırı seç.",
+          "mu": 0.45,
+          "r": 50,
+          "aciklama": "v² = 0,45 × 10 × 50 = 225, v = 15 m/s. 15 × 3,6 = 54 km/h. Tabela 50 km/h olmalı.",
+          "hizli": "Araç savruldu. v² = μ·g·r ile sınırı hesapla, sonra km/h'ye çevir.",
+          "yavas": "Emniyetli ama sınırın çok altında. Sınırı hesapla, hemen altındaki değeri seç.",
+          "tamam": "Emniyetli sınır 15 m/s, yani 54 km/h. Tabela bunun altında: Araç güvenle döndü.",
+          "ipuclari": ["v² = μ·g·r bağıntısında üç değeri de yerine koy.", "0,45 × 10 × 50 = 225. Karekökünü al.", "m/s'yi km/h'ye çevirmek için 3,6 ile çarp."]
+        }
+      ],
+      "bitis": [
+        { "kim": "havuc", "metin": "Tabela dikildi. Üstelik artık neden o sayının yazdığını da biliyoruz." },
+        { "kim": "sergio", "metin": "Islak yolda μ küçülüyor, sınır hız da düşüyor. Virajdaki tabela boşuna orada değil.", "dugme": "Harika!" }
+      ],
+      "kavramlar": ["Merkezcil kuvvet", "Yanal sürtünme", "Emniyetli hız", "Veriyi doğrusallaştırma", "Modelin sınırları"],
+      "odul": { "koprular": ["biyo", "mat", "kimya"], "arac": "Hız ölçer" },
+      "rozet": { "id": "viraj-ustasi", "ad": "Viraj Ustası", "nasil": "Islak viraj için doğru hız sınırını belirle" }
+    },
+    {
+      "id": "12-kutu-atolyesi",
+      "mekanik": "kutu",
+      "istasyon": "mat",
+      "veren": "limon",
+      "durum": "hazir",
+      "ders": "Matematik",
+      "unite": "12.5. Türev",
+      "konu": "Maksimum ve minimum problemleri",
+      "kazanim": {
+        "kod": "12.5.3.4",
+        "metin": "Maksimum ve minimum problemlerini türev yardımıyla çözer.",
+        "sinirlar": "Yalnızca gerçek hayat problemi. Çözüm birinci türevin işaretiyle gösterilir.",
+        "kaynak": "https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=343",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Kutu Atölyesi",
+      "kisa": "En büyük hacimli kutuyu bul",
+      "sure": "3-6 dk",
+      "amac": "Bir hacim fonksiyonu kurup türevinin işaretiyle en büyük değerini bulmak",
+      "tanitim": [
+        { "kim": "limon", "metin": "Kristalleri taşımak için üstü açık kutular yapıyorum. Kare kartonun köşelerinden kare kesip kenarları katlıyorum." },
+        { "kim": "sergio", "metin": "Az kesersen kutu alçak kalır, çok kesersen tabanı daralır. Hangisi hacmi daha çok etkiler, bulalım.", "dugme": "Atölyeye gir" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "24 cm kenarlı kartonun köşelerinden kenarı x olan kareler kesilip kenarlar katlanıyor. Kutunun hacmi hangi durumda en büyük olur?",
+          "secenekler": ["x çok küçükken, taban geniş kalır", "x arada bir değerdeyken", "x çok büyükken, kutu yüksek olur"],
+          "gercek": 1
+        },
+        {
+          "id": "dene",
+          "baslik": "Kes, katla, ölç",
+          "yonerge": "En az üç farklı x dene. Küçük ve büyük değerler de olsun. Noktalar grafikte birikecek.",
+          "yay": "Bir de 3 cm'den küçük ve 6 cm'den büyük bir değer dene. Grafiğin iki yanını da görelim.",
+          "tamam": "Hacim önce artıyor, sonra azalıyor. Tepe noktası arada bir yerde.",
+          "ipuclari": ["Taban kenarı 24 - 2x, yükseklik x. Hacim: V(x) = x(24 - 2x)²", "2, 4 ve 8 cm değerlerini karşılaştır."]
+        },
+        {
+          "id": "teget",
+          "baslik": "Teğetin eğimi",
+          "yonerge": "x'i değiştir ve teğeti izle. Hacmin en büyük olduğu yerde teğet nasıl durur? Tepe noktasını bul.",
+          "artiyor": "Eğim artı: Hacim hâlâ artıyor. x'i büyüt.",
+          "azaliyor": "Eğim eksi: Hacim azalıyor. x'i küçült.",
+          "aciklama": "Eğimin sıfır olduğu yer x = 4 cm.",
+          "tamam": "x = 4 cm'de V'(x) = 0. Eğim artıdan eksiye geçiyor, burası yerel maksimum.",
+          "ipuclari": ["Tepe noktasında teğet yatay olur. Yatay doğrunun eğimi kaçtır?", "Eğim artıysa sağa, eksiyse sola git."]
+        },
+        {
+          "id": "kok",
+          "baslik": "Hesapla doğrula",
+          "yonerge": "Bu problemde 0 < x < 12. Hacmi en büyük yapan x değerini ve doğru gerekçesini seç.",
+          "turev": "V(x) = 4x³ - 96x² + 576x, V'(x) = 12(x - 4)(x - 12)",
+          "kokler": [
+            {
+              "m": "x = 12, çünkü büyük kök büyük hacim verir.",
+              "neden": "x = 12 cm kesilirse kartondan taban kalmaz, hacim sıfır olur. Üstelik 12, aralığın içinde değil."
+            },
+            {
+              "m": "x = 4, çünkü V' burada artıdan eksiye geçer.",
+              "dogru": true,
+              "neden": "Evet. 0 < x < 4 için V' artı, 4 < x < 12 için eksi. Hacim x = 4 cm'de en büyük: 4 × 16² = 1024 cm³."
+            },
+            { "m": "x = 8, çünkü iki kökün tam ortasında.", "neden": "V'(8) = 12 × 4 × (-4) = -192. Eğim sıfır değil, hacim burada azalıyor." }
+          ],
+          "aciklama": "0 < x < 4 iken V' artı, 4 < x < 12 iken eksi. Yani x = 4'te artış biter, azalış başlar.",
+          "ipuclari": ["Türevin sıfır olduğu yerleri bul, sonra problemin aralığına bak.", "x = 2 ve x = 6 için V' değerinin işaretini bul."]
+        },
+        {
+          "id": "siparis",
+          "baslik": "Yeni sipariş",
+          "yonerge": "Bu kez karton 30 cm kenarlı. Hacmi en büyük yapan x değerini bul ve tek kesimde kutuyu yap.",
+          "L": 30,
+          "veri": "V(x) = x(30 - 2x)², V'(x) = 12(x - 5)(x - 15), 0 < x < 15",
+          "kucuk": "Bu x için V' artı: Biraz daha kesilirse hacim büyür.",
+          "buyuk": "Bu x için V' eksi: Fazla kesildi, taban daraldı.",
+          "aciklama": "0 < x < 15 aralığında V' yalnızca x = 5'te sıfır. V(5) = 5 × 20² = 2000 cm³.",
+          "tamam": "x = 5 cm ve V = 2000 cm³. Bu kartondan daha büyük kutu çıkmaz.",
+          "ipuclari": ["V'(x) = 0 denkleminin aralıktaki kökünü bul.", "x - 5 = 0 ve x - 15 = 0. Hangisi 0 ile 15 arasında?"]
+        }
+      ],
+      "bitis": [
+        { "kim": "limon", "metin": "Aynı kartondan en büyük kutu! Kristaller rahat rahat sığıyor." },
+        { "kim": "sergio", "metin": "Deneyerek yaklaştık, türevle kesinleştirdik.", "dugme": "Güzel plan" }
+      ],
+      "kavramlar": ["Türev", "Kritik nokta", "Yerel maksimum", "Artan ve azalan fonksiyon", "Tanım aralığı"],
+      "odul": { "koprular": [], "arac": "Eğim cetveli" },
+      "rozet": { "id": "kutu-ustasi", "ad": "Kutu Ustası", "nasil": "En büyük hacimli iki kutuyu tasarla" }
+    },
+    {
+      "id": "12-ada-pili",
+      "mekanik": "pil",
+      "istasyon": "kimya",
+      "veren": "patlican",
+      "durum": "hazir",
+      "ders": "Kimya",
+      "unite": "12.1. Kimya ve Elektrik",
+      "konu": "Galvanik hücreler",
+      "kazanim": {
+        "kod": "12.1.2.1",
+        "metin": "Elektrot ve elektrokimyasal hücre kavramlarını açıklar.",
+        "sinirlar": "Kimya dersi kazanımı. Anot, katot ve tuz köprüsünün işlevi vurgulanır. Gerilim karşılaştırma ve pil tasarımı 12.1.3.1 ve 12.1.4.1 ile bağlantılıdır. Standart koşullar dışında hesap yok.",
+        "kaynak": "https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=350",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Ada Pili",
+      "kisa": "Vericiye güç veren pili tasarla",
+      "sure": "4-7 dk",
+      "amac": "Galvanik hücre kurup elektron ve iyon akışını açıklamak, hücre potansiyellerinden yararlanarak pil tasarlamak",
+      "tanitim": [
+        { "kim": "patlican", "metin": "Adanın radyo vericisi sustu. Piller bitti, gemiyle yenisi bir haftada gelir." },
+        { "kim": "sergio", "metin": "Elimizde metal levhalar ve tuz çözeltileri var. Pili kendimiz kurabiliriz.", "dugme": "Tezgâha geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Çinko levha çinko çözeltisinde, bakır levha bakır çözeltisinde. Kaplar tuz köprüsüyle, levhalar telle bağlanınca elektronlar ne yapar?",
+          "secenekler": ["Çinkodan bakıra akar", "Bakırdan çinkoya akar", "Tel iletken olsa da akmaz"],
+          "gercek": 0
+        },
+        {
+          "id": "kur",
+          "baslik": "Devreyi tamamla",
+          "yonerge": "Teli ve tuz köprüsünü tak ya da çıkar, voltmetreyi izle. Hücre hangi durumda çalışıyor? Köprüsüz hâli de dene.",
+          "koprusuz": "Tel takılı ama gerilim 0. Kaplarda yük dengesi bozulunca elektron akışı durur.",
+          "telsiz": "Köprü takılı ama elektronların geçeceği yol yok.",
+          "once": "Çalışıyor! Şimdi köprüyü çıkarıp ne olduğuna bak, sonra yeniden tak.",
+          "aciklama": "Tel elektronları, tuz köprüsü iyonları taşır. İkisi de takılı olmalı.",
+          "tamam": "Tel ve tuz köprüsü birlikte takılıyken hücre 1,10 V üretiyor.",
+          "ipuclari": ["Elektronlar telden geçer. Peki kaplardaki yük dengesini ne korur?", "Önce yalnız teli tak, gerilime bak. Sonra tuz köprüsünü ekle."]
+        },
+        {
+          "id": "yon",
+          "baslik": "Hangi kapta ne oluyor?",
+          "yonerge": "Sarı elektronları, tuz köprüsündeki iyonları ve levhaların kalınlığını izle. Her olay hangi kapta?",
+          "yerler": ["Çinko kabı", "Bakır kabı"],
+          "ogeler": [
+            { "m": "Yükseltgenme (anot)", "yer": 0, "neden": "Çinko elektron verir: Zn → Zn²⁺ + 2e⁻. Elektron verilen yer anottur." },
+            { "m": "İndirgenme (katot)", "yer": 1, "neden": "Bakır iyonları elektron alır: Cu²⁺ + 2e⁻ → Cu. Elektron alınan yer katottur." },
+            { "m": "Levhanın kütlesi artar", "yer": 1, "neden": "İndirgenen bakır levhanın üstünde birikir, kütlesi artar." },
+            { "m": "Tuz köprüsündeki anyonların (mavi) gittiği kap", "yer": 0, "neden": "Çinko kabında Zn²⁺ iyonları artar. Yük dengesini anyonlar sağlar." }
+          ],
+          "tamam": "Elektronlar anottan katoda telden, iyonlar tuz köprüsünden gidiyor. Yük dengesi korunuyor.",
+          "ipuclari": ["Elektronlar hangi levhadan ayrılıyor?", "İncelen levha çözeltiye iyon veriyor, kalınlaşanın üstünde metal birikiyor."]
+        },
+        {
+          "id": "olc",
+          "baslik": "Gerilimleri ölç",
+          "yonerge": "Metalleri değiştir, en az üç farklı pilin gerilimini ölç (25 °C, bütün çözeltiler 1 M). Çinko - bakır ve bakır - gümüş mutlaka olsun.",
+          "ayni": "İki kapta aynı metal ve eşit derişimde çözelti var. Potansiyel farkı olmadığı için gerilim 0.",
+          "sakla": "Çinko - gümüş pilini şimdilik ölçme. Onu birazdan hesapla bulacaksın.",
+          "var": "Bu pili ölçtün. Metallerden birini değiştir.",
+          "eksik": "Çinko - bakır ve bakır - gümüş ölçümlerini de ekle.",
+          "tamam": "Gerilim, hangi iki metalin seçildiğine bağlı. Standart indirgenme potansiyeli küçük olan metal anot oluyor.",
+          "ipuclari": ["Sol ve sağ kaba farklı metaller seç, sonra ölç.", "Önce çinko - bakır, sonra bakır - gümüş. Üçüncüsünü sen seç."]
+        },
+        {
+          "id": "tasarim",
+          "baslik": "Vericinin pili",
+          "yonerge": "Verici 3,0 ile 3,4 V arasında çalışıyor. Metalleri ve seri hücre sayısını seç. Bütçe 10. Bir hücrede Zn ve Fe 1, Cu 2, Ag 6 birim.",
+          "ayni": "Aynı metal ve eşit derişimle potansiyel farkı oluşmaz.",
+          "ters": "Bu iki metalde anot ile katot yer değiştirmeli. Standart indirgenme potansiyeli küçük olan metal anottur.",
+          "az": "{E} V, vericiye yetmiyor. Hücre sayısını artır ya da farkı daha büyük metaller seç.",
+          "cok": "{E} V, verici için fazla. Hücre sayısını azalt.",
+          "pahali": "Gerilim uygun ama bütçe aşıldı. Daha ucuz metallerle dene.",
+          "aciklama": "Çinko - bakır hücresi 1,10 V verir. Üçü seri bağlanınca 3,30 V, maliyet 9.",
+          "tamam": "Verici çalıştı! Seri bağlı hücrelerin gerilimleri toplanıyor.",
+          "ipuclari": [
+            "Seri bağlı hücrelerin gerilimleri toplanır.",
+            "Ölçüm tablonu düşün: Hangi pilin 2, 3 ya da 4 katı 3,0 ile 3,4 arasında?",
+            "Uygun olanların maliyetini karşılaştır."
+          ]
+        },
+        {
+          "id": "kestir",
+          "baslik": "Ölçmeden bul",
+          "yonerge": "Ölçümlerini kullan: Çinko - gümüş pilinin gerilimi kaç volt olur?",
+          "cikarma": "Farkını aldın. Bakır arada duruyor: Çinkodan bakıra, bakırdan gümüşe olan farklar aynı yönde.",
+          "az": "Daha büyük olmalı. Çinko ile gümüş arasındaki fark, aradaki iki farkın ikisini de içerir.",
+          "cok": "Fazla oldu. Çinko - bakır ile bakır - gümüş değerlerine yeniden bak.",
+          "aciklama": "Çinkodan bakıra 1,10 V, bakırdan gümüşe 0,46 V. Toplam 1,56 V.",
+          "tamam": "1,10 + 0,46 = 1,56 V. Voltmetre de aynı değeri gösteriyor.",
+          "ipuclari": ["Potansiyelleri bir merdiven gibi düşün: çinko altta, bakır ortada, gümüş üstte.", "Çinkodan gümüşe çıkmak için iki basamağı da çıkmalısın."],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "patlican", "metin": "Verici ses veriyor! Gemilere artık yolu söyleyebiliriz." },
+        { "kim": "sergio", "metin": "Elektronlar telden, iyonlar köprüden. İkisi olmadan pil yok.", "dugme": "Belki mi?" }
+      ],
+      "kavramlar": ["Galvanik hücre", "Anot", "Katot", "Tuz köprüsü", "Hücre potansiyeli"],
+      "odul": { "koprular": [], "arac": "Voltmetre" },
+      "rozet": { "id": "pil-ustasi", "ad": "Pil Ustası", "nasil": "Vericiyi çalıştıran pili bütçeye uygun tasarla" }
+    },
+    {
+      "id": "12-sifre-fabrikasi",
+      "mekanik": "protein",
+      "istasyon": "fidan",
+      "veren": "brokoli",
+      "durum": "hazir",
+      "ders": "Biyoloji",
+      "unite": "12.1. Genden Proteine",
+      "konu": "Protein sentezi",
+      "kazanim": {
+        "kod": "12.1.2.1",
+        "metin": "Protein sentezinin mekanizmasını açıklar.",
+        "sinirlar": "Biyoloji dersi kazanımı. Genetik şifre ile protein sentezi ilişkisi üzerinde durulur. Kodon tablosu ekranda verilir, ezber istenmez.",
+        "kaynak": "https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=361",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Şifre Fabrikası",
+      "kisa": "DNA'dan proteine",
+      "sure": "3-6 dk",
+      "amac": "Genetik şifreden mRNA'ya ve proteine giden yolu izlemek, baz değişikliğinin sonucunu yorumlamak",
+      "tanitim": [
+        { "kim": "brokoli", "metin": "Bitkilerime dayanıklılık veren protein üretilmiyor. Fabrikanın şifre bölümü durmuş." },
+        { "kim": "brokoli", "metin": "Kısa bir örnekle başlayalım: 12 bazlık bir kalıp zincir.", "dugme": "Fabrikaya gir" }
+      ],
+      "kalip": "TACGGATTCATT",
+      "adimlar": [
+        {
+          "id": "yazilim",
+          "baslik": "Şifreyi kopyala",
+          "yonerge": "Transkripsiyon: Kalıp DNA'nın ilk altı bazının karşısına uygun RNA bazını yerleştir. Kalanını enzim tamamlar.",
+          "timin": "RNA'da timin (T) bulunmaz, onun yerini urasil (U) alır. Kalıptaki baza uygun RNA bazını seç.",
+          "yanlis": "{b} bazının karşısına bu gelmez. Eşleşme kuralını düşün: A-U, T-A, G-C, C-G.",
+          "aciklama": "Kalıptaki A'ya U, T'ye A, G'ye C, C'ye G gelir.",
+          "tamam": "mRNA hazır: AUG CCU AAG UAA. Bu işi hücrede RNA polimeraz yapar.",
+          "ipuclari": ["G ile C, C ile G eşleşir.", "Kalıpta T varsa karşısına A, A varsa karşısına U gelir."]
+        },
+        {
+          "id": "ceviri",
+          "baslik": "Amino asitleri diz",
+          "yonerge": "Translasyon: Ribozomdaki kodona uyan antikodonu taşıyan tRNA'yı seç. Antikodonlar 3′ → 5′ yönünde yazıldı.",
+          "tasiyici": ["UAC", "GGA", "UUC", "CGA", "AAA"],
+          "ayni": "Bu, kodonun aynısı. Antikodon, kodonun eşleniğidir.",
+          "uymaz": "{q} antikodonu {k} kodonuyla eşleşir, ribozomdakiyle değil.",
+          "aciklama": "AUG-UAC, CCU-GGA, AAG-UUC eşleşir. UAA durdurma kodonudur.",
+          "tamam": "Met - Pro - Lys zinciri hazır. UAA kodonu amino asit eklemedi, sentezi bitirdi.",
+          "ipuclari": ["Kodon ile antikodon eşleşir: A-U, G-C.", "AUG kodonunun karşılığı UAC antikodonudur."]
+        },
+        {
+          "id": "mutasyon",
+          "baslik": "Tek baz değişirse",
+          "yonerge": "mRNA'da bir baz değişti. Tabloyu kullanarak proteine etkisini bul.",
+          "yerler": ["Değişmez", "Bir amino asit değişir", "Zincir erken biter"],
+          "ogeler": [
+            { "m": "CCU yerine CCC", "yer": 0, "neden": "İkisi de Pro şifreler. Aynı amino asidi birden çok kodon şifreleyebilir." },
+            { "m": "CCU yerine CAU", "yer": 1, "neden": "CAU, His şifreler. Zincirde Pro yerine His gelir." },
+            { "m": "AAG yerine UAG", "yer": 2, "neden": "UAG durdurma kodonudur. Zincir Lys eklenmeden biter." }
+          ],
+          "tamam": "Her baz değişikliği proteini değiştirmez. Etki, yeni kodonun anlamına bağlı.",
+          "ipuclari": ["Yeni kodonun tabloda ne anlama geldiğine bak."]
+        },
+        {
+          "id": "tasarim",
+          "baslik": "Proteini ısmarla",
+          "yonerge": "İstenen zincir: Met - Phe - Gly, sonra dur. Bunu üretecek kalıp DNA'yı üçlülerle kur.",
+          "hedef": ["Met", "Phe", "Gly"],
+          "tablo": ["AUG", "UUU", "GGU", "GCU", "UCU", "UAA"],
+          "parcalar": ["AAA", "ATT", "CCA", "CGA", "TAC", "AGA"],
+          "cozum": ["TAC", "AAA", "CCA", "ATT"],
+          "kisa": "Dört üçlü gerekli: başlama, iki amino asit ve durdurma.",
+          "baslama": "mRNA AUG ile başlamalı. Hangi kalıp üçlüsü AUG verir?",
+          "dur": "Son kodon sentezi durdurmalı. Tablodaki durdurma kodonuna bak.",
+          "yanlis": "Üretilen zincir: {z}. İstenen: Met - Phe - Gly.",
+          "aciklama": "AUG için TAC, UUU için AAA, GGU için CCA, UAA için ATT.",
+          "tamam": "İstenen zincir üretildi! mRNA: AUG UUU GGU UAA. Gerçek proteinler çok daha uzundur.",
+          "ipuclari": ["Önce istediğin kodonları tablodan bul, sonra kalıptaki karşılıklarını yaz.", "mRNA'da A için kalıpta T, U için A, G için C, C için G gerekir."]
+        },
+        {
+          "id": "sira",
+          "baslik": "Hangisi nerede?",
+          "yonerge": "Ökaryot bir hücrede bu olaylar nerede gerçekleşir?",
+          "yerler": ["Çekirdekte", "Ribozomda"],
+          "ogeler": [
+            { "m": "Çekirdek DNA'sındaki bilginin mRNA'ya aktarılması", "yer": 0, "neden": "Çekirdek DNA'sının transkripsiyonu çekirdekte olur." },
+            { "m": "Kodonla antikodonun eşleşmesi", "yer": 1, "neden": "Eşleşme translasyon sırasında ribozomda olur." },
+            { "m": "Amino asitlerin peptit bağıyla bağlanması", "yer": 1, "neden": "Zincir ribozomda uzar." }
+          ],
+          "tamam": "Bilgi çekirdekten mRNA ile çıkıyor, ribozomda proteine çevriliyor.",
+          "ipuclari": ["Çekirdek DNA'sı çekirdekten çıkmaz. Hangi olay DNA'ya ihtiyaç duyar?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "brokoli", "metin": "Fabrika çalıştı! Bitkilerim başını kaldırdı." },
+        { "kim": "sergio", "metin": "Dört harfle yazılmış, üçer üçer okunan bir tarif.", "dugme": "Kim istemez" }
+      ],
+      "kavramlar": ["Transkripsiyon", "Translasyon", "Kodon ve antikodon", "Genetik şifre", "RNA polimeraz"],
+      "odul": { "koprular": [], "arac": "Şifre çözücü" },
+      "rozet": { "id": "sifre-ustasi", "ad": "Şifre Ustası", "nasil": "İstenen proteini verecek DNA kalıbını kur" }
+    }
+  ]
+}

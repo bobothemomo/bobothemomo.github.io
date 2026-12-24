@@ -1,0 +1,58 @@
+// 12. sinif - Viraj Testi. Sahne olcegi: 1 birim = 5 m. Yatay viraj, yanal surtunme merkezcil kuvveti saglar.
+import * as THREE from 'three';
+import { Gorev, izCizgi } from './temel.js';
+import { h, surgu, tablo, grafik, sayi, secenekler } from '../arayuz/arayuz.js';
+import { sinirHiz, tutunur, izYaricap, konum, sapma, G } from '../bilim/viraj.js';
+
+const OL = 1 / 5, CX = 28, CZ = 5.4, BX = -8.6, BZ = 6.2, L1 = 36, YOL = 9; // pist merkezi, yol baslangici, giris duzlugu (m), yol genisligi (m)
+export default class Viraj extends Gorev {
+  kur() {
+    const p = this.pist = new THREE.Group(); p.position.set(CX, 0, CZ); this.g.add(p); this.sekil(new THREE.BoxGeometry(22, 0.7, 17.5), 0xe8c690, 0, -0.35, 0, { ust: p }); this.sekil(new THREE.BoxGeometry(22.5, 0.25, 18), 0xb8683c, 0, -0.62, 0, { ust: p }); this.sekil(new THREE.CylinderGeometry(6, 0.6, 7, 9), 0x8a5a56, 0, -4.2, 0, { ust: p });
+    this.yolG = new THREE.Group(); p.add(this.yolG); this.arac = this.model('arac', 0, 0, 0, { ust: p, olcek: 0.62 }); this.yuk = this.sekil(new THREE.BoxGeometry(0.7, 0.45, 0.6), 0x8a5a33, 0, 0.95, 0.45, { ust: this.arac }); this.yuk.visible = false;
+    this.izM = new THREE.LineBasicMaterial({ color: 0xffb81f }); this.iz = izCizgi(this.izM, 1500); this.iz.frustumCulled = false; p.add(this.iz); for (const [x, z] of [[-9.5, -6.5], [-6.5, -7.2], [9.7, 7]]) this.model('palmiye', x, 0, z, { ust: p, olcek: 0.9 });
+    this.tabela = new THREE.Group(); this.tabela.position.set(-3.4, 0, 7.7); p.add(this.tabela); this.sekil(new THREE.CylinderGeometry(0.05, 0.05, 1.5, 8), 0x5a6b7d, 0, 0.75, 0, { ust: this.tabela }); const d = this.sekil(new THREE.CylinderGeometry(0.52, 0.52, 0.06, 28), 0xffffff, 0, 1.7, 0, { ust: this.tabela }), k = this.sekil(new THREE.TorusGeometry(0.48, 0.07, 10, 32), 0xd9302c, 0, 1.7, 0.03, { ust: this.tabela }); d.rotation.x = Math.PI / 2; k.position.z = 0.04;
+    for (let i = 0; i < 9; i++) { const k = this.sekil(new THREE.ConeGeometry(0.16, 0.42, 12), i % 2 ? 0xf08a24 : 0xffffff, -8.2 + i * 1.05, 0.21, 7.55, { ust: p }); k.castShadow = true; } this.sekil(new THREE.BoxGeometry(5.4, 0.02, 4.4), 0x9ccf6a, -5.2, 0.012, -1.6, { ust: p }); for (const [x, z] of [[-7, -2.6], [-4.2, -0.6], [-3.4, -3]]) this.model('cali', x, 0, z, { ust: p, olcek: 0.8 });
+    this.yolCiz(32, false); this.koy(0, 32, 32);
+  }
+  // metre -> pist yerel
+  m(x, y) { return [BX + x * OL, BZ - y * OL]; }
+  yolCiz(r, islak) {
+    if (!this.kosuyor) this.kayitci?.sil(); /* yol degisti: eski film gecersiz */ this.r = r; for (const c of [...this.yolG.children]) { this.yolG.remove(c); c.geometry.dispose(); } const serit = (a, b, renk, y) => { const v = [], f = [], T = L1 + r * Math.PI / 2 + Math.max(4, (BZ + 8.6) / OL - r); for (let i = 0; i <= 90; i++) { const q = konum(T * i / 90, L1, r), nx = -Math.sin(q.a), ny = Math.cos(q.a); for (const o of [a, b]) { const [x, z] = this.m(q.x + nx * o, q.y + ny * o); v.push(x, y, z); } if (i) { const k = i * 2; f.push(k - 2, k, k - 1, k - 1, k, k + 1); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(f); g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: renk, side: THREE.DoubleSide })); m.receiveShadow = true; this.yolG.add(m); };
+    serit(-YOL / 2, YOL / 2, islak ? 0x3f5f78 : 0x4a4f57, 0.02); serit(-YOL / 2, -YOL / 2 + 0.5, 0xffffff, 0.035); serit(YOL / 2 - 0.5, YOL / 2, 0xffffff, 0.035); serit(-0.18, 0.18, 0xf2c14e, 0.035);
+    if (this.eR) { const [x, z] = this.m(L1 + r * 0.42, r * 0.58); this.eR.tasi(CX + x - 0.4, 0.2, CZ + z - 0.4); this.eR.yaz(`Yarıçap ${r} m`); }
+  }
+  koy(s, r, R, kay = 0) { const q = konum(s, L1, r, R), [x, z] = this.m(q.x, q.y); this.arac.position.set(x, 0.04, z); this.arac.rotation.y = Math.PI / 2 + q.a + kay; return q; }
+  // Araci gercek zamanli surer. Sonuc: true gecti, false savruldu
+  async sur(v, r, mu) {
+    this.kosuyor = true; if (this.r !== r) this.yolCiz(r, this.islak); const R = izYaricap(v, r, mu), iyi = tutunur(v, r, mu), T = L1 + r * Math.PI / 2 + 12, iz = this.iz; iz.sil(); let s = 0, cikti = false; s = Math.max(0, L1 - 20); this.izM.color.setHex(iyi ? 0x3f9142 : 0xe4572e); this.o.ses.cal('buyu');
+    await this.bekle((coz) => { const f = (dt) => { s += v * dt * 2; const q = this.koy(s, r, R, iyi ? 0 : Math.min(0.5, Math.max(0, (s - L1) / 40) * 0.6)), [x, z] = this.m(q.x, q.y); iz.ekle(x, 0.08, z); const sp = sapma(q, L1, r); if (!iyi && !cikti && s > L1 && sp > YOL * 0.3) { cikti = true; this.o.ses.cal('kayma'); } if ((!iyi && sp > YOL * 0.95) || s > T || Math.abs(x) > 10.6 || z < -8.4) { this.kareler.delete(f); coz(); } }; this.kareler.add(f); });
+    await this.sure(0.35); this.kosuyor = false; return iyi;
+  }
+  async oyna() {
+    this.islak = false; this.yuk.visible = false; const MU = this.v.mu; this.sergio(CX + 1.5, CZ + 7.6, Math.PI); this.kam([CX - 0.5, 15.5, CZ + 14.5], [CX - 0.2, 0, CZ + 0.4]); this.eR = this.etiket('', 0, 0, 0, 'koyu'); this.eT = this.etiket('?', CX - 3.4, 1.7, CZ + 7.8, 'tabela'); this.yolCiz(20, false); this.koy(0, 20, 20);
+    await this.tahmin('tahmin'); const olc = await this.deney(MU); await this.dogrusal(olc); await this.kutle(MU); await this.tasarim(); this.o.oyuncu.k.tepki('kutla', 3); await this.sure(0.8);
+  }
+  async deney(MU) {
+    const a = this.adim('deney', { birlikte: async () => { a.geri('Sınırı ikiye bölerek arayalım: savrulduysa yavaşla, geçtiyse hızlan.'); while (!bulundu(akt)) { if (this.kosuyor) { await this.sure(0.1); continue; } const { iyi, kotu } = L[akt]; s.koy(Math.round((iyi + kotu)) / 2); await dene(); } } }), Rler = a.v.yaricaplar, L = Object.fromEntries(Rler.map((r) => [r, { iyi: 5, kotu: 25 }])); let akt = Rler[0], coz; const bulundu = (r) => L[r].kotu - L[r].iyi <= 0.5, kutu = h('div', {}), sec = h('div', { sinif: 'grup' }), s = surgu({ ad: 'Aracın hızı', min: 5, max: 25, adim: 0.5, deger: 10, birim: 'm/s', basamak: 1 });
+    const ciz = () => { sec.replaceChildren(...Rler.map((r) => h('button', { type: 'button', 'aria-pressed': String(r === akt), onclick: () => { if (this.kosuyor) return; akt = r; this.yolCiz(r, false); this.koy(0, r, r); ciz(); } }, `r = ${r} m${bulundu(r) ? ' ✓' : ''}`))); kutu.replaceChildren(tablo(['Yarıçap', 'Geçtiği en yüksek hız', 'Savrulduğu en düşük hız'], Rler.map((r) => [`${r} m`, L[r].denendi ? (L[r].iyi > 5 || L[r].ok ? `${sayi(L[r].iyi, 1)} m/s` : '-') : '-', L[r].kotu < 25 || L[r].no ? `${sayi(L[r].kotu, 1)} m/s` : '-']))); };
+    const dene = async () => { if (this.kosuyor) return; const v = s.deger, r = akt, q = L[r]; b.disabled = true; const iyi = await this.sur(v, r, MU); b.disabled = false; q.denendi = true; if (iyi) { q.iyi = Math.max(q.iyi, v); q.ok = true; } else { q.kotu = Math.min(q.kotu, v); q.no = true; } this.o.ses.cal('olc'); a.geri(bulundu(r) ? `${r} m için sınır bulundu: ${sayi(q.iyi, 1)} m/s.` : iyi ? 'Araç yolda kaldı. Daha hızlısını dene.' : 'Araç dışa açıldı. Daha yavaşını dene.', bulundu(r) ? 'iyi' : 'bilgi'); ciz(); const kalan = Rler.find((x) => !bulundu(x)); if (!kalan) coz(); else if (bulundu(r)) { akt = kalan; await this.sure(0.8); this.yolCiz(akt, false); this.koy(0, akt, akt); ciz(); } };
+    const b = h('button', { type: 'button', sinif: 'ana', onclick: dene }, 'Aracı sür'); a.alan.append(sec, s.el, b, kutu); ciz(); await this.bekle((c) => { coz = c; }); b.disabled = true; const t = this.sonuc.tahmin; this.dogru(`İki sınır da bulundu.${t ? ' Tahminin tuttu: hız arttı ama iki katına çıkmadı.' : ' Tahmininle karşılaştır: yarıçap büyüyünce hız arttı ama aynı oranda değil.'}`); await this.devam(); return [...Rler.map((r) => [r, L[r].iyi]), a.v.havuc].sort((x, y) => x[0] - y[0]);
+  }
+  async dogrusal(olc) {
+    const a = this.adim('grafik', { birlikte: async () => { kare = true; ciz(); await this.sure(0.6); s.koy(7.8); await this.sure(0.6); su.koy(0.8); a.geri('Eğim yaklaşık 8. Eğim = μ·g ve g = 10 m/s² olduğundan μ = 0,8.'); } }), alan = h('div', {}), dug = h('div', { sinif: 'grup' }), son = h('div', { sinif: 'alan' }); let kare = false, coz, egim = null;
+    const s = surgu({ ad: 'Doğrunun eğimi', min: 2, max: 14, adim: 0.1, deger: 4, birim: 'm/s²', basamak: 1, degisti: () => ciz() }), su = surgu({ ad: 'Sürtünme katsayısı μ', min: 0.1, max: 1.2, adim: 0.05, deger: 0.4, basamak: 2 });
+    const ciz = () => { dug.replaceChildren(...[[false, 'v - r'], [true, 'v² - r']].map(([k, ad]) => h('button', { type: 'button', 'aria-pressed': String(kare === k), onclick: () => { kare = k; ciz(); } }, ad))); alan.replaceChildren(grafik(kare ? { x: [0, 50], y: [0, 400], xAd: 'r (m)', yAd: 'v² (m²/s²)', noktalar: olc.map(([r, v]) => [r, v * v]), egriler: [{ p: [[0, 0], [Math.min(50, 400 / s.deger), Math.min(400, 50 * s.deger)]] }], xt: 5 } : { x: [0, 50], y: [0, 24], xAd: 'r (m)', yAd: 'v (m/s)', noktalar: olc, xt: 5 })); s.el.hidden = !kare; if (egim === null) ks.hidden = !kare; };
+    const ks = h('button', { type: 'button', sinif: 'ana', onclick: () => { if (s.deger >= 7.4 && s.deger <= 8.3) { egim = s.deger; ks.hidden = true; this.dogru(a.v.egim); son.append(this.bilgi(a.v.bagla), su.el, h('button', { type: 'button', sinif: 'ana', onclick: () => { if (Math.abs(su.deger - 0.8) < 0.051) coz(); else this.yanlis(su.deger > 1.0 ? a.v.muBuyuk : a.v.muYanlis); } }, 'μ değerini denetle')); son.scrollIntoView({ block: 'nearest' }); } else this.yanlis(s.deger < 7.4 ? a.v.dik : a.v.yatik); } }, 'Doğru noktalara oturdu'); a.alan.append(dug, alan, s.el, ks, son); ciz(); await this.bekle((c) => { coz = c; }); this.dogru(a.v.tamam); await this.devam();
+  }
+  async kutle(MU) {
+    const a = this.adim('kutle'), r = 20, v = Math.floor(sinirHiz(MU, r) * 2) / 2; this.yolCiz(r, false); this.koy(0, r, r); const k = await this.bekle((coz) => a.alan.append(secenekler(a.v.secenekler, (i, kutu) => { kutu.querySelectorAll('button').forEach((x, j) => { x.disabled = true; if (i === j) x.classList.add('secili'); }); coz(i); }, 'tahmin'))); this.yuk.visible = true; a.geri(`Yüklü araç aynı hızla (${sayi(v, 1)} m/s) giriyor...`); await this.sur(v, r, MU); this.dogru((k === a.v.gercek ? 'Tahminin tuttu. ' : 'Tahminin tutmadı. ') + a.v.neden); await this.devam(); this.yuk.visible = false;
+  }
+  async tasarim() {
+    const a = this.adim('tasarim', { birlikte: async () => { s.koy(50); a.geri(a.v.aciklama); } }), { mu, r } = a.v, sin = sinirHiz(mu, r) * 3.6; let coz; this.islak = true; this.yolCiz(r, true); this.koy(0, r, r); const s = surgu({ ad: 'Hız sınırı', min: 10, max: 120, adim: 5, deger: 80, birim: 'km/h', degisti: (v) => this.eT.yaz(String(v)) }); this.eT.yaz('80');
+    const b = h('button', { type: 'button', sinif: 'ana', onclick: async () => { if (this.kosuyor) return; b.disabled = true; const v = s.deger, iyi = await this.sur(v / 3.6, r, mu); b.disabled = false; if (!iyi) { this.yanlis(a.v.hizli); this.koy(0, r, r); } else if (v < sin * 0.8) { this.yanlis(a.v.yavas); this.koy(0, r, r); } else coz(); } }, 'Tabelayı dik ve dene'); a.alan.append(this.bilgi(h('b', {}, 'Islak yol: '), `μ = ${sayi(mu, 2)}, r = ${r} m, g = ${G} m/s²`), s.el, b); await this.bekle((c) => { coz = c; }); b.disabled = true; this.dogru(a.v.tamam); await this.devam('Görevi bitir');
+  }
+  temizle() { super.temizle(); this.eR = this.eT = null; this.kosuyor = false; this.yuk.visible = false; }
+  calisir() { this.islak = false; this.yolCiz(32, false); this.t = 0; this.don = true; }
+  bosta(dt) { if (!this.don) return; this.t = (this.t || 0) + dt * 13; const T = L1 + 32 * Math.PI / 2 + 20; this.koy(this.t % T, 32, 32); this.iz.visible = false; }
+  async calistir() { this.iz.visible = true; this.iz.sil(); return super.calistir(); }
+}

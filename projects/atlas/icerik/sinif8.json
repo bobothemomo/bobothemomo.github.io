@@ -1,0 +1,416 @@
+{
+  "sinif": 8,
+  "program": "2018 Öğretim Programı",
+  "gorevler": [
+    {
+      "id": "8-bezelye-serasi",
+      "mekanik": "bezelye",
+      "istasyon": "biyo",
+      "veren": "brokoli",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "DNA ve Genetik Kod",
+      "konu": "Kalıtım",
+      "kazanim": {
+        "kod": "F.8.2.2.2",
+        "metin": "Tek karakter çaprazlamaları ile ilgili problemler çözerek sonuçlar hakkında yorum yapar.",
+        "sinirlar": "Yalnızca bezelye karakterleri kullanılır.",
+        "destek": "F.8.2.2.1",
+        "kaynak": "https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=325",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Bezelye Serası",
+      "kisa": "İstenen bezelyeyi yetiştir",
+      "sure": "4-8 dk",
+      "amac": "Bezelyelerde boy uzunluğunu çaprazlamalarla tahmin etmek ve tahmini serada denemek",
+      "tanitim": [
+        { "kim": "brokoli", "metin": "{ad}, tam zamanında! Tohum kayıtlarım karıştı. Hangi bezelye hangisinden çıktı bilmiyorum." },
+        { "kim": "sergio", "metin": "Ebeveynleri doğru seçersek yavruların oranını önceden hesaplayabiliriz.", "dugme": "Seraya gir" }
+      ],
+      "adimlar": [
+        {
+          "id": "kavram",
+          "baslik": "Etiketleri oku",
+          "yonerge": "Bezelyede uzun boy geni (U) baskın, kısa boy geni (u) çekiniktir. Üç saksıya bak ve soruları yanıtla.",
+          "sorular": [
+            {
+              "soru": "Hangisi melez döldür?",
+              "yanit": "Uu",
+              "neden": "Uu bitkisinde iki farklı gen var. Buna melez döl denir.",
+              "yanlis": {
+                "UU": "UU bitkisinde iki gen aynı, yani saf döl. Melez dölde genler farklıdır.",
+                "uu": "uu bitkisinde iki gen aynı, yani saf döl. Melez dölde genler farklıdır."
+              }
+            },
+            {
+              "soru": "Hangisinin fenotipi kısa boyludur?",
+              "yanit": "uu",
+              "neden": "Kısa boy çekinik olduğu için ancak iki u bir aradayken görülür.",
+              "yanlis": { "UU": "Saksıya bak: UU uzun boylu. U geni baskındır.", "Uu": "Uu bitkisinde u geni var ama baskın U onu gizler. Saksıda uzun görünüyor." }
+            }
+          ],
+          "ipuclari": ["Genotip harflerdir (UU, Uu, uu). Fenotip gözle gördüğün özelliktir (uzun, kısa).", "Saf dölde iki harf aynıdır, melez dölde farklıdır."]
+        },
+        {
+          "id": "hepsi",
+          "baslik": "1. sipariş: hepsi uzun ve melez",
+          "yonerge": "Yavruların tamamı uzun boylu ve melez döl olsun. İki ebeveyn seç, kareyi doldur, tohumları ek.",
+          "hedef": { "cekinik": 0, "melez": true },
+          "cozum": ["UU", "uu"],
+          "aciklama": "UU bitkisi hep U verir, uu bitkisi hep u verir. Bütün yavrular Uu olur.",
+          "tamam": "Sipariş hazır! Dört kutunun dördü de Uu: Hepsi uzun, hepsi melez döl.",
+          "olmadi": {
+            "0": "Hepsi uzun oldu ama hepsi melez değil. Karede UU olan kutu var mı?",
+            "genel": "Serada kısa bitkiler çıktı. Karede uu olan kutuları say ve ebeveynleri değiştir."
+          },
+          "ipuclari": ["Her yavruya bir gen birinci ebeveynden, bir gen ikinciden gelir.", "Bütün yavrular Uu olsun istiyorsak ebeveynlerden biri hep U, diğeri hep u vermeli."]
+        },
+        {
+          "id": "ceyrek",
+          "baslik": "2. sipariş: dörtte biri kısa",
+          "yonerge": "Yavruların yaklaşık dörtte biri kısa boylu olsun. Kare artık kendiliğinden doluyor, sen ebeveynleri seç.",
+          "hedef": { "cekinik": 0.25 },
+          "cozum": ["Uu", "Uu"],
+          "aciklama": "İki melez dölün çaprazlamasında dört kutudan yalnızca biri uu olur.",
+          "tamam": "Tam istenen oran. Dört kutudan biri uu, yani beklenen kısa oranı %25.",
+          "olmadi": {
+            "0": "Hiç kısa bitki beklenmiyor. Kısa olması için her iki ebeveynde de u geni bulunmalı.",
+            "50": "Karede iki uu kutusu var, yani beklenen oran %50. Biraz daha az u geni gerekiyor.",
+            "100": "Bütün kutular uu. Ebeveynlerde U geni de olmalı.",
+            "genel": "Karede uu olan kutuları say. Bir tane olmalı."
+          },
+          "ipuclari": ["Kısa yavru için iki ebeveynden de u gelmeli.", "Dört kutudan yalnızca birinin uu olması için her ebeveynde bir U, bir u olsun."]
+        },
+        {
+          "id": "yari",
+          "baslik": "3. sipariş: yarısı kısa",
+          "yonerge": "Bu kez yavruların yaklaşık yarısı kısa boylu olsun.",
+          "hedef": { "cekinik": 0.5 },
+          "cozum": ["Uu", "uu"],
+          "aciklama": "uu hep u verir. Uu ise yarı yarıya U ya da u verir. İki kutu uu olur.",
+          "tamam": "Üç sipariş de tamam! Dört kutudan ikisi uu: beklenen kısa oranı %50.",
+          "olmadi": {
+            "0": "Hiç kısa bitki beklenmiyor. İki ebeveynden de u gelebilmeli.",
+            "25": "Bir uu kutusu var, oran %25. Bir ebeveyni kısa boylu seçersen ne olur?",
+            "100": "Bütün kutular uu. Ebeveynlerden birinde U geni olmalı.",
+            "genel": "Karede uu olan kutuları say. İki tane olmalı."
+          },
+          "ipuclari": ["Bir önceki siparişten daha çok u geni gerekiyor.", "Ebeveynlerden biri kısa boylu olursa hep u verir. Diğeri hangisi olmalı?"]
+        },
+        {
+          "id": "sapma",
+          "baslik": "Neden tam tutmadı?",
+          "yonerge": "Beklenen oran %50 idi, ama seradaki sayı tam 10 çıkmayabilir. Sence neden?",
+          "secenekler": [
+            {
+              "m": "Her tohumda genler rastgele birleşir. Oran bir olasılıktır, kesin sayı değildir.",
+              "dogru": true,
+              "neden": "Evet. Tohum sayısı arttıkça sonuç beklenen orana genellikle yaklaşır."
+            },
+            { "m": "Punnett karesi yanlış hesaplanmıştır.", "neden": "Kare doğru. Kare olasılığı gösterir, her denemede birebir aynı sayıyı vermez." },
+            { "m": "Bitkiler büyürken genleri değişmiştir.", "neden": "Bitkinin genotipi tohumdayken bellidir. Büyürken U, u'ya dönüşmez." }
+          ],
+          "ipuclari": ["Bir parayı 20 kez atınca hep tam 10 tura gelir mi?"]
+        }
+      ],
+      "bitis": [
+        { "kim": "brokoli", "metin": "Üç sipariş de yola çıktı! Artık kimden kim çıkar, hesaplayabiliyoruz." },
+        { "kim": "sergio", "metin": "Boyu bir gen çifti belirlediği için bu kare yetti. Bezelyenin tohum rengini de aynı yolla tahmin edebiliriz.", "dugme": "Harika!" }
+      ],
+      "kavramlar": ["Genotip ve fenotip", "Baskın ve çekinik gen", "Saf döl ve melez döl", "Çaprazlama ve olasılık"],
+      "odul": { "koprular": ["fizik", "mat", "kimya"], "arac": "Tohum tarayıcı" },
+      "rozet": { "id": "sera-ustasi", "ad": "Sera Ustası", "nasil": "Bezelye Serası'ndaki üç siparişi hazırla" }
+    },
+    {
+      "id": "8-halat-hatti",
+      "mekanik": "halat",
+      "istasyon": "mat",
+      "veren": "limon",
+      "durum": "hazir",
+      "ders": "Matematik",
+      "unite": "M.8.3. Geometri ve Ölçme",
+      "konu": "Pisagor bağıntısı",
+      "kazanim": {
+        "kod": "M.8.3.1.5",
+        "metin": "Pisagor bağıntısını oluşturur, ilgili problemleri çözer.",
+        "sinirlar": "Kenarları verilen üçgenin dik olup olmadığına karar verme dahil. İki nokta arası uzaklık formülü verilmez.",
+        "kaynak": "https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=329",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Halat Hattı",
+      "kisa": "Doğru halat boyunu bul",
+      "sure": "3-5 dk",
+      "amac": "Dik üçgenin kenarları arasındaki bağıntıyı karelerle kurmak ve halat boylarını hesaplamak",
+      "tanitim": [
+        { "kim": "limon", "metin": "Kuleden aşağı yük indiren halat hattı koptu. Yeni halatı bir kez kesebilirim, fazlam yok." },
+        { "kim": "sergio", "metin": "Kule yere dik. Halat, kule ve zemin bir dik üçgen oluşturuyor.", "dugme": "Karelere bak" }
+      ],
+      "adimlar": [
+        {
+          "id": "kareler",
+          "baslik": "Üç kare",
+          "yonerge": "Dik kenarları 3 ve 4 birim olan üçgenin her kenarına bir kare çizildi. En uzun kenardaki sarı karede kaç birim kare var?",
+          "yanlis": "Mavi ve kırmızı karelerin toplamını sarı kareyle karşılaştır. Sarı karenin bir kenarında kaç kare var?",
+          "tamam": "9 + 16 = 25. Dik kenarların kareleri toplamı, hipotenüsün karesine eşit: a² + b² = c².",
+          "ipuclari": ["Hipotenüs, dik açının karşısındaki en uzun kenardır. Sarı kare onun üstünde.", "Sarı karenin bir kenarındaki küçük kareleri say ve kendisiyle çarp."]
+        },
+        {
+          "id": "hipotenus",
+          "baslik": "İlk halat",
+          "yonerge": "Kule 6 m, kazık kuleden 8 m uzakta. Kulenin tepesinden kazığa gergin duracak halat kaç metre olmalı?",
+          "kisa": "Halat kazığa yetişmedi. Dik kenarların karelerini topladın mı?",
+          "toplam": "6 + 8 = 14 m, kuleden inip yerden yürünen yol. Halat çapraz gittiği için daha kısa.",
+          "uzun": "Halat sarkıyor, daha kısa olmalı. 6² + 8² kaç eder?",
+          "aciklama": "6² + 8² = 36 + 64 = 100. Karesi 100 olan sayı 10, halat 10 m.",
+          "tamam": "36 + 64 = 100 ve 10² = 100. Halat 10 m, tam gergin!",
+          "ipuclari": ["Halat, dik açının karşısındaki kenar: hipotenüs.", "6² + 8² = c². Önce sol tarafı hesapla.", "Karesi 100 olan sayıyı bul."]
+        },
+        {
+          "id": "dikkenar",
+          "baslik": "Kazık nereye?",
+          "yonerge": "Bu kez halat hazır: 17 m. Kule 8 m. Halat gergin dursun diye kazık kuleden kaç metre uzağa çakılmalı? Kazığı sürükleyebilirsin.",
+          "a": 8,
+          "L": 17,
+          "yanit": 15,
+          "uzak": "Halat yetişmedi, kazık fazla uzakta. Hipotenüsün 17 m olduğunu unutma.",
+          "yakin": "Halat sarktı, kazık fazla yakında. 17² içinden 8² çıkarılınca ne kalır?",
+          "aciklama": "17² - 8² = 289 - 64 = 225. Karesi 225 olan sayı 15, uzaklık 15 m.",
+          "tamam": "289 - 64 = 225 ve 15² = 225. Kazık 15 m uzakta, halat gergin.",
+          "ipuclari": ["Bu kez hipotenüsü biliyorsun, dik kenarlardan biri eksik.", "8² + b² = 17². b²yi yalnız bırak.", "225 hangi sayının karesi? 15'i dene."]
+        },
+        {
+          "id": "dikmi",
+          "baslik": "Hangi çerçeve dik?",
+          "yonerge": "Depoda kenarları ölçülmüş üç üçgen çerçeve var. Hangisinin bir köşesi tam dik?",
+          "secenekler": [
+            { "m": "9 m, 12 m, 15 m", "dogru": true, "neden": "81 + 144 = 225 = 15². Kısa iki kenarın kareleri toplamı uzun kenarın karesine eşit, köşe dik." },
+            { "m": "4 m, 5 m, 6 m", "neden": "16 + 25 = 41, ama 6² = 36. Eşitlik yok, köşe dik değil." },
+            { "m": "5 m, 6 m, 8 m", "neden": "25 + 36 = 61, ama 8² = 64. Yakın ama eşit değil, köşe dik değil." }
+          ],
+          "ipuclari": ["En uzun kenarın karesini, diğer ikisinin kareleri toplamıyla karşılaştır.", "Eşit çıkarsa üçgen diktir, çıkmazsa değildir."]
+        },
+        {
+          "id": "ikikule",
+          "baslik": "İki kule arası",
+          "yonerge": "Kulelerin boyu 9 m ve 4 m, aralarındaki uzaklık 12 m. Tepeden tepeye gergin halat kaç metre?",
+          "kisa": "Halat yetişmedi. Dik üçgenin dik kenarlarını yeniden bul.",
+          "toplam": "5 + 12 yolu köşeden dolaşır. Çapraz halat bundan kısadır.",
+          "uzun": "Halat sarkıyor. Dik üçgenin düşey kenarı 9 m değil, iki kulenin boy farkı.",
+          "aciklama": "Boy farkı 9 - 4 = 5 m. 5² + 12² = 169 = 13², halat 13 m.",
+          "tamam": "Boy farkı 5 m, uzaklık 12 m: 25 + 144 = 169 = 13². Halat 13 m.",
+          "ipuclari": ["Kısa kulenin tepesinden uzun kuleye yatay bir çizgi düşün. Dik üçgen orada.", "Düşey kenar iki kulenin boy farkı kadar.", "5² + 12² = c²"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "limon", "metin": "Hat çalışıyor, tek santim halat boşa gitmedi!" },
+        { "kim": "sergio", "metin": "Dik açıyı bulduk mu, iki kenar üçüncüyü söylüyor.", "dugme": "Görüşürüz" }
+      ],
+      "kavramlar": ["Dik üçgen", "Hipotenüs", "Dik kenar", "Pisagor bağıntısı", "Tam kare sayı"],
+      "odul": { "koprular": [], "arac": "Halat makarası" },
+      "rozet": { "id": "halat-ustasi", "ad": "Halat Ustası", "nasil": "Üç halat hattını da doğru boyla ger" }
+    },
+    {
+      "id": "8-kumda-iz",
+      "mekanik": "basinc",
+      "istasyon": "fizik",
+      "veren": "havuc",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "3. Ünite: Basınç",
+      "konu": "Katı basıncı",
+      "kazanim": {
+        "kod": "F.8.3.1.1",
+        "metin": "Katı basıncını etkileyen değişkenleri deneyerek keşfeder.",
+        "sinirlar": "Bağımlı, bağımsız ve kontrol edilen değişkenlere vurgu yapılır. Matematiksel bağıntıya girilmez.",
+        "kaynak": "https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=325",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Kumda İz",
+      "kisa": "Aracı kumdan geçir",
+      "sure": "3-6 dk",
+      "amac": "Katı basıncını etkileyen değişkenleri kontrollü deneyle bulmak ve kuma batmayan bir araç tasarlamak",
+      "tanitim": [
+        { "kim": "havuc", "metin": "Malzeme aracım yumuşak kuma saplandı. Motoru güçlendirdim, daha da battı!" },
+        { "kim": "sergio", "metin": "Sorun motor değil, kuma yaptığı basınç olabilir. Neyin batırdığını deneyle bulalım.", "dugme": "Kaplara bak" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Aynı tuğla kuma iki biçimde konuyor: geniş yüzü ya da dar yüzü üstüne. Hangisinde daha derine batar?",
+          "secenekler": ["Geniş yüzü üstündeyken", "Dar yüzü üstündeyken", "İkisinde de aynı derinliğe batar"],
+          "gercek": 1
+        },
+        {
+          "id": "agirlik",
+          "baslik": "Ağırlığın etkisi",
+          "yonerge": "Soru: Ağırlık, batma miktarını etkiler mi? İki kabı yalnız bu soruyu sınayacak biçimde ayarla.",
+          "ayni": "İki düzenek birebir aynı. Karşılaştırmak için bir şey farklı olmalı.",
+          "ikisi": "Hem ağırlık hem yüzey farklı. Sonucun nedeni hangisi, anlayamayız. Yalnız birini değiştir.",
+          "baska": "Bu deney yüzeyin etkisini sınıyor. Soru ağırlıkla ilgili.",
+          "aciklama": "Yüzeyler aynı kalmalı, yalnız ağırlık farklı olmalı.",
+          "tamam": "Yüzey aynıyken ağır olan daha çok battı.",
+          "ipuclari": ["Bağımsız değişken ağırlık. Onu iki kapta farklı yap.", "Kontrol edilen değişken yüzey. İki kapta da aynı yüzeyi seç."]
+        },
+        {
+          "id": "yuzey",
+          "baslik": "Yüzeyin etkisi",
+          "yonerge": "Soru: Kuma değen yüzeyin genişliği batma miktarını etkiler mi? İki kabı bu soruya göre ayarla.",
+          "ayni": "İki düzenek birebir aynı. Hangi değişkeni sınıyorsun?",
+          "ikisi": "Hem ağırlık hem yüzey farklı. Ağırlığı iki kapta aynı yap.",
+          "baska": "Bu deney ağırlığın etkisini sınıyor. Şimdi sıra yüzeyde.",
+          "aciklama": "Ağırlıklar aynı kalmalı, yalnız değen yüzey farklı olmalı.",
+          "tamam": "Ağırlık aynıyken değen yüzeyi daha dar olan tuğla daha çok battı.",
+          "ipuclari": ["Bu kez bağımsız değişken yüzey.", "İki kapta da aynı ağırlığı seç, yüzeyleri farklı yap."]
+        },
+        {
+          "id": "cikarim",
+          "baslik": "Deneyler ne diyor?",
+          "yonerge": "Batma miktarı, katının kuma yaptığı basıncı gösterir. Hangi sonuç iki deneye de uyuyor?",
+          "secenekler": [
+            {
+              "m": "Ağırlık artınca basınç artar, değen yüzey genişleyince basınç azalır.",
+              "dogru": true,
+              "neden": "Evet. Aynı ağırlık geniş yüzeye yayılınca kumun her parçasına düşen etki azalır."
+            },
+            { "m": "Basınç yalnız ağırlığa bağlıdır.", "neden": "İkinci deneyde ağırlıklar eşitti, ama batma miktarları farklı çıktı." },
+            { "m": "Değen yüzey genişleyince basınç artar.", "neden": "Tabloda ağırlığı aynı olan iki satırı karşılaştır: Değen yüzeyi daha dar olan daha çok battı." }
+          ],
+          "ipuclari": ["Tabloda yalnız bir özelliği farklı olan satırları karşılaştır."]
+        },
+        {
+          "id": "arac",
+          "baslik": "Kum aracı",
+          "yonerge": "4 sandık karşıya taşınacak. Palet genişliğini ve bir seferdeki sandık sayısını ayarla. Araç saplanmasın, kapıdan geçsin, sefer sayısı en az olsun.",
+          "kapi": "Palet kapıya sığmadı. Palet genişliği en çok 4 olabilir.",
+          "saplandi": "Araç {x} cm battı ve saplandı. Basıncı azaltmak için neyi değiştirebilirsin?",
+          "cokSefer": "Araç geçti ama 4 sefer gerekir. Daha az seferle de saplanmadan geçebilir mi?",
+          "aciklama": "Kapının izin verdiği en geniş palet 4. Bu paletle bir seferde 2 sandık saplanmadan geçiyor, toplam 2 sefer.",
+          "tamam": "Geniş palet ve uygun yük: Araç saplanmadan 2 seferde bütün sandıkları taşıyor.",
+          "ipuclari": ["Basıncı azaltmanın iki yolu var: yükü azaltmak ya da değen yüzeyi genişletmek.", "Önce kapıdan geçen en geniş paleti seç, sonra yükü artırarak dene."]
+        },
+        {
+          "id": "gunluk",
+          "baslik": "Çevrene bak",
+          "yonerge": "Bunların her biri basıncı artırıyor mu, azaltıyor mu?",
+          "yerler": ["Artırır", "Azaltır"],
+          "ogeler": [
+            { "m": "Bıçağı bilemek", "yer": 0, "neden": "Bilenen bıçağın değen yüzeyi küçülür, basınç artar." },
+            { "m": "Karda geniş kar ayakkabısı giymek", "yer": 1, "neden": "Kar ayakkabısı değen yüzeyi genişletir, basınç azalır." },
+            { "m": "Raptiyenin ucunu sivri yapmak", "yer": 0, "neden": "Sivri uçta değen yüzey çok küçüktür, basınç artar." },
+            { "m": "Kamyona daha çok tekerlek takmak", "yer": 1, "neden": "Tekerlek sayısı artınca yola değen yüzey büyür, basınç azalır." }
+          ],
+          "tamam": "Bazen basıncı artırmak, bazen azaltmak işe yarar. Bu örneklerde belirleyici olan değen yüzey.",
+          "ipuclari": ["Her birinde değen yüzey büyüyor mu, küçülüyor mu?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "havuc", "metin": "Araç kumun üstünden geçti! Motorun bir suçu yokmuş." },
+        { "kim": "sergio", "metin": "Yükü yaydık, basınç azaldı. Develerin geniş ayakları da aynı işi görüyor.", "dugme": "Yakışır" }
+      ],
+      "kavramlar": ["Katı basıncı", "Ağırlık", "Temas yüzeyi", "Bağımsız değişken", "Kontrol edilen değişken"],
+      "odul": { "koprular": [], "arac": "Geniş palet" },
+      "rozet": { "id": "iz-surucu", "ad": "İz Sürücü", "nasil": "Kum aracını saplanmadan karşıya geçir" }
+    },
+    {
+      "id": "8-renkli-tupler",
+      "mekanik": "asit",
+      "istasyon": "kimya",
+      "veren": "patlican",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "4. Ünite: Madde ve Endüstri",
+      "konu": "Asitler ve bazlar",
+      "kazanim": {
+        "kod": "F.8.4.4.4",
+        "metin": "Maddelerin asitlik ve bazlık durumlarına ilişkin pH değerlerini kullanarak çıkarımda bulunur.",
+        "sinirlar": "Ayraç kullanımı F.8.4.4.3, maddelere etki F.8.4.4.5, asit yağmuru çözümü F.8.4.4.7 ile bağlantılıdır. Nötralleşme tepkimesine girilmez.",
+        "kaynak": "https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=325",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Renkli Tüpler",
+      "kisa": "pH ile gölü ve heykeli koru",
+      "sure": "4-8 dk",
+      "amac": "Ayraç ve pH değerlerini kullanarak maddeleri sınıflandırmak, asit yağmurunun etkisini azaltacak önlemleri seçmek",
+      "tanitim": [
+        { "kim": "patlican", "metin": "Göl kıyısındaki mermer heykel her yıl biraz daha inceliyor. Suçlunun yağmur olduğundan şüpheleniyorum." },
+        { "kim": "patlican", "metin": "Ayracımız kırmızı lahana suyu. Unutma: Bilmediğin maddeye dokunma, tadına bakma!", "dugme": "Tezgâha geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "ayrac",
+          "baslik": "Lahana suyu damlat",
+          "yonerge": "Tüplere kırmızı lahana suyu damlat. Oluşan renkleri izle ve karşılaştır.",
+          "tamam": "Beş madde, farklı renkler. Mor olan saf su. Kırmızıya ve maviye kayanlar var.",
+          "ipuclari": ["Her maddenin düğmesine bir kez bas."]
+        },
+        {
+          "id": "siniflandir",
+          "baslik": "Renge göre sınıfla",
+          "yonerge": "Bu ayraç asitte kırmızı-pembe, nötrde mor, bazda mavi-yeşil tonlar verir. Her madde hangi grupta?",
+          "yerler": ["Asit", "Nötr", "Baz"],
+          "ogeler": [
+            { "m": "Limon suyu", "yer": 0, "neden": "Ayraç kırmızı oldu: asit." },
+            { "m": "Sirke", "yer": 0, "neden": "Ayraç pembe oldu: asit." },
+            { "m": "Saf su", "yer": 1, "neden": "Ayracın rengi mor kaldı: nötr." },
+            { "m": "Karbonatlı su", "yer": 2, "neden": "Ayraç mavi oldu: baz." },
+            { "m": "Sabunlu su", "yer": 2, "neden": "Ayraç mavi yeşil oldu: baz." }
+          ],
+          "tamam": "Ayraç, maddenin asit mi baz mı olduğunu renkle gösterdi.",
+          "ipuclari": ["Tablodaki rengi yönergedeki renklerle eşleştir."]
+        },
+        {
+          "id": "ph",
+          "baslik": "Sayıyla ölç",
+          "yonerge": "Renk bize türünü söyledi. Ne kadar asidik ya da bazik olduğunu öğrenmek için pH'lerini ölç.",
+          "tamam": "Tablo küçük pH'den büyüğe sıralandı. Değerler yaklaşıktır.",
+          "ipuclari": ["Her maddenin düğmesine basıp ölçekteki yerine bak."]
+        },
+        {
+          "id": "cikarim",
+          "baslik": "Ölçek ne anlatıyor?",
+          "yonerge": "Tabloya göre hangi yorum doğru?",
+          "secenekler": [
+            {
+              "m": "pH 7'nin altına indikçe asitlik, üstüne çıktıkça bazlık artar.",
+              "neden": "Evet. Limon suyu sirkeden daha asidik, sabunlu su karbonatlı sudan daha bazik.",
+              "dogru": true
+            },
+            { "m": "pH büyüdükçe asitlik artar.", "neden": "En asidik madde limon suyu, pH'si ise en küçük." },
+            { "m": "pH'si 7 olan madde en güçlü asittir.", "neden": "pH 7 nötrdür. Tabloda saf su bu değerde." }
+          ],
+          "ipuclari": ["Tablonun ilk ve son satırını karşılaştır."]
+        },
+        {
+          "id": "mermer",
+          "baslik": "Heykele ne oluyor?",
+          "yonerge": "Yağmurun pH değerini değiştir ve mermerdeki eksilmeyi ölç. En az üç değer dene. (Sayılar modeldir, gerçekte aşınma çok daha yavaştır.)",
+          "ayni": "Bu değeri denedin. Başka bir pH seç.",
+          "yay": "Bir de pH 4 ve altını, bir de 7 ve üstünü dene.",
+          "tamam": "pH küçüldükçe mermer daha çok aşındı. Asit mermere zarar veriyor.",
+          "ipuclari": ["Düşük, orta ve yüksek birer pH seç."]
+        },
+        {
+          "id": "yagmur",
+          "baslik": "Yağmuru düzelt",
+          "yonerge": "Yağmurun pH'si 4,3. Kirlenmemiş yağmurunki yaklaşık 5,6. Bütçe 10. Bu değere ulaştıracak önlemleri seç.",
+          "pahali": "Bütçe aşıldı. En az işe yarayanı çıkar.",
+          "az": "Yağmur pH {p} oldu, daha yükselmeli. Zararlı gazları azaltan başka bir önlem ekle.",
+          "etkisiz": "Yağmur pH {p} oldu. Kıyıyı süpürmek çevre için güzel ama havaya karışan gazları azaltmaz.",
+          "aciklama": "Filtre, toplu taşıma ve rüzgâr türbini birlikte havaya karışan zararlı gazları azaltır.",
+          "tamam": "Yağmur pH 5,6 düzeyine yaklaştı. Fabrika, araç ve enerji kaynaklı gazlar azaldı.",
+          "ipuclari": ["Asit yağmurunun nedeni havaya karışan kükürt ve azot oksitler. Bunlar en çok nerelerden çıkar?", "Kıyıyı süpürmek gazları azaltır mı?"]
+        }
+      ],
+      "bitis": [
+        { "kim": "patlican", "metin": "Heykelin burnu kurtuldu! Göldeki balıklar da rahatlayacak." },
+        { "kim": "sergio", "metin": "Kirlenmemiş yağmur bile hafif asidik. Sorun, ona eklenen gazlardı.", "dugme": "Afiyet olsun" }
+      ],
+      "kavramlar": ["Asit", "Baz", "Ayraç", "pH", "Asit yağmuru"],
+      "odul": { "koprular": [], "arac": "pH ölçer" },
+      "rozet": { "id": "gol-koruyucusu", "ad": "Göl Koruyucusu", "nasil": "Asit yağmurunu bütçeye uygun önlemlerle azalt" }
+    }
+  ]
+}

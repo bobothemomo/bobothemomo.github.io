@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Bilim Adaları</title>
+<meta name="theme-color" content="#123c46">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍍</text></svg>">
+<link rel="preload" href="varlik/yazi/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<canvas id="tuval" aria-label="Oyun alanı"></canvas>
+<div id="etiketler" aria-hidden="true"></div>
+<div id="hud">
+  <div id="hedef" role="status" hidden></div>
+  <nav id="ust-dugmeler"><button type="button" id="d-harita">Harita</button><button type="button" id="d-menu">Menü</button></nav>
+  <div id="isaret" hidden><i></i><span></span></div>
+  <div id="istem" hidden></div>
+  <div id="cubuk" hidden><i></i></div>
+  <div id="dokun"><button type="button" id="d-ates" aria-label="Işın at">Işın</button><button type="button" id="d-takla" aria-label="Takla at">Takla</button><button type="button" id="d-zipla" aria-label="Zıpla">Zıpla</button><button type="button" id="d-etkiles" hidden></button></div>
+</div>
+<aside id="kontroller" aria-label="Kontroller" hidden></aside>
+<div id="kamera" role="group" aria-label="Kamera açısı" hidden></div>
+<section id="gorev-panel" aria-label="Görev" hidden></section>
+<section id="diyalog" aria-live="polite" hidden></section>
+<div id="bildirimler" role="status"></div>
+<main id="ekran"><div id="yukleme"><h1 data-ad></h1><p>Adalar hazırlanıyor…</p><div class="cubuk"><i></i></div></div></main>
+<div id="perde"></div>
+<noscript>Bu oyun için JavaScript açık olmalı.</noscript>
+<script type="module" src="src/isim.js"></script>
+<script type="module" src="src/oyun.js"></script>
+</body>
+</html>

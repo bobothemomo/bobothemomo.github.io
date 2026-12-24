@@ -1,0 +1,431 @@
+{
+  "sinif": 6,
+  "program": "Türkiye Yüzyılı Maarif Modeli",
+  "gorevler": [
+    {
+      "id": "6-ayna-bahcesi",
+      "mekanik": "isin",
+      "istasyon": "fizik",
+      "veren": "havuc",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "4. Ünite: Işığın Yansıması ve Renkler",
+      "konu": "Işığın yansıması",
+      "kazanim": {
+        "kod": "FB.6.4.2",
+        "metin": "Işığın yansımasında gelen ışın, yansıyan ışın ve yüzeyin normali arasındaki ilişki ile ilgili kanıt kullanabilme",
+        "sinirlar": "Özel ışınlarla görüntü çizimi yok, bağıntı yok.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fen-bilimleri-dersi_20260902_111309_119.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Ayna Bahçesi",
+      "kisa": "Işını kristale ulaştır",
+      "sure": "3-5 dk",
+      "amac": "Aynaya gelen ve aynadan yansıyan ışının normalle yaptığı açıları ölçerek karşılaştırmak",
+      "tanitim": [
+        { "kim": "havuc", "metin": "Bahçedeki kristaller ışıksız kaldı. Işın onlara doğrudan ulaşamıyor, arada kayalar var." },
+        { "kim": "sergio", "metin": "Işın aynadan rastgele sekmiyordur. Açıları ölçelim, kuralı bulalım.", "dugme": "Bahçeye geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Beyaz çizgi, aynaya dik olan normaldir. Işın aynaya çarpınca hangi noktaya gider?",
+          "secenekler": ["A: normal boyunca geri döner", "B: normalin öbür yanına, aynı açıyla", "C: normalden daha uzağa"],
+          "gercek": 1
+        },
+        {
+          "id": "olcum",
+          "baslik": "Açıları ölç",
+          "yonerge": "Normal çizgisinin ucundaki beyaz topu sürükleyerek aynayı döndür. Üç farklı açıyı kaydet.",
+          "ipuclari": [
+            "Gelme açısı, gelen ışın ile normal arasındaki açıdır. Yansıma açısı da yansıyan ışın ile normal arasındadır.",
+            "Birini küçük, birini orta, birini büyük açı seç."
+          ]
+        },
+        {
+          "id": "cikarim",
+          "baslik": "Tablo ne diyor?",
+          "yonerge": "İki sütunu karşılaştır. Hangi cümleyi ölçümlerin destekliyor?",
+          "secenekler": [
+            { "m": "Gelme açısı ile yansıma açısı her ölçümde birbirine eşit.", "dogru": true, "neden": "Evet. Ayna nasıl dönerse dönsün iki açı eşit kaldı." },
+            { "m": "Yansıma açısı her zaman 90 derecedir.", "neden": "Tablodaki yansıma açıları birbirinden farklı." },
+            { "m": "Gelme açısı büyüdükçe yansıma açısı küçülür.", "neden": "Tabloda ikisi birlikte büyüyor." }
+          ],
+          "ipuclari": ["Her satırdaki iki sayıya yan yana bak."]
+        },
+        {
+          "id": "bulmaca1",
+          "baslik": "Birinci kristal",
+          "yonerge": "Kaya yolu kapatıyor. İki aynayı döndürüp ışını kristale ulaştır.",
+          "kaynak": [-5.2, 2.2],
+          "yon": 0,
+          "aynalar": [{"x": 2.6, "z": 2.2, "a": 200}, {"x": 2.6, "z": -3.2, "a": 60}],
+          "engeller": [{"x": -0.5, "z": -0.6, "r": 0.75}],
+          "hedef": { "x": -3.6, "z": -3.4, "r": 0.6 },
+          "tamam": "Kristal parladı!",
+          "ipuclari": [
+            "Önce 1. aynayla uğraş: Işın 2. aynaya gitsin.",
+            "Normal çizgisi, gelen ışın ile gitmesini istediğin yönün tam ortasında durmalı.",
+            "1. ayna için ışın soldan geliyor ve yukarı gitmeli. Normal, sol ile yukarının ortasına baksın."
+          ]
+        },
+        {
+          "id": "bulmaca2",
+          "baslik": "İkinci kristal",
+          "yonerge": "Bu kez üç ayna var. Işını sırayla aynalardan geçir.",
+          "kaynak": [-5.2, -3.8],
+          "yon": 0,
+          "aynalar": [{"x": 0.2, "z": -3.8, "a": 120}, {"x": 4.2, "z": -0.6, "a": 250}, {"x": -0.6, "z": 2.4, "a": 10}],
+          "engeller": [{"x": 4.4, "z": 1.1, "r": 0.55}, {"x": -0.2, "z": -0.9, "r": 0.6}, {"x": 2.4, "z": -0.4, "r": 0.5}],
+          "hedef": { "x": 4.6, "z": 2.6, "r": 0.62 },
+          "tamam": "İki kristal de ışık alıyor. Bahçe yeniden aydınlık!",
+          "ipuclari": [
+            "Sıra 1, 2, 3. Bir ayna doğru oturmadan sonrakine geçme.",
+            "Her aynada aynı kural geçerli: İki açı eşit, normal tam ortada.",
+            "1. aynadan ışın sağ alta, 2. aynadan sol alta, 3. aynadan sağa gitmeli."
+          ]
+        }
+      ],
+      "bitis": [
+        { "kim": "havuc", "metin": "Kristaller parlıyor! Demek ayna ışını istediğimiz yere gönderebiliyormuş." },
+        { "kim": "sergio", "metin": "Normali nereye çevirirsek, ışın onun öbür yanına aynı açıyla gidiyor.", "dugme": "Harika!" }
+      ],
+      "kavramlar": ["Gelen ışın", "Yansıyan ışın", "Yüzeyin normali", "Gelme ve yansıma açısı"],
+      "odul": { "koprular": ["biyo", "mat", "kimya"], "arac": "Cep aynası" },
+      "rozet": { "id": "ayna-ustasi", "ad": "Ayna Ustası", "nasil": "Ayna Bahçesi'ndeki iki kristali aydınlat" }
+    },
+    {
+      "id": "6-fener-nobeti",
+      "mekanik": "fener",
+      "istasyon": "mat",
+      "veren": "limon",
+      "durum": "hazir",
+      "ders": "Matematik",
+      "unite": "1. Tema: Sayılar ve Nicelikler (1)",
+      "konu": "Ortak kat ve ortak bölen",
+      "kazanim": {
+        "kod": "MAT.6.1.4",
+        "metin": "Günlük hayat problemleri ya da matematiksel durumlar üzerinden ortak kat ve ortak böleni yorumlayabilme",
+        "sinirlar": "İki sayıyla çalışılır. En büyük ortak bölen ve en küçük ortak kat terimleri ya da kısaltmaları kullanılmaz.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-matematik-dersi_20260902_111111_630.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Fener Nöbeti",
+      "kisa": "Ortak kat ve ortak böleni kullan",
+      "sure": "4-8 dk",
+      "amac": "Tekrar eden olayların ne zaman buluştuğunu ortak katlarla, eşit aralıkları ortak bölenlerle bulmak",
+      "tanitim": [
+        { "kim": "limon", "metin": "İki fenerimiz var. İkisi aynı anda yanınca gemiler adayı uzaktan görüyor." },
+        { "kim": "sergio", "metin": "Biri 4, öteki 6 saniyede bir yanıyor. Ne zaman buluştuklarını bulmalıyız.", "dugme": "Nöbete başla" }
+      ],
+      "adimlar": [
+        {
+          "id": "ilk",
+          "baslik": "İlk buluşma",
+          "yonerge": "Kırmızı fener 4, mavi fener 6 saniyede bir yanıyor. İkisinin ilk kez birlikte yanacağı saniyeye sarı topu koy, sonra fenerleri başlat.",
+          "kirmizi": "Bu saniyede yalnız kırmızı yandı. Sayı 4'ün katı ama 6'nın katı değil.",
+          "mavi": "Bu saniyede yalnız mavi yandı. Sayı 6'nın katı ama 4'ün katı değil.",
+          "hic": "Bu saniyede iki fener de yanmadı. Boyanan taşların sayılarına bak.",
+          "gec": "Burada birlikte yandılar ama bu ilk buluşma değil. Daha önceki sarı taşı bul.",
+          "aciklama": "4'ün katları: 4, 8, 12... 6'nın katları: 6, 12... İlk ortak kat 12.",
+          "tamam": "12. saniye! 12 hem 4'ün hem 6'nın katı. Böyle sayılara ortak kat denir.",
+          "ipuclari": ["Kırmızının yandığı saniyeler: 4, 8, 12... Mavininkileri de sırala.", "İki listede de bulunan ilk sayıyı ara."]
+        },
+        {
+          "id": "oruntu",
+          "baslik": "Sonraki buluşmalar",
+          "yonerge": "Yoldaki sarı taşlara bak. Fenerler hangi saniyelerde birlikte yandı ve bu sayılar için ne söylenebilir?",
+          "secenekler": [
+            {
+              "m": "12, 24, 36: Ortak katlar, ilk ortak katın katlarıdır.",
+              "dogru": true,
+              "neden": "Evet. Fenerler her 12 saniyede bir buluşuyor. 48 ve 60 da ortak kattır."
+            },
+            { "m": "Bir kez buluştular, bir daha buluşmazlar.", "neden": "Yolda birden çok sarı taş var. Katlar bitmez, ortak katlar da bitmez." },
+            { "m": "Her 10 saniyede bir, çünkü 4 + 6 = 10.", "neden": "10. taşa bak: 10, ne 4'ün ne 6'nın katı. Aralıkları toplamak buluşmayı vermez." }
+          ],
+          "ipuclari": ["Sarı taşların arasında kaçar saniye var?"]
+        },
+        {
+          "id": "fidan",
+          "baslik": "Fidanlı yol",
+          "yonerge": "Kenarları 36 m ve 24 m olan dikdörtgen yol boyunca eşit aralıklarla fidan dik. Her köşede fidan olmalı. Koşula uyan iki farklı aralık bul.",
+          "uzun": "{d}, 36'yı tam bölmüyor. Kırmızı halkalı köşelere gelen son aralık {d} m'den kısa kaldı.",
+          "kisa": "{d}, 24'ü tam bölmüyor. Kırmızı halkalı köşeye gelen son aralık {d} m'den kısa kaldı.",
+          "ikisi": "{d}, ne 36'yı ne 24'ü tam bölüyor. Köşelere gelen son aralıklar {d} m'den kısa kaldı.",
+          "ayni": "Bu aralık tabloda var. Başka bir sayı dene.",
+          "tamam": "Bu aralıkların hepsi hem 24'ü hem 36'yı tam bölüyor. Böyle sayılara ortak bölen denir.",
+          "ipuclari": ["Aralık hem 24'ü hem 36'yı kalansız bölmeli.", "24'ün bölenleri: 1, 2, 3, 4, 6, 8, 12, 24. Hangileri 36'yı da böler?"]
+        },
+        {
+          "id": "enaz",
+          "baslik": "En az fidanla",
+          "yonerge": "Limon'un az fidanı var. Her köşeye yine fidan gelsin ama toplamda en az fidan dikilsin. Aralık kaç metre olmalı?",
+          "kose": "Kırmızı halkalı köşeye gelen son aralık ötekilerden kısa kaldı. Aralık iki kenarı da tam bölmeli.",
+          "cok": "Köşeler tamam ama {n} fidan gerekti. Daha azıyla da olur.",
+          "aciklama": "24 ile 36'nın ortak bölenleri 1, 2, 3, 4, 6 ve 12. En geniş aralık 12 m, 10 fidan yeter.",
+          "tamam": "12 m aralıkla 10 fidan yetti. Aralık büyüdükçe fidan azalır, köşelere uyan en geniş aralık 12 m.",
+          "ipuclari": ["Aralık büyürse fidan sayısı nasıl değişir?", "24'ü de 36'yı da tam bölen sayıları sırala. Hangisi en geniş aralığı verir?"]
+        },
+        {
+          "id": "hangisi",
+          "baslik": "Hangisi işe yarar?",
+          "yonerge": "Her durumda hangisini ararsın?",
+          "yerler": ["Ortak kat", "Ortak bölen"],
+          "ogeler": [
+            {
+              "m": "6 ve 8 dakikada bir kalkan iki tekne ne zaman birlikte kalkar?",
+              "yer": 0,
+              "neden": "Kalkışlar düzenli aralıklarla tekrar eder ve buluşur: 6 ile 8'in ortak katı aranır."
+            },
+            {
+              "m": "18 elma ve 30 armut, her tabağa aynı karışım düşecek biçimde kaç tabağa paylaştırılabilir?",
+              "yer": 1,
+              "neden": "Elmalar da armutlar da tabak sayısına tam bölünmeli: Ortak bölen aranır."
+            },
+            { "m": "40 cm ve 60 cm'lik ipler hiç artmadan eşit parçalara nasıl kesilir?", "yer": 1, "neden": "Parça boyu iki ipi de tam bölmeli: Ortak bölen aranır." }
+          ],
+          "tamam": "Tekrar edip buluşan olaylarda ortak kat, eşit parçalara ayırmada ortak bölen işe yarar.",
+          "ipuclari": ["Bir şey tekrar edip buluşuyor mu, yoksa eşit parçalara mı ayrılıyor?"]
+        },
+        {
+          "id": "ayar",
+          "baslik": "Feneri ayarla",
+          "yonerge": "Kırmızı fener artık 6 saniyede bir yanıyor. Mavi fenerin aralığını öyle ayarla ki ilk kez tam 30. saniyede birlikte yansınlar.",
+          "hic": "36 saniye boyunca hiç birlikte yanmadılar. 30, mavinin aralığının katı mı?",
+          "erken": "İlk kez {s}. saniyede birlikte yandılar. 30'dan önce buluşma olmamalı.",
+          "aciklama": "30, 10'un katıdır. 6 ile 10'un 30'dan küçük ortak katı yoktur. 5 ve 15 de olur.",
+          "tamam": "Aralık {m} saniye olunca ilk buluşma 30. saniyede. Birden çok doğru yanıt var: Sürgüde 5, 10 ve 15. Sürgü yetseydi 30 da olurdu.",
+          "ipuclari": [
+            "30 sayısı mavinin aralığının katı olmalı. 30'un bölenlerini düşün.",
+            "Seçtiğin sayının katları arasında 6, 12, 18 ya da 24 var mı? Varsa fenerler 30'dan önce buluşur."
+          ],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "limon", "metin": "Gemiler artık feneri kaçırmaz, yol da yemyeşil oldu!" },
+        { "kim": "sergio", "metin": "Buluşmalar için ortak kat, eşit aralıklar için ortak bölen.", "dugme": "Kolay gelsin" }
+      ],
+      "kavramlar": ["Kat", "Bölen", "Ortak kat", "Ortak bölen"],
+      "odul": { "koprular": [], "arac": "Sinyal saati" },
+      "rozet": { "id": "fener-bekcisi", "ad": "Fener Bekçisi", "nasil": "Fenerleri buluştur ve yolu en az fidanla donat" }
+    },
+    {
+      "id": "6-cimlenme-odasi",
+      "mekanik": "cimlen",
+      "istasyon": "biyo",
+      "veren": "brokoli",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "3. Ünite: Canlılarda Sistemler",
+      "konu": "Tohumun çimlenmesi",
+      "kazanim": {
+        "kod": "FB.6.3.3",
+        "metin": "Tohumun çimlenmesine etki eden faktörlere ilişkin hipotez oluşturabilme",
+        "sinirlar": "Oksijen deney değişkeni yapılmaz, yalnız açıklanır. Sonuçlar bu görevde fasulye tohumu içindir.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fen-bilimleri-dersi_20260902_111309_119.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Çimlenme Odası",
+      "kisa": "Tohumları uyandır",
+      "sure": "4-7 dk",
+      "amac": "Tohumun çimlenmesini etkileyen etmenleri kontrollü deneyle sınamak ve bulgularla çimlenme odası tasarlamak",
+      "tanitim": [
+        { "kim": "brokoli", "metin": "Kışın sakladığım fasulye tohumları bir türlü uyanmıyor. Seraya bir çimlenme odası lazım." },
+        { "kim": "brokoli", "metin": "İki kap, onar tohum, yedi gün. Yalnız birini değiştir, ötekilere dokunma.", "dugme": "Seraya gir" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "İki kaptaki fasulyeler nemli ve ılık. Biri aydınlıkta, biri karanlıkta. Yedi gün sonra ne olur?",
+          "secenekler": ["Yalnız aydınlıktakiler çimlenir", "İkisinde de benzer sayıda tohum çimlenir", "Yalnız karanlıktakiler çimlenir"],
+          "gercek": 1
+        },
+        {
+          "id": "isi",
+          "baslik": "Sıcaklık önemli mi?",
+          "yonerge": "Hipotez: Sıcaklık çimlenmeyi etkiler. Bu hipotezi sınayacak deneyi kur.",
+          "ayni": "İki kap birebir aynı. Hipotezdeki etmen farklı olmalı.",
+          "ikisi": "Birden çok etmen farklı. Yalnız sıcaklığı değiştir.",
+          "baska": "Bu deney başka bir etmeni sınıyor. Hipotez sıcaklıkla ilgili.",
+          "uygun": "Kuru toprakta ikisi de çimlenmedi. Öteki etmenleri uygun tut: Nemli toprak seç.",
+          "aciklama": "Biri 22 °C, biri 5 °C olmalı. İkisi de nemli kalmalı.",
+          "tamam": "5 °C'deki tohumlar yedi günde çimlenmedi. Fasulye ılık ortam istiyor.",
+          "ipuclari": ["Bu kez bağımsız değişken sıcaklık.", "İki kabı da nemli yap, ışığı aynı bırak."]
+        },
+        {
+          "id": "isik",
+          "baslik": "Işık gerekli mi?",
+          "yonerge": "Hipotez: Fasulyenin çimlenmesi için ışık gerekir. Sına ve tahmininle karşılaştır.",
+          "ayni": "İki kap birebir aynı. Hipotezdeki etmen farklı olmalı.",
+          "ikisi": "Birden çok etmen farklı. Yalnız ışığı değiştir.",
+          "baska": "Bu deney başka bir etmeni sınıyor. Hipotez ışıkla ilgili.",
+          "uygun": "İki kapta da çimlenme olmadı. Işığı sınamak için ikisini de nemli ve 22 °C yap.",
+          "aciklama": "Biri aydınlık, biri karanlık olmalı. İkisi de nemli ve 22 °C kalmalı.",
+          "tamam": "İki kapta da aynı sayıda tohum çimlendi. Verin bu hipotezi desteklemiyor, bu da değerli bir sonuç.",
+          "ipuclari": ["Bağımsız değişken ışık.", "İki kabı da nemli ve 22 °C yap."]
+        },
+        {
+          "id": "cikarim",
+          "baslik": "Üç deney ne diyor?",
+          "yonerge": "Dr. Brokoli su deneyini önceden yapmıştı, ilk iki satır onun. Fasulye için hangi sonuç bütün satırlara uyuyor?",
+          "secenekler": [
+            {
+              "m": "Çimlenme için su ve uygun sıcaklık gerekir, ışık şart değildir.",
+              "dogru": true,
+              "neden": "Evet. İki kapta da hava vardı: Tohum solunum için oksijene de ihtiyaç duyar. İlk besinini içinde taşır, ışık ise yapraklanınca besin üretmek için gerekir."
+            },
+            { "m": "Çimlenme için su, uygun sıcaklık ve ışık birlikte gerekir.", "neden": "Karanlık kaptaki satıra bak: Nemli ve ılık olunca tohumlar yine çimlendi." },
+            { "m": "Su varsa sıcaklık önemli değildir.", "neden": "5 °C satırına bak: Toprak nemliydi ama çimlenen olmadı." }
+          ],
+          "ipuclari": ["Çimlenen sayısı 0 olan satırlarda ne eksikti?"]
+        },
+        {
+          "id": "oda",
+          "baslik": "Çimlenme odası",
+          "yonerge": "En az 8 tohum çimlensin, günlük enerji 8'i aşmasın. Dışarısı 15 °C. Isıtma ve lamba enerji harcar. Sıcaklığı, suyu ve lambayı ayarla.",
+          "soguk": "{n} tohum çimlendi. Fasulye için oda serin kaldı.",
+          "sicak": "{n} tohum çimlendi. Fazla sıcak tohuma zarar verdi.",
+          "kuru": "{n} tohum çimlendi. Toprak yeterince nemli değil.",
+          "islak": "{n} tohum çimlendi. Toprak suyla dolunca tohumlar havasız kaldı.",
+          "lamba": "Tohumlar çimlendi ama enerji aşıldı. Deneylerini düşün: Bunların hepsi gerekli mi?",
+          "enerji": "Tohumlar çimlendi ama ısıtma çok enerji harcadı. Uygun olan en düşük sıcaklığı ara.",
+          "aciklama": "22 °C, orta nem ve kapalı lamba yetiyor. Işık çimlenme için şart olmadığından lamba enerji kaybı.",
+          "tamam": "Tohumlar uyandı, enerji de yetti. Deney bulguların tasarıma dönüştü!",
+          "ipuclari": [
+            "Deneylerine göre hangi etmen fasulyenin çimlenmesi için şart değildi?",
+            "Suyu ortalarda tut. Az olunca kurur, çok olunca toprakta hava kalmaz.",
+            "Sıcaklığı 20 °C'nin biraz üstüne getir, lambayı kapat."
+          ]
+        },
+        {
+          "id": "nem",
+          "baslik": "Su gerekli mi?",
+          "yonerge": "Hipotez: Tohumun çimlenmesi için su gerekir. İki kabı yalnız bu hipotezi sınayacak biçimde ayarla.",
+          "ayni": "İki kap birebir aynı. Hipotezdeki etmen farklı olmalı.",
+          "ikisi": "Birden çok etmen farklı. Sonucun nedenini anlayamayız.",
+          "baska": "Bu deney başka bir etmeni sınıyor. Hipotez suyla ilgili.",
+          "uygun": "İki kapta da çimlenme olmadı, karşılaştıramıyoruz. Öteki etmenleri uygun tut: 22 °C seç.",
+          "aciklama": "Biri nemli, biri kuru olmalı. Sıcaklık ve ışık iki kapta aynı kalmalı.",
+          "tamam": "Kuru kapta hiçbir tohum çimlenmedi. Hipotezin desteklendi.",
+          "ipuclari": ["Bağımsız değişken su. Onu iki kapta farklı yap.", "Sıcaklığı 22 °C'de, ışığı iki kapta aynı tut."],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "brokoli", "metin": "Çimlendiler! Üstelik lambayı boşuna yakıyormuşum." },
+        { "kim": "sergio", "metin": "Yapraklar çıkınca lambayı açarız. O zaman ışığa gerçekten ihtiyaçları olacak.", "dugme": "Aynen öyle" }
+      ],
+      "kavramlar": ["Çimlenme", "Hipotez", "Bağımsız değişken", "Kontrol değişkeni", "Bağımlı değişken"],
+      "odul": { "koprular": [], "arac": "Tohum günlüğü" },
+      "rozet": { "id": "tohum-bekcisi", "ad": "Tohum Bekçisi", "nasil": "Çimlenme odasını az enerjiyle çalıştır" }
+    },
+    {
+      "id": "6-tacin-sirri",
+      "mekanik": "yogun",
+      "istasyon": "kimya",
+      "veren": "patlican",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "5. Ünite: Maddenin Ayırt Edici Özellikleri",
+      "konu": "Yoğunluk",
+      "kazanim": {
+        "kod": "FB.6.5.3",
+        "metin": "Yoğunluğa ilişkin hesaplamalar yaparak bilimsel veriye dayalı tahmin edebilme",
+        "sinirlar": "Kütle gram, hacim cm³. Cisimler suda çözünmez. Batma ve yüzme yalnız yoğunluk karşılaştırmasıyla açıklanır (FB.6.5.4), kaldırma kuvvetine girilmez.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fen-bilimleri-dersi_20260902_111309_119.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Tacın Sırrı",
+      "kisa": "Yoğunlukla maddeyi tanı",
+      "sure": "3-6 dk",
+      "amac": "Kütle ve hacim ölçerek yoğunluğu hesaplamak, maddeyi tanımak ve sıvıda nerede duracağını tahmin etmek",
+      "tanitim": [
+        { "kim": "patlican", "metin": "Müzeye altın olduğu söylenen bir taç geldi. Rengi güzel ama içim rahat değil." },
+        { "kim": "sergio", "metin": "Eritip bozmadan anlayabiliriz. Kütlesini ve hacmini ölçmemiz yeter.", "dugme": "Ölçmeye başla" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "İki küp de alüminyum. Büyük küpün hacmi, küçüğün iki katı. Yoğunlukları nasıldır?",
+          "secenekler": ["Büyük küpünki daha fazla", "İkisinin eşit", "Küçük küpünki daha fazla"],
+          "gercek": 1
+        },
+        {
+          "id": "kucuk",
+          "baslik": "Küçük küp",
+          "yonerge": "Küp tartıldı, sonra su dolu kaba bırakıldı. Taşan su, küpün hacmini gösterir. Yoğunluğunu hesapla.",
+          "ters": "Hacmi kütleye böldün. Yoğunlukta 1 cm³e düşen kütle aranır: kütle ÷ hacim.",
+          "az": "Daha büyük olmalı. Kütleyi hacme böl.",
+          "cok": "Daha küçük olmalı. Kütleyi hacme böl.",
+          "aciklama": "27 g ÷ 10 cm³ = 2,7 g/cm³.",
+          "tamam": "27 ÷ 10 = 2,7. Bu maddenin 1 cm³ü 2,7 g geliyor.",
+          "ipuclari": ["Yoğunluk, 1 cm³e düşen kütledir.", "Kütleyi hacme böl: 27 ÷ 10"]
+        },
+        {
+          "id": "cikarim",
+          "baslik": "İki küp ne diyor?",
+          "yonerge": "Büyük küp de aynı yolla ölçüldü. Tabloyu karşılaştır. Hangi sonuç doğru?",
+          "secenekler": [
+            {
+              "m": "Aynı saf maddenin yoğunluğu, miktarı değişse de aynıdır.",
+              "neden": "Evet. Bu yüzden yoğunluk, maddeyi tanımaya yarayan ayırt edici bir özelliktir.",
+              "dogru": true
+            },
+            { "m": "Kütlesi büyük olanın yoğunluğu da büyüktür.", "neden": "Büyük küpün kütlesi iki katıydı ama yoğunluğu değişmedi." },
+            { "m": "Hacmi büyük olanın yoğunluğu küçüktür.", "neden": "Hacim iki katına çıkınca kütle de iki katına çıktı. Tablonun son sütununa bak." }
+          ],
+          "ipuclari": ["Hangi sütunlar değişti, hangisi aynı kaldı?"]
+        },
+        {
+          "id": "tac",
+          "baslik": "Sıra taçta",
+          "yonerge": "Tacın biçimi düzgün değil ama taşırma kabı hacmini yine ölçer. Yoğunluğunu hesapla.",
+          "ters": "Hacmi kütleye böldün. Yoğunlukta 1 cm³e düşen kütle aranır: kütle ÷ hacim.",
+          "az": "Daha büyük olmalı. Kütleyi hacme böl.",
+          "cok": "Daha küçük olmalı. Kütleyi hacme böl.",
+          "aciklama": "178 g ÷ 20 cm³ = 8,9 g/cm³.",
+          "tamam": "178 ÷ 20 = 8,9 g/cm³. Şimdi bunu bilinen maddelerle karşılaştıralım.",
+          "ipuclari": ["Kütle 178 g, hacim 20 cm³.", "180 ÷ 20 = 9 eder. 178 ÷ 20 bundan biraz küçüktür."]
+        },
+        {
+          "id": "tani",
+          "baslik": "Taç neden yapılmış?",
+          "yonerge": "Bulduğun değeri bilinen yoğunluklarla karşılaştır.",
+          "yanlis": {
+            "Alüminyum": "Alüminyumun yoğunluğu 2,7. Taç bundan çok daha yoğun.",
+            "Demir": "Demir 7,9. Yakın ama eşit değil, ölçümümüz 8,9 verdi.",
+            "Altın": "Altın olsaydı bu hacimde 386 g gelirdi. Taç yalnız 178 g."
+          },
+          "tamam": "Taç bakırmış! Rengi yanıltsa da yoğunluğu ele verdi.",
+          "ipuclari": ["8,9 değerine eşit olanı ara."]
+        },
+        {
+          "id": "samandira",
+          "baslik": "Katmanlı kap",
+          "yonerge": "Kapta altta bal, ortada su, üstte zeytinyağı var. Şamandıra tam su ile zeytinyağının arasında dursun. Kütlesini ayarla.",
+          "hafif": "Yoğunluğu {d} oldu. Zeytinyağından da küçük, en üstte yüzdü.",
+          "agir": "Yoğunluğu {d} oldu. Su ile zeytinyağının arasında durması için yoğunluğu sudan küçük olmalı.",
+          "aciklama": "190 g ÷ 200 cm³ = 0,95 g/cm³. Bu değer 0,92 ile 1,00 arasında.",
+          "tamam": "Yoğunluğu {d}: Zeytinyağından büyük, sudan küçük. Tam arada durdu.",
+          "ipuclari": [
+            "Yoğunluğu sıvınınkinden küçük olan yüzer, büyük olan batar.",
+            "Şamandıranın yoğunluğu 0,92 ile 1,00 arasında olmalı.",
+            "Hacim 200 cm³. Kütle 200 g olursa yoğunluk 1,00 olur. Biraz azalt."
+          ]
+        }
+      ],
+      "bitis": [
+        { "kim": "patlican", "metin": "Demek bakır! Müze müdürüne nazikçe söylerim." },
+        { "kim": "sergio", "metin": "Renge değil ölçüme güvendik. Kütleyi hacme bölmek yetti.", "dugme": "Güzel fikir" }
+      ],
+      "kavramlar": ["Kütle", "Hacim", "Yoğunluk", "Ayırt edici özellik", "Batma ve yüzme"],
+      "odul": { "koprular": [], "arac": "Taşırma kabı" },
+      "rozet": { "id": "tac-dedektifi", "ad": "Taç Dedektifi", "nasil": "Tacın hangi maddeden yapıldığını yoğunluğuyla bul" }
+    }
+  ]
+}

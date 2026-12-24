@@ -16,6 +16,8 @@ Canlı adres: https://bobothemomo.github.io/ — önceki tasarım `eski-site/` k
 │                       sitede gömülüyken ?lang=tr|en alır ve yüksekliğini sayfaya bildirir.
 │                       Telefon/tablette "lite" mod: *_m.mp4 (720p, ~8 MB) videonun kendi sesiyle
 │                       oynar; ayrı ses kanalları (seslendirme/müzik/efekt) yalnızca masaüstünde.
+├── projects/atlas/     Atlas: Bilim Adaları 0.7.0, tarayıcıda oynanan oyun (yalnızca oynamak için gereken dosyalar)
+├── img/megaman/spin/   Döndürülebilen modelin 36 açısı, üç görünüm: colour, clay, wire
 └── docs/           CV ve PDF yayınlar
 
 Pursebook penceresindeki telefon, https://bobothemomo.github.io/pursebook/ adresindeki canlı demoyu

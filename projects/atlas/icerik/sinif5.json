@@ -1,0 +1,486 @@
+{
+  "sinif": 5,
+  "program": "Türkiye Yüzyılı Maarif Modeli",
+  "gorevler": [
+    {
+      "id": "5-golge-kapisi",
+      "mekanik": "golge",
+      "istasyon": "fizik",
+      "veren": "havuc",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "4. Ünite: Işığın Dünyası",
+      "konu": "Tam gölge",
+      "kazanim": {
+        "kod": "FB.5.4.3",
+        "metin": "Tam gölgeyi bilimsel olarak gözlemleyebilme",
+        "sinirlar": "Noktasal ışık kaynağı, saydam olmayan kare veya daire cisim, sabit ekran. Yarı gölge ve hesap yok.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fen-bilimleri-dersi_20260902_111309_119.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Gölge Kapısı",
+      "kisa": "Kapıyı gölgeyle aç",
+      "sure": "3-5 dk",
+      "amac": "Işık kaynağı ile cisim arasındaki uzaklığın tam gölgenin büyüklüğünü nasıl etkilediğini ölçerek bulmak",
+      "tanitim": [
+        { "kim": "havuc", "metin": "Hoş geldin {ad}! Bu kapının anahtarı yok. Gölgeyle açılıyor." },
+        { "kim": "sergio", "metin": "Rastgele denemeyelim. Önce gölgenin nasıl değiştiğini ölçelim.", "dugme": "Deneye başla" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Işıldak ve perde yerinde duruyor. Cismi ışıldağa yaklaştırırsak perdedeki gölgesi ne olur?",
+          "secenekler": ["Büyür", "Küçülür", "Değişmez"],
+          "gercek": 0
+        },
+        {
+          "id": "olcum",
+          "baslik": "Ölç ve kaydet",
+          "yonerge": "Cismi ray üzerinde sürükle. Üç farklı yerde gölgeyi ölç.",
+          "ipuclari": ["Cismi parmağınla ya da fareyle tutup sağa sola kaydırabilirsin.", "Birini ışıldağa yakın, birini ortada, birini perdeye yakın ölç. Fark daha iyi görünür."]
+        },
+        {
+          "id": "cikarim",
+          "baslik": "Ölçümler ne diyor?",
+          "yonerge": "Tabloya bak. Hangi cümle ölçümlerini doğru anlatıyor?",
+          "secenekler": [
+            {
+              "m": "Cisim ışıldağa yaklaştıkça gölgesi büyüyor.",
+              "dogru": true,
+              "neden": "Evet. Işık doğrusal yayılır. Cisim ışıldağa yakınken ışığın daha büyük bir bölümünü engeller, gölge büyür."
+            },
+            { "m": "Cisim perdeye yaklaştıkça gölgesi büyüyor.", "neden": "Tablonun son satırına bak: Cisim perdeye en yakınken gölge en küçüktü." },
+            { "m": "Gölgenin boyu yalnızca cismin boyuna bağlı.", "neden": "Üç ölçümde de aynı cismi kullandın, ama gölge boyları farklı çıktı." }
+          ],
+          "ipuclari": ["Tabloda en küçük uzaklığı bul. Yanındaki gölge boyu diğerlerinden büyük mü, küçük mü?"]
+        },
+        {
+          "id": "kare",
+          "baslik": "Birinci kilit: kare",
+          "yonerge": "Karenin gölgesi, perdedeki turuncu çizgiye tam otursun.",
+          "hedef": 64,
+          "buyuk": "Gölge çizgiden taştı. Küçültmek için cismi hangi yöne götürmelisin?",
+          "kucuk": "Gölge çizginin içinde kaldı. Büyütmek için cismi hangi yöne götürmelisin?",
+          "tamam": "Tık! Birinci kilit açıldı.",
+          "ipuclari": [
+            "Ölçümlerinden bulduğun kuralı kullan: Yaklaşınca büyür, uzaklaşınca küçülür.",
+            "Çizgiye yaklaştıkça küçük adımlarla ilerle. Eksi ve artı düğmeleri 1 cm oynatır."
+          ]
+        },
+        {
+          "id": "daire",
+          "baslik": "İkinci kilit: daire",
+          "yonerge": "Şimdi daire takılı. Gölgesi küçük turuncu çembere tam otursun.",
+          "hedef": 25,
+          "buyuk": "Gölge çemberden taştı. Cisim ışıldağa hâlâ fazla yakın.",
+          "kucuk": "Gölge çemberin içinde kaldı. Cisim perdeye fazla yakın.",
+          "tamam": "İkinci kilit de açıldı!",
+          "ipuclari": ["Bu kez hedef küçük. Küçük gölge için cisim nerede olmalıydı?", "Cismi perdeye doğru götür, sonra ince ayar yap."]
+        }
+      ],
+      "bitis": [
+        { "kim": "havuc", "metin": "Kapı açıldı! Meğer sır, cismin ışığa ne kadar yakın durduğuymuş." },
+        { "kim": "sergio", "metin": "Işık doğrusal gidiyor. Cisim ışıldağa yaklaşınca daha çok ışığı kesiyor, gölgesi büyüyor.", "dugme": "Harika!" }
+      ],
+      "kavramlar": ["Işığın doğrusal yayılması", "Tam gölge", "Işık kaynağı-cisim uzaklığı"],
+      "odul": { "koprular": ["biyo", "mat", "kimya"], "rozet": "golge-ustasi", "arac": "Işık ölçer" },
+      "rozet": { "id": "golge-ustasi", "ad": "Gölge Ustası", "nasil": "Gölge Kapısı'nı aç" }
+    },
+    {
+      "id": "5-bahce-mimari",
+      "mekanik": "bahce",
+      "istasyon": "mat",
+      "veren": "limon",
+      "durum": "hazir",
+      "ders": "Matematik",
+      "unite": "4. Tema: Geometrik Nicelikler",
+      "konu": "Dikdörtgenin çevresi ve alanı",
+      "kazanim": {
+        "kod": "MAT.5.4.4",
+        "metin": "Dikdörtgenin çevre uzunluğu ve alanı ile ilgili problemleri çözebilme",
+        "sinirlar": "Kenarlar doğal sayı, alan en çok 36 birimkare, alan birimi dönüştürme yok. Aynı alan/farklı çevre karşılaştırması MAT.5.4.3 ile bağlantılı. En geniş bahçe arama zenginleştirmedir, isteğe bağlıdır.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-matematik-dersi_20260902_111111_630.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Bahçe Mimarı",
+      "kisa": "Çit ve alanı karşılaştır",
+      "sure": "3-6 dk",
+      "amac": "Dikdörtgenin çevresini ve alanını hesaplamak, biri aynı kalırken diğerinin değişebildiğini görmek",
+      "tanitim": [
+        { "kim": "limon", "metin": "Adanın sebze bahçesini rüzgâr dağıttı. Elimde fide de var, çit de, ama plan yok." },
+        { "kim": "sergio", "metin": "Çit bahçenin çevresini dolaşır, fideler içini doldurur. İkisini ayrı ayrı hesaplamalıyız.", "dugme": "Bahçeye geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "cevre",
+          "baslik": "Kaç metre çit?",
+          "yonerge": "Bahçenin uzunluğu 6 m, genişliği 4 m. Dört kenarın tamamına çit çekilecek. Kaç metre çit gerekir?",
+          "yanlis": {
+            "10": "10 m yalnızca iki kenarı kapatır. Karşılıklı kenarları da say.",
+            "24": "24, bahçenin içindeki kare sayısı. Çit ise dış kenarı dolaşır.",
+            "genel": "Bir köşeden başla ve bahçenin çevresini dolaşıp aynı köşeye dön. Hangi uzunlukları topladın?"
+          },
+          "aciklama": "6 + 4 + 6 + 4 = 20 m.",
+          "tamam": "6 + 4 + 6 + 4 = 20 m çit. Çevre, dört kenarın toplamıdır.",
+          "ipuclari": ["Çevre, bahçenin etrafında bir tur atınca yürüdüğün yoldur.", "Dikdörtgende karşılıklı kenarlar eşittir: İki tane 6 m, iki tane 4 m var."]
+        },
+        {
+          "id": "alan",
+          "baslik": "Kaç metrekare ekim?",
+          "yonerge": "Aynı bahçenin içi 1 m²lik karelerle dolu. Ekim alanı kaç metrekare?",
+          "yanlis": {
+            "20": "20 m çitin uzunluğuydu. Şimdi içerideki kareleri say.",
+            "10": "6 ile 4'ü toplamak iki kenarın uzunluğunu verir. İçeride kaç sıra var, her sırada kaç kare var?",
+            "genel": "Bir sırada kaç kare olduğunu say, sonra kaç sıra olduğuna bak."
+          },
+          "aciklama": "4 sıra var, her sırada 6 kare: 4 × 6 = 24 m².",
+          "tamam": "4 sırada altışar kare var: 24 m². Alan, içeriyi kaplayan birim karelerin sayısıdır.",
+          "ipuclari": ["Kareleri tek tek saymak yerine bir sıradaki kareleri say.", "Her sırada 6 kare var ve 4 sıra var."]
+        },
+        {
+          "id": "esitalan",
+          "baslik": "Aynı alan, farklı bahçe",
+          "yonerge": "Limon'un 24 m²lik fidesi var. Alanı yine 24 m² olan iki farklı dikdörtgen bahçe daha kur. Sarı topu sürükleyebilirsin.",
+          "fazla": "Bu bahçenin alanı 24 m²den büyük. Fide yetmez.",
+          "az": "Bu bahçenin alanı 24 m²den küçük. Fide artar.",
+          "ayni": "Bu bahçe tabloda var. Kenarların yeri değişse de aynı dikdörtgen. Farklı kenarlar dene.",
+          "tamam": "Üç bahçenin de alanı 24 m², ama çit uzunlukları farklı.",
+          "ipuclari": ["Çarpımı 24 olan iki doğal sayı ara.", "6 × 4 tabloda var. Bir kenar 8 m olursa diğeri kaç olmalı?"]
+        },
+        {
+          "id": "esitcevre",
+          "baslik": "Aynı çit, farklı bahçe",
+          "yonerge": "Bu kez elinde 20 m çit var ve hepsi kullanılacak. Çevresi 20 m olan iki farklı bahçe daha kur.",
+          "fazla": "Bu bahçe 20 m'den fazla çit istiyor.",
+          "az": "Çit arttı. 20 metrenin tamamını kullan.",
+          "ayni": "Bu bahçe tabloda var. Farklı kenarlar dene.",
+          "tamam": "Üç bahçe de 20 m çitle kuruldu, ama alanları farklı.",
+          "ipuclari": ["Çevre 20 m ise bir uzunluk ile bir genişliğin toplamı 10 m olur.", "Toplamı 10 olan başka doğal sayı çiftleri bul."]
+        },
+        {
+          "id": "cikarim",
+          "baslik": "Tablolar ne diyor?",
+          "yonerge": "Kurduğun bahçelerin hepsi tabloda. Hangi cümle doğru?",
+          "secenekler": [
+            {
+              "m": "Alanları eşit olan iki bahçenin çevreleri farklı olabilir.",
+              "dogru": true,
+              "neden": "Evet. 24 m²lik üç bahçe farklı uzunlukta çit istedi. Çevreleri eşit bahçelerin alanları da farklı olabiliyor."
+            },
+            {
+              "m": "Alanı büyük olan bahçenin çevresi de her zaman büyüktür.",
+              "neden": "Çiti 20 m olan satırlara bak: Çevreler aynıyken alanlar değişti. Alan büyüdü, çevre büyümedi."
+            },
+            { "m": "Alanları eşit bahçelerin çevreleri de eşittir.", "neden": "Alanı 24 m² olan satırları bul ve çit sütununu karşılaştır: Alan aynı, çevre farklı." }
+          ],
+          "ipuclari": ["Alanı 24 m² olan satırlarda çit uzunluğu aynı mı kaldı?"]
+        },
+        {
+          "id": "enbuyuk",
+          "baslik": "Ek görev: en geniş bahçe",
+          "yonerge": "24 m çitin var. Çitin tamamını kullanarak alanı en büyük olan dikdörtgen bahçeyi kur.",
+          "fazla": "Bu bahçe 24 m'den fazla çit istiyor.",
+          "az": "Çit arttı. 24 metrenin tamamını kullan.",
+          "dahaIyi": "Alan {a} m² oldu. Aynı çitle daha geniş bir bahçe kurulabilir.",
+          "aciklama": "Kenarlar birbirine yaklaştıkça alan büyür: 6 m ve 6 m, alan 36 m².",
+          "tamam": "36 m²! Aynı çitle en geniş alanı kenarları eşit olan dikdörtgen, yani kare verdi.",
+          "ipuclari": ["Uzunluk ile genişliğin toplamı 12 m olmalı.", "8 m ile 4 m'yi, sonra 7 m ile 5 m'yi dene. Alan nasıl değişti?"],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "limon", "metin": "Bahçe yerli yerinde! Artık çit ile alanı karıştırmam." },
+        { "kim": "sergio", "metin": "Çevre etrafı, alan içi anlatır. Biri aynı kalırken öteki değişebilir.", "dugme": "Anlaştık" }
+      ],
+      "kavramlar": ["Dikdörtgen", "Çevre uzunluğu", "Alan", "Birim kare", "Metrekare"],
+      "odul": { "koprular": [], "arac": "Ölçüm şeridi" },
+      "rozet": { "id": "bahce-mimari", "ad": "Bahçe Mimarı", "nasil": "Aynı alanla ve aynı çitle farklı bahçeler kur" }
+    },
+    {
+      "id": "5-mikroskop-dedektifi",
+      "mekanik": "hucre",
+      "istasyon": "fidan",
+      "veren": "brokoli",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "3. Ünite: Canlıların Yapısına Yolculuk",
+      "konu": "Bitki ve hayvan hücresi",
+      "kazanim": {
+        "kod": "FB.5.3.1",
+        "metin": "Bitki ve hayvan hücrelerini temel kısımları ve özellikleri açısından karşılaştırabilme",
+        "sinirlar": "Organellerin ayrıntılı yapısı verilmez, yalnız isim ve görevlerine değinilir.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fen-bilimleri-dersi_20260902_111309_119.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Mikroskop Dedektifi",
+      "kisa": "Hücreyi kanıtla tanı",
+      "sure": "3-6 dk",
+      "amac": "Bitki ve hayvan hücresini kısımları ve özellikleriyle karşılaştırıp bilinmeyen hücreleri kanıtla ayırt etmek",
+      "tanitim": [
+        { "kim": "brokoli", "metin": "Laboratuvardaki örneklerin etiketleri düştü. Hangisi bitki, hangisi hayvan, bilmiyorum." },
+        { "kim": "sergio", "metin": "Hücrelerin içine bakarsak ipucu buluruz. Önce kısımlarını tanıyalım.", "dugme": "Mikroskoba geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "temel",
+          "baslik": "Hücrenin temel kısımları",
+          "yonerge": "Bu bir hayvan hücresi modeli. Görevi anlatılan kısma dokun ya da adını seç.",
+          "parcalar": ["zar", "sitoplazma", "cekirdek"],
+          "isler": {
+            "zar": "madde giriş çıkışını denetler",
+            "sitoplazma": "hücrenin içini dolduran akışkan kısımdır",
+            "cekirdek": "hücreyi yönetir",
+            "duvar": "hücreye sağlamlık ve köşeli biçim verir",
+            "kloroplast": "besin üretir",
+            "koful": "su ve bazı maddeleri depolar",
+            "mitokondri": "enerji üretir",
+            "sentrozom": "hücre bölünmesinde görev alır"
+          },
+          "genel": "{x} {g}. Aranan görev bu değil.",
+          "sorular": [
+            { "soru": "Hücreyi yöneten kısım hangisi?", "yanit": "cekirdek", "neden": "Evet, çekirdek hücrenin yönetim merkezidir." },
+            {
+              "soru": "Hücreyi çevreleyen, madde giriş çıkışını denetleyen kısım hangisi?",
+              "yanit": "zar",
+              "neden": "Evet, hücre zarı hem korur hem madde geçişini denetler."
+            },
+            {
+              "soru": "Zarla çekirdeğin arasını dolduran, organellerin içinde bulunduğu kısım hangisi?",
+              "yanit": "sitoplazma",
+              "neden": "Evet, sitoplazma. Organeller onun içinde bulunur."
+            }
+          ],
+          "ipuclari": ["Çekirdek mor, hücre zarı kırmızı çerçeve, sitoplazma aradaki açık renkli kısım.", "Sorudaki görev sözcüğüne bak: yönetmek, denetlemek, doldurmak."]
+        },
+        {
+          "id": "bitki",
+          "baslik": "Bitki hücresinin farkı",
+          "yonerge": "Bu da bir bitki hücresi. Görevi anlatılan kısmı bul.",
+          "parcalar": ["duvar", "zar", "cekirdek", "kloroplast", "koful", "mitokondri"],
+          "isler": {
+            "zar": "madde giriş çıkışını denetler",
+            "sitoplazma": "hücrenin içini dolduran akışkan kısımdır",
+            "cekirdek": "hücreyi yönetir",
+            "duvar": "hücreye sağlamlık ve köşeli biçim verir",
+            "kloroplast": "besin üretir",
+            "koful": "su ve bazı maddeleri depolar",
+            "mitokondri": "enerji üretir",
+            "sentrozom": "hücre bölünmesinde görev alır"
+          },
+          "genel": "{x} {g}. Aranan görev bu değil.",
+          "sorular": [
+            { "soru": "Bitkinin besin ürettiği yeşil kısım hangisi?", "yanit": "kloroplast", "neden": "Evet, kloroplast. Hayvan hücresinde bulunmaz." },
+            {
+              "soru": "Zarın dışında, hücreye sağlamlık ve köşeli biçim veren kısım hangisi?",
+              "yanit": "duvar",
+              "neden": "Evet, hücre duvarı. Hayvan hücresinde yalnız zar vardır.",
+              "yanlis": { "zar": "Hücre zarı iki hücrede de var ve daha içte. Köşeli biçimi veren, onun dışındaki kalın katman." }
+            },
+            {
+              "soru": "Bitki hücresinde büyük olan, su ve bazı maddeleri depolayan kısım hangisi?",
+              "yanit": "koful",
+              "neden": "Evet, koful. Hayvan hücresinde küçük ve çok sayıdadır."
+            }
+          ],
+          "ipuclari": ["Kloroplast yeşil, koful ortadaki büyük mavi kısım, hücre duvarı en dıştaki kalın çerçeve."]
+        },
+        {
+          "id": "tablo",
+          "baslik": "Karşılaştır",
+          "yonerge": "Her kısım hangi hücrede bulunur?",
+          "yerler": ["Bitki", "İkisi de", "Hayvan"],
+          "ogeler": [
+            { "m": "Çekirdek", "yer": 1, "neden": "Çekirdek iki modelde de vardı." },
+            { "m": "Hücre duvarı", "yer": 0, "neden": "Hücre duvarı yalnız bitki hücresinde vardı. Hayvan hücresinin en dışında zar bulunur." },
+            { "m": "Kloroplast", "yer": 0, "neden": "Kloroplast besin üretir ve bitki hücresinde bulunur." },
+            { "m": "Mitokondri", "yer": 1, "neden": "Mitokondri enerji üretir. Bitki de hayvan da enerjiye ihtiyaç duyar." },
+            { "m": "Sentrozom", "yer": 2, "neden": "Sentrozom hayvan hücresinde bulunur." }
+          ],
+          "tamam": "Ortak kısımlar hücrenin temel işlerini yapıyor, farklı kısımlar ayırt etmeye yarıyor.",
+          "ipuclari": [
+            "Hayvan hücresi modelini hatırla: Duvarı ve yeşil kısmı yok, içinde sentrozom denen iki küçük pembe çubuk var.",
+            "Enerji üretmek ve yönetilmek hem bitki hem hayvan hücresi için gerekli."
+          ]
+        },
+        {
+          "id": "numune1",
+          "baslik": "1. örnek",
+          "yonerge": "Önce görüntüyü netle. Sonra hücrenin türünü ve seni bu sonuca götüren kanıtı seç.",
+          "hucre": "bitki",
+          "tur": "bitki",
+          "kanit": "duvar",
+          "net": 62,
+          "bas": 20,
+          "ortak": "Çekirdek iki hücrede de var, ayırt etmez. Yalnız birinde bulunan bir kısım seç.",
+          "yok": "{x} bu görüntüde yok. Gördüğün bir kısmı kanıt göster.",
+          "turYanlis": "Seçtiğin kanıt hayvan hücresinde bulunmaz. Sonucunu yeniden düşün.",
+          "aciklama": "Hücre duvarı ve kloroplast var: Bitki hücresi.",
+          "tamam": "Doğru. Bu, yaprak hücresi: Köşeli, duvarı ve kloroplastları var.",
+          "ipuclari": ["Netlik sürgüsünü yavaşça sağa kaydır.", "Kanıt, yalnız bir hücre türünde bulunan bir kısım olmalı."]
+        },
+        {
+          "id": "numune2",
+          "baslik": "2. örnek: şaşırtıcı hücre",
+          "yonerge": "Bu hücrede yeşil kısım yok. Yine de acele etme. Netle, incele, kanıtını seç.",
+          "hucre": "sogan",
+          "tur": "bitki",
+          "kanit": "duvar",
+          "net": 71,
+          "bas": 8,
+          "ortak": "Çekirdek iki hücrede de var, ayırt etmez.",
+          "yok": "{x} bu görüntüde yok. Gördüğün bir kısmı kanıt göster.",
+          "turYanlis": "Kloroplast yok ama hücre duvarı var. Hayvan hücresinde duvar bulunur mu?",
+          "aciklama": "Hücre duvarı var, yani bitki hücresi. Soğan toprak altında büyür, zarındaki hücrelerde kloroplast bulunmaz.",
+          "tamam": "Harika! Soğan zarı hücresi. Toprak altında ışık almadığından kloroplastı yok, ama duvarı bitki olduğunu gösteriyor.",
+          "ipuclari": ["Bir kısmın olmaması tek başına kanıt sayılmaz. Var olan kısımlara bak.", "Hücrenin en dışındaki kalın çerçeve ne?"]
+        }
+      ],
+      "bitis": [
+        { "kim": "brokoli", "metin": "Etiketler yerine yapıştı! Soğana hayvan diyecektim az kalsın." },
+        { "kim": "sergio", "metin": "Tek ipucuna bakmak yanıltabiliyor. Kanıt, ayırt eden kısımdı.", "dugme": "Güzel espri" }
+      ],
+      "kavramlar": ["Hücre zarı", "Sitoplazma", "Çekirdek", "Hücre duvarı", "Kloroplast"],
+      "odul": { "koprular": [], "arac": "Cep mikroskobu" },
+      "rozet": { "id": "mikroskop-dedektifi", "ad": "Mikroskop Dedektifi", "nasil": "Üç gizemli hücreyi kanıtıyla tanı" }
+    },
+    {
+      "id": "5-isi-yolculugu",
+      "mekanik": "hal",
+      "istasyon": "kimya",
+      "veren": "patlican",
+      "durum": "hazir",
+      "ders": "Fen Bilimleri",
+      "unite": "5. Ünite: Maddenin Doğası",
+      "konu": "Isı etkisiyle hâl değişimi",
+      "kazanim": {
+        "kod": "FB.5.5.4",
+        "metin": "Maddenin ısı etkisiyle hâl değiştirebileceğini bilimsel gözleme dayalı tahmin edebilme",
+        "sinirlar": "Hâl değişimi sırasında sıcaklığın sabit kaldığı gözlemle bulunur. Tanecik modeli FB.5.5.1 ile bağlantılıdır. Erime noktasından madde tanıma ele alınmaz.",
+        "kaynak": "https://tymm.meb.gov.tr/assets/pdf/fen-bilimleri-dersi_20260902_111309_119.pdf",
+        "dogrulama": "resmi"
+      },
+      "baslik": "Isı Yolculuğu",
+      "kisa": "Buzu izle, sıcaklığı tahmin et",
+      "sure": "4-6 dk",
+      "amac": "Isıtılan maddenin hâl değiştirmesini gözlemleyip gözlenmemiş durumları tahmin etmek",
+      "tanitim": [
+        { "kim": "patlican", "metin": "Buz heykelim için bir plan gerek. Isıtınca ne zaman, nasıl değişeceğini bilmeliyim." },
+        { "kim": "patlican", "metin": "Kapta -20 °C'de saf su buzu var. Deniz düzeyindeyiz, ısıtıcı hep aynı güçte çalışıyor.", "dugme": "Tezgâha geç" }
+      ],
+      "adimlar": [
+        {
+          "id": "tahmin",
+          "baslik": "Önce tahmin et",
+          "yonerge": "Buz erirken ısıtmayı sürdürüyoruz. Erime bitene kadar termometre ne gösterir?",
+          "secenekler": ["Sıcaklık durmadan artar", "Sıcaklık aynı kalır", "Sıcaklık düşer"],
+          "gercek": 1
+        },
+        {
+          "id": "isit",
+          "baslik": "Isıt ve not al",
+          "yonerge": "İkişer dakika ısıt. Termometreyi, kaptaki maddeyi ve tanecikleri izle. Tablo kendiliğinden doluyor.",
+          "erime": "Buz eriyor. Termometreye dikkat et.",
+          "isinma": "Buzun tamamı eridi, su ısınıyor.",
+          "kaynama": "Su kaynıyor. Bundan sonraki dakikalarda termometreyi izle.",
+          "tamam": "10 dakikalık gözlem tamam. Sıcaklık iki yerde uzun süre aynı kaldı.",
+          "ipuclari": ["Düğmeye basıp her dakikayı gözlemle.", "Durum sütunu değişirken sıcaklık sütununa bak."]
+        },
+        {
+          "id": "cikarim",
+          "baslik": "Tablo ne diyor?",
+          "yonerge": "Sıcaklığın aynı kaldığı dakikalara bak. O sırada ne oluyordu?",
+          "secenekler": [
+            {
+              "m": "Madde hâl değiştiriyordu. Verilen ısı hâl değişiminde kullanıldı.",
+              "neden": "Evet. Erirken ve kaynarken verilen ısı sıcaklığı artırmadı, taneciklerin düzenini değiştirdi.",
+              "dogru": true
+            },
+            { "m": "Isıtıcı durmuştu.", "neden": "Isıtıcı hep aynı güçte çalıştı. Üstelik o sırada buz erimeyi sürdürüyordu." },
+            { "m": "Madde soğuyordu.", "neden": "Tabloda sıcaklık azalmadı, aynı kaldı." }
+          ],
+          "ipuclari": ["0 °C ve 100 °C satırlarında durum sütununda ne yazıyor?"]
+        },
+        {
+          "id": "tanecik",
+          "baslik": "Tanecikler nasıl davranır?",
+          "yonerge": "Tanecik modeli sırayla katıyı, sıvıyı ve gazı gösteriyor. Her anlatım hangi hâle ait?",
+          "yerler": ["Katı", "Sıvı", "Gaz"],
+          "ogeler": [
+            { "m": "Tanecikler yerinde titreşir", "yer": 0, "neden": "Katıda tanecikler düzenlidir ve yalnız titreşir." },
+            { "m": "Birbirine yakın durur, yer değiştirebilir", "yer": 1, "neden": "Sıvıda tanecikler yakındır ama birbirinin yanından kayabilir." },
+            { "m": "Birbirinden uzak, her yöne hareket eder", "yer": 2, "neden": "Gazda tanecikler arasındaki boşluk çok büyüktür." },
+            { "m": "Sıkıştırılabilir", "yer": 2, "neden": "Gazda tanecikler arası boşluk büyük olduğundan sıkışır." }
+          ],
+          "tamam": "Isı alan maddenin tanecikleri daha serbest hareket ediyor.",
+          "ipuclari": ["Modeldeki etiketi izle: Katı, sıvı, gaz sırayla değişiyor."]
+        },
+        {
+          "id": "kestir",
+          "baslik": "Görmeden tahmin et",
+          "yonerge": "Tabloda bulduğun kuralı kullan: Her durumda sıcaklığın kaç olacağını önce tahmin et, sonra gözlemle.",
+          "durumlar": [
+            {
+              "soru": "Kapta buz ve su birlikte. Bir dakika daha ısıtınca, buzun bir kısmı hâlâ dururken sıcaklık kaç olur?",
+              "bas": 1.6,
+              "son": 2.6,
+              "isit": true,
+              "yanit": 0,
+              "cok": "Kapta hâlâ buz var. Buz bitmeden sıcaklık yükseldi mi?",
+              "az": "Isı alan madde soğumaz. Tablodaki erime satırlarına bak.",
+              "tamam": "0 °C. Buz bitene kadar sıcaklık değişmedi.",
+              "aciklama": "Erime sürerken sıcaklık 0 °C'de kalır."
+            },
+            {
+              "soru": "Su kaynıyor. Kaynatmayı 5 dakika daha sürdürürsek termometre kaç gösterir?",
+              "bas": 8.5,
+              "son": 13.5,
+              "isit": true,
+              "yanit": 100,
+              "cok": "Kaynarken verilen ısı suyu buhara dönüştürüyor. Sıcaklık yükselmiyor.",
+              "az": "Isıtmayı sürdürüyoruz, su soğumaz.",
+              "tamam": "100 °C. Su azaldı ama sıcaklık değişmedi.",
+              "aciklama": "Kaynama sürerken sıcaklık 100 °C'de kalır."
+            },
+            {
+              "soru": "Kabı dondurucuya koyduk. Suyun yarısı donduğu anda sıcaklık kaç olur?",
+              "bas": 4.1,
+              "son": 2.0,
+              "isit": false,
+              "yanit": 0,
+              "cok": "Donma başlamadan önce su 0 °C'ye kadar soğur.",
+              "az": "Suyun tamamı donmadan sıcaklık daha aşağı inmez.",
+              "tamam": "0 °C. Donarken de sıcaklık sabit.",
+              "aciklama": "Saf su 0 °C'de donar, donma bitene kadar sıcaklık değişmez."
+            }
+          ],
+          "aciklama": "Hâl değişimi sürerken sıcaklık sabit kalır.",
+          "tamam": "Üç tahminin de gözlemle uyuştu. Erirken, kaynarken ve donarken sıcaklık sabit.",
+          "ipuclari": ["Hâl değişimi sürerken sıcaklığa ne oluyordu?", "Suyun eridiği ve donduğu sıcaklık aynıdır. Kaynadığı sıcaklık tablonun sonunda."]
+        },
+        {
+          "id": "adlar",
+          "baslik": "Olayın adı",
+          "yonerge": "Her olay hangi hâl değişimidir?",
+          "yerler": ["Erime", "Donma", "Buharlaşma", "Yoğuşma"],
+          "ogeler": [
+            { "m": "Tereyağının tavada sıvılaşması", "yer": 0, "neden": "Katıdan sıvıya geçiş erimedir." },
+            { "m": "Soğuk camda su damlaları oluşması", "yer": 3, "neden": "Havadaki su buharı ısı verip sıvılaşır: yoğuşma." },
+            { "m": "Göl yüzeyinin buz tutması", "yer": 1, "neden": "Sıvıdan katıya geçiş donmadır." },
+            { "m": "Çamaşırın serin havada kuruması", "yer": 2, "neden": "Buharlaşma her sıcaklıkta olur, kaynama gerekmez." }
+          ],
+          "tamam": "Doğru. Buharlaşma her sıcaklıkta, kaynama ise belli bir sıcaklıkta olur.",
+          "ipuclari": ["Önce maddenin başta ve sonda hangi hâlde olduğunu bul."],
+          "ek": true
+        }
+      ],
+      "bitis": [
+        { "kim": "patlican", "metin": "Heykelim erimeye başlarsa termometre bana hemen söylemeyecekmiş!" },
+        { "kim": "sergio", "metin": "Bu yüzden yalnız sıcaklığa değil, maddenin hâline de bakıyoruz.", "dugme": "Yakıştı" }
+      ],
+      "kavramlar": ["Isı", "Sıcaklık", "Hâl değişimi", "Erime ve donma", "Kaynama ve buharlaşma"],
+      "odul": { "koprular": [], "arac": "Cep termometresi" },
+      "rozet": { "id": "isi-gozcusu", "ad": "Isı Gözcüsü", "nasil": "Üç hâl değişiminin sıcaklığını önceden tahmin et" }
+    }
+  ]
+}
