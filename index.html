@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Karla:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
   <link rel="stylesheet" href="css/palettes.css?v=10">
 </head>
 
@@ -229,13 +229,13 @@
         <article class="page taped" style="--r: -1.6deg">
           <div class="page__hit">
             <div class="page__img page__img--3d">
-              <img src="img/3d-render.jpg" alt="" loading="lazy" width="1600" height="900">
-              <img class="inset" src="img/3d-turnaround.jpg" alt="" loading="lazy" width="1600" height="1200">
+              <img class="inset" src="img/megaman/sketch-front.webp" alt="" loading="lazy" width="520" height="940">
+              <img class="figure3d" src="img/megaman/hero.webp" alt="" loading="lazy" width="1050" height="1400">
             </div>
-            <h3 class="page__title"><button type="button" class="page__open" data-case="3d"><span lang="tr">Kâğıttan Blender’a</span><span lang="en">From paper to Blender</span></button></h3>
-            <p lang="tr">Kâğıda çizdiğim ön ve yan görünüşleri referans alarak Blender’da modellediğim bir karakter.</p>
-            <p lang="en">A character I modelled in Blender, using front and side views I drew on paper as reference.</p>
-            <p class="note note--small"><span lang="tr">ders projesi</span><span lang="en">coursework</span></p>
+            <h3 class="page__title"><button type="button" class="page__open" data-case="3d"><span lang="tr">Kâğıttan <span lang="en-GB">Blender</span>’a</span><span lang="en">From paper to Blender</span></button></h3>
+            <p lang="tr">Mega Man’i önce kâğıda çizdim, sonra bu çizimlerin üzerinden Blender’da modelledim. Modeli sayfada döndürebilir, tel kafesine bakabilirsin.</p>
+            <p lang="en">I drew Mega Man on paper, then modelled him in Blender on top of those drawings. You can turn the model around on the page and look at its wireframe.</p>
+            <p class="note note--small"><span lang="tr">döndürülebilir model · ders projesi</span><span lang="en">model you can turn · coursework</span></p>
           </div>
         </article>
 
@@ -818,19 +818,77 @@
   </template>
 
   <template id="tpl-3d">
-    <h2 class="case__title"><span lang="tr">Kâğıttan Blender’a</span><span lang="en">From paper to Blender</span></h2>
+    <h2 class="case__title"><span lang="tr">Kâğıttan <span lang="en-GB">Blender</span>’a</span><span lang="en">From paper to Blender</span></h2>
     <div class="case__intro">
-      <p lang="tr">Bir ders projesi: karakterin önden ve yandan görünüşlerini önce kâğıda çizdim, ardından bu çizimleri referans alarak Blender’da modelledim.</p>
-      <p lang="en">A course project: I first drew the character’s front and side views on paper, then modelled it in Blender using those drawings as reference.</p>
-      <p class="case__meta">Blender</p>
+      <p lang="tr">Üçüncü sınıfta bir dersin final projesi: Mega Man’i önden ve yandan kâğıda çizdim, sonra bu çizimlerin üzerinden Blender’da modelledim. Ocak 2024’te gri olarak teslim etmiştim. Renkleri ve yeni render’ları Aralık 2026’da ekledim.</p>
+      <p lang="en">The final project of a course in my third year: I drew Mega Man from the front and the side on paper, then modelled him in Blender on top of those drawings. I handed him in grey in January 2024. The colours and the new renders were added in December 2026.</p>
+      <p class="case__meta"><span lang="tr">Blender · 10 ayrı parça · Mega Man, Capcom’un karakteridir</span><span lang="en">Blender · 10 separate parts · Mega Man is a Capcom character</span></p>
     </div>
-    <div class="gallery">
-      <figure><img src="img/3d-turnaround.jpg" alt="Front and side views on paper" loading="lazy" width="1600" height="1200"><figcaption class="note note--small"><span lang="tr">önce kâğıtta</span><span lang="en">first on paper</span></figcaption></figure>
-      <figure><img src="img/3d-render.jpg" alt="Blender render" loading="lazy" width="1600" height="900"><figcaption class="note note--small"><span lang="tr">sonra Blender’da</span><span lang="en">then in Blender</span></figcaption></figure>
-      <figure><img src="img/3d-render-alt.jpg" alt="Blender render, other angle" loading="lazy" width="1600" height="900"><figcaption class="note note--small"><span lang="tr">başka açıdan</span><span lang="en">another angle</span></figcaption></figure>
+
+    <div class="turntable" data-turntable="img/megaman/spin/" data-count="36" data-start="3">
+      <div class="turntable__stage" role="slider" tabindex="0" aria-label="Turn the model" aria-valuemin="0" aria-valuemax="350" aria-valuenow="30">
+        <img src="img/megaman/spin/colour-03.webp" alt="" width="660" height="880" draggable="false">
+      </div>
+      <div class="turntable__bar">
+        <div class="turntable__modes" role="group" aria-label="View">
+          <button type="button" data-mode="colour" aria-pressed="true"><span lang="tr">Renkli</span><span lang="en">Colour</span></button>
+          <button type="button" data-mode="clay" aria-pressed="false"><span lang="tr">Kil</span><span lang="en">Clay</span></button>
+          <button type="button" data-mode="wire" aria-pressed="false"><span lang="tr">Tel kafes</span><span lang="en">Wireframe</span></button>
+        </div>
+        <p class="note note--small"><span lang="tr">döndürmek için sürükle</span><span lang="en">drag to turn him around</span></p>
+      </div>
+    </div>
+
+    <section class="flow">
+      <h3><span lang="tr">Nasıl yapıldı</span><span lang="en">How it was made</span></h3>
+      <figure class="paper-start"><img src="img/3d-turnaround.jpg" alt="Pencil drawings of Mega Man from the front and both sides" loading="lazy" width="1600" height="1200"><figcaption class="note note--small"><span lang="tr">önce kâğıtta</span><span lang="en">first on paper</span></figcaption></figure>
+      <ol class="making">
+        <li>
+          <figure><img src="img/megaman/step-1.webp" alt="Reference drawings placed in the Blender scene" loading="lazy" width="720" height="900"></figure>
+          <h4><span lang="tr">Kurulum</span><span lang="en">Setting up</span></h4>
+          <p lang="tr">Önden ve yandan çizimleri sahnede dik açıyla yerleştirdim. Renkli görseller oranlar için yanda duruyor.</p>
+          <p lang="en">I placed the front and side drawings at a right angle in the scene. The colour images next to them are there for proportions.</p>
+        </li>
+        <li>
+          <figure><img src="img/megaman/step-2.webp" alt="Body and upper legs over the front drawing" loading="lazy" width="720" height="900"></figure>
+          <h4><span lang="tr">Gövde</span><span lang="en">Body</span></h4>
+          <p lang="tr">Gövdeyi ve bacakların üstünü çizimin çizgilerine oturttum.</p>
+          <p lang="en">I fitted the body and the upper legs to the lines of the drawing.</p>
+        </li>
+        <li>
+          <figure><img src="img/megaman/step-3.webp" alt="Arm and boot compared with the side drawing" loading="lazy" width="720" height="900"></figure>
+          <h4><span lang="tr">Yandan kontrol</span><span lang="en">Side check</span></h4>
+          <p lang="tr">Kolu ve çizmeyi eklerken derinliği yan çizimle karşılaştırdım.</p>
+          <p lang="en">While adding the arm and the boot I compared the depth with the side drawing.</p>
+        </li>
+        <li>
+          <figure><img src="img/megaman/step-4.webp" alt="Both arms finished, cannon on one side and hand on the other" loading="lazy" width="720" height="900"></figure>
+          <h4><span lang="tr">Kollar</span><span lang="en">Arms</span></h4>
+          <p lang="tr">Bir kol silah, diğeri el. İkisi ayrı ayrı modellendi.</p>
+          <p lang="en">One arm is a cannon, the other a hand. Each was modelled separately.</p>
+        </li>
+        <li>
+          <figure><img src="img/megaman/step-5.webp" alt="The model with its neck being placed" loading="lazy" width="720" height="900"></figure>
+          <h4><span lang="tr">Boyun</span><span lang="en">Neck</span></h4>
+          <p lang="tr">Kafaya geçmeden önce boyun geldi.</p>
+          <p lang="en">The neck came before the head.</p>
+        </li>
+        <li>
+          <figure><img src="img/megaman/step-6.webp" alt="The finished grey model in Blender" loading="lazy" width="720" height="900"></figure>
+          <h4><span lang="tr">Kask ve yüz</span><span lang="en">Helmet and face</span></h4>
+          <p lang="tr">Kask, kulaklıklar ve yüzle birlikte model tamamlandı.</p>
+          <p lang="en">The helmet, the ear pieces and the face completed the model.</p>
+        </li>
+      </ol>
+    </section>
+
+    <div class="gallery gallery--renders">
+      <figure><img src="img/megaman/face.webp" alt="Close-up render of the helmet and face" loading="lazy" width="1600" height="1200"><figcaption class="note note--small"><span lang="tr">yakından</span><span lang="en">up close</span></figcaption></figure>
+      <figure><img src="img/3d-render.jpg" alt="Grey render from 2024" loading="lazy" width="1600" height="900"><figcaption class="note note--small"><span lang="tr">2024’teki ilk render</span><span lang="en">the first render, 2024</span></figcaption></figure>
+      <figure><img src="img/megaman/back.webp" alt="Coloured render from behind" loading="lazy" width="1050" height="1400"><figcaption class="note note--small"><span lang="tr">arkadan</span><span lang="en">from behind</span></figcaption></figure>
     </div>
   </template>
 
-  <script src="js/main.js?v=13"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>

@@ -142,6 +142,7 @@
     if (!wasOpen) dialog.showModal();
     document.body.style.overflow = 'hidden';
     lazyEmbeds();
+    turntables();
     if (!fromHistory && location.hash !== '#case-' + id) {
       if (wasOpen) history.replaceState(null, '', '#case-' + id);
       else { history.pushState({ case: id }, '', '#case-' + id); pushed = true; }
@@ -174,6 +175,87 @@
       });
     }, { root: body, threshold: 0.25 });
     boxes.forEach(function (b) { embedObs.observe(b); });
+  }
+
+  // A model rendered from 36 sides: drag or use the arrow keys to turn it
+  function turntables() {
+    body.querySelectorAll('[data-turntable]').forEach(function (box) {
+      var stage = box.querySelector('.turntable__stage');
+      var img = stage.querySelector('img');
+      var base = box.getAttribute('data-turntable');
+      var count = +box.getAttribute('data-count');
+      var frame = +box.getAttribute('data-start');
+      var mode = 'colour';
+      var sets = {};
+      var timer = null;
+
+      function url(m, i) { return base + m + '-' + (i < 10 ? '0' : '') + i + '.webp'; }
+      function show() {
+        img.src = url(mode, frame);
+        var deg = Math.round(frame * 360 / count);
+        stage.setAttribute('aria-valuenow', deg);
+        stage.setAttribute('aria-valuetext', deg + '°');
+      }
+      function turn(to) { frame = ((to % count) + count) % count; show(); }
+      function load(m) {
+        if (!sets[m]) {
+          sets[m] = Promise.all(Array.from({ length: count }, function (_, i) {
+            return new Promise(function (done) {
+              var im = new Image();
+              im.onload = im.onerror = function () { done(im); };
+              im.src = url(m, i);
+            });
+          }));
+        }
+        return sets[m];
+      }
+      function stop() { clearInterval(timer); timer = null; }
+
+      // one slow turn shows that it moves
+      load(mode).then(function () {
+        if (stage.dataset.touched || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var left = count;
+        timer = setInterval(function () {
+          if (!stage.isConnected || !left--) { stop(); return; }
+          turn(frame + 1);
+        }, 90);
+      });
+
+      var from = null;
+      stage.addEventListener('pointerdown', function (e) {
+        stage.dataset.touched = '1';
+        stop();
+        from = { x: e.clientX, frame: frame };
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointermove', function (e) {
+        if (!from) return;
+        // the width of the picture is a bit more than half a turn
+        var next = from.frame + Math.round((e.clientX - from.x) / img.clientWidth * count * .6);
+        if (((next % count) + count) % count !== frame) turn(next);
+      });
+      ['pointerup', 'pointercancel'].forEach(function (t) {
+        stage.addEventListener(t, function () { from = null; });
+      });
+      stage.addEventListener('keydown', function (e) {
+        var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        stage.dataset.touched = '1';
+        stop();
+        turn(frame + d);
+      });
+      box.querySelectorAll('[data-mode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          mode = b.getAttribute('data-mode');
+          box.querySelectorAll('[data-mode]').forEach(function (o) {
+            o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+          });
+          show();
+          load(mode);
+        });
+      });
+    });
   }
 
   // The phishing video player (projects/phishing/) reports its own height,
@@ -258,7 +340,7 @@
       yt.appendChild(iframe);
       return;
     }
-    var img = e.target.closest('.gallery img, .screens img, .sketch img, .wide-shot img');
+    var img = e.target.closest('.gallery img, .screens img, .sketch img, .wide-shot img, .making img, .paper-start img');
     if (img) openLightbox(img);
   });
 
