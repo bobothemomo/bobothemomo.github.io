@@ -200,14 +200,14 @@
         <article class="page taped" style="--r: -1.2deg">
           <div class="page__hit">
             <div class="page__img page__img--ui">
-              <img src="img/ui-02-onboard-market.png" alt="" loading="lazy" width="430" height="932">
-              <img src="img/ui-05-welcome.png" alt="" loading="lazy" width="430" height="932">
-              <img src="img/ui-10-email-error.png" alt="" loading="lazy" width="430" height="932">
+              <img src="img/unipazar-home.webp" alt="" loading="lazy" width="645" height="1398">
+              <img src="img/unipazar-listing.webp" alt="" loading="lazy" width="645" height="1398">
+              <img src="img/unipazar-chat.webp" alt="" loading="lazy" width="645" height="1398">
             </div>
             <h3 class="page__title"><button type="button" class="page__open" data-case="unipazar">UniPazar</button></h3>
-            <p lang="tr">Hacettepe öğrencilerine özel ikinci el ve takas uygulaması. Kayıt .edu.tr adresiyle yapılıyor; tasarımın büyük kısmı bu doğrulamayı zahmetsiz kılmaya odaklandı.</p>
-            <p lang="en">A second-hand and swap app just for Hacettepe students. Signing up takes a .edu.tr address, so most of the design work went into making that check effortless.</p>
-            <p class="note note--small"><span lang="tr">Figma · 17 ekran</span><span lang="en">Figma · 17 screens</span></p>
+            <p lang="tr">Hacettepe öğrencileri için ikinci el ve takas uygulaması. Önce Figma’da tasarladım, sonra çalışan bir uygulamaya çevirdim: ilan ver, teklif gönder, takası tamamla.</p>
+            <p lang="en">A second-hand and swap app for Hacettepe students. I designed it in Figma first, then turned it into a working app: add a listing, send an offer, complete the swap.</p>
+            <p class="note note--small"><span lang="tr">sayfada denenebilir · Android ve web</span><span lang="en">try it on the page · Android &amp; web</span></p>
           </div>
         </article>
 
@@ -751,15 +751,45 @@
       <p lang="tr">Hacettepe öğrencilerine özel bir ikinci el ve takas uygulaması. Fikir basitti: herkes .edu.tr adresiyle kayıt olursa karşındakinin de öğrenci olduğundan emin olursun ve alışveriş daha güvenli hale gelir. Bu yüzden zamanımın çoğunu kayıt, giriş ve şifre kurtarma akışlarına ayırdım.</p>
       <p lang="en">A second-hand and swap app just for Hacettepe students. The idea was simple: if everyone signs up with a .edu.tr address, you know the other person is a student too, which makes trading feel safer. That’s why most of my time went into the sign-up, sign-in and password recovery flows.</p>
       <p class="case__meta">
-        <span lang="tr">Rolüm: arayüz ve kullanıcı deneyimi tasarımı · Araçlar: Figma, Adobe XD, Illustrator</span>
-        <span lang="en">My role: UI/UX design · Tools: Figma, Adobe XD, Illustrator</span>
+        <span lang="tr">Rolüm: arayüz ve kullanıcı deneyimi tasarımı, uygulama · Araçlar: Figma, Adobe XD, Illustrator, React, TypeScript, Capacitor, Blender</span>
+        <span lang="en">My role: UI/UX design and the app · Tools: Figma, Adobe XD, Illustrator, React, TypeScript, Capacitor, Blender</span>
+      </p>
+      <p class="case__links">
+        <a href="projects/unipazar/app/" target="_blank" rel="noopener"><span lang="tr">Tam ekranda aç</span><span lang="en">Open full screen</span></a>
+        <a href="projects/unipazar/UniPazar.apk" download><span lang="tr">APK’yı indir</span><span lang="en">Download the APK</span></a>
       </p>
     </div>
 
     <section class="flow">
+      <h3><span lang="tr">Burada dene</span><span lang="en">Try it here</span></h3>
+      <p lang="tr">Tasarımın çalışan hali. Tanıtımı geç, “Demo hesabıyla dene” düğmesine dokun; Kaan’ın takas teklifi mesajlarında seni bekliyor. Karşındaki kişiler örnek kullanıcı ve otomatik yanıt veriyor, yazdıkların yalnızca bu tarayıcıda kalıyor.</p>
+      <p lang="en">The design, working. Skip the intro and tap “Try the demo account”; a swap offer from Kaan is waiting in your messages. The other people are sample users who answer automatically, and what you type stays in this browser.</p>
+      <div class="phone-embed" title="UniPazar demo"
+           data-embed="projects/unipazar/app/?lang={lang}"></div>
+    </section>
+
+    <section class="flow">
+      <h3><span lang="tr">Neler yapabiliyorsun</span><span lang="en">What you can do</span></h3>
+      <ul class="changes">
+        <li><strong><span lang="tr">İlan</span><span lang="en">Listings</span></strong>
+          <span lang="tr">Fotoğraf çekip ilan veriyorsun. Arama Türkçe harf aramıyor, “sirt” yazınca sırt çantası da çıkıyor.</span>
+          <span lang="en">Take a photo and add a listing. Search does not insist on Turkish letters, so “sirt” finds “sırt çantası” too.</span></li>
+        <li><strong><span lang="tr">Teklif</span><span lang="en">Offers</span></strong>
+          <span lang="tr">Kendi ürününü, para ya da ikisini birden teklif ediyorsun. Karşı taraf değere bakıp kabul ediyor, geri çeviriyor ya da karşı teklif gönderiyor.</span>
+          <span lang="en">Offer one of your items, money, or both. The other side weighs the value and accepts, declines or sends a counter offer.</span></li>
+        <li><strong><span lang="tr">Teslim</span><span lang="en">Hand-over</span></strong>
+          <span lang="tr">Anlaşınca ürünler rezerve oluyor. Kampüste teslimden sonra iki taraf birbirini değerlendiriyor.</span>
+          <span lang="en">Once you agree, the items are reserved. After meeting on campus, both sides review each other.</span></li>
+        <li><strong><span lang="tr">Ürün görselleri</span><span lang="en">Product pictures</span></strong>
+          <span lang="tr">İlanlardaki 21 ürünün hepsi bu proje için Blender’da modellendi, hazır fotoğraf yok.</span>
+          <span lang="en">All 21 items in the listings were modelled in Blender for this project, there are no stock photos.</span></li>
+      </ul>
+    </section>
+
+    <section class="flow">
       <h3><span lang="tr">Figma dosyası</span><span lang="en">The Figma file</span></h3>
-      <p lang="tr">Akışlar ve bileşenler; sayfadan ayrılmadan gezinip yakınlaştırabilirsin.</p>
-      <p lang="en">Flows and components. Pan and zoom without leaving the page.</p>
+      <p lang="tr">Uygulamanın çıktığı tasarım: akışlar ve bileşenler. Sayfadan ayrılmadan gezinip yakınlaştırabilirsin.</p>
+      <p lang="en">The design the app grew from: flows and components. Pan and zoom without leaving the page.</p>
       <!-- iframe is created by JS once this box is on screen at full size;
            Figma fits the canvas to the size it starts at -->
       <div class="figma-embed" title="UniPazar — Figma"
