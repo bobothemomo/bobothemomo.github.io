@@ -233,7 +233,6 @@ const cmdkCommands = [
   { title: 'Home — Studio Overview', cat: 'Navigation', icon: 'uil-estate', href: 'index.html#home', kw: 'start hero stage overview' },
   { title: 'Capabilities & Interactive Toolkit', cat: 'Navigation', icon: 'uil-layer-group', href: 'index.html#about', kw: 'skills tools bio profile' },
   { title: 'Experience & Active R&D', cat: 'Navigation', icon: 'uil-briefcase-alt', href: 'index.html#qualification', kw: 'experience e12 bilten education' },
-  { title: 'Download Curriculum Vitae (PDF)', cat: 'Document', icon: 'uil-download-alt', href: 'Baris_Degirmenci_CV.pdf', download: true, kw: 'resume cv pdf' },
   { title: 'Copy Email (barisdegirmenci35@gmail.com)', cat: 'Action', icon: 'uil-copy', action: 'copy-email', kw: 'contact mail message' },
   { title: 'Open LinkedIn Profile', cat: 'External', icon: 'uil-linkedin-alt', href: 'https://www.linkedin.com/in/barış-değirmenci-98559a21b/', external: true, kw: 'social network' },
   { title: 'Open GitHub (@bobothemomo)', cat: 'External', icon: 'uil-github-alt', href: 'https://github.com/bobothemomo', external: true, kw: 'code repos' }
