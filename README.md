@@ -1,6 +1,6 @@
 # Barış Değirmenci — portfolyo (eskiz defteri)
 
-Canlı adres: https://bobothemomo.github.io/ — önceki tasarım `eski-site/` klasöründe arşivli (https://bobothemomo.github.io/eski-site/).
+Canlı adres: https://bobothemomo.github.io/
 
 ```
 ./
