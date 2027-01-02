@@ -9,7 +9,7 @@
   --sheet: #FFFDF8;
   --ink: #26231D;
   --ink-2: #4A463D;
-  --muted: #7A7366;
+  --muted: #6F695D;
   --pen: #2B4AA6;          /* ballpoint blue */
   --marker: #F6E46A;       /* highlighter */
   --rule: #C9D6EA;         /* notebook ruling */
@@ -332,8 +332,8 @@ html[data-lang="en"] [data-set-lang="en"] .lang-switch__circle { opacity: 1; }
   mix-blend-mode: normal;
   object-position: -9999px 0;   /* hide the photo, keep the box */
   background: var(--accent-text);
-  -webkit-mask: url("../img/art-cat-lines.png") 0 0 / 100% 100% no-repeat;
-          mask: url("../img/art-cat-lines.png") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("../img/art-cat-lines.webp") 0 0 / 100% 100% no-repeat;
+          mask: url("../img/art-cat-lines.webp") 0 0 / 100% 100% no-repeat;
 }
 :root[data-theme="dark"] .page__img--ui { background: #2B3447; }
 
